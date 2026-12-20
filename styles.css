@@ -1778,3 +1778,56 @@ main {
 @media (max-width: 680px) {
   .footer-top .footer-brand { margin-bottom: 2px; gap: 2px 8px; }
 }
+
+/* Daylight footer artwork: the emblem from the existing brand asset,
+   clipped to the mark and lit as a shallow, decorative relief. */
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 99% 108%, #ddebf3 0%, #edf5f9 24%, transparent 67%),
+    repeating-linear-gradient(151deg, transparent 0 26px, rgba(62,103,128,.028) 27px 28px, transparent 29px 50px),
+    linear-gradient(145deg, #fff 5%, #f7fafc 75%);
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: clamp(3px, 3vw, 42px);
+  bottom: -14px;
+  width: clamp(118px, 24vw, 208px);
+  aspect-ratio: 233 / 284;
+  pointer-events: none;
+  opacity: .42;
+  background:
+    linear-gradient(142deg, #fbfdfff4 5%, #e4eef5e8 34%, #a7c1d2d9 71%, #d4e4efe8 100%),
+    url("assets/247-logo.webp") left center / auto 100% no-repeat;
+  -webkit-mask: url("assets/247-logo.webp") left center / auto 100% no-repeat;
+  mask: url("assets/247-logo.webp") left center / auto 100% no-repeat;
+  transform: perspective(400px) rotateX(12deg) rotateY(-23deg) rotateZ(-16deg);
+}
+.site-footer::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  right: clamp(3px, 3vw, 42px);
+  bottom: -14px;
+  width: clamp(118px, 24vw, 208px);
+  aspect-ratio: 233 / 284;
+  pointer-events: none;
+  opacity: .22;
+  background: #7d9cb2;
+  -webkit-mask: url("assets/247-logo.webp") left center / auto 100% no-repeat;
+  mask: url("assets/247-logo.webp") left center / auto 100% no-repeat;
+  transform: translate(4px, 5px) perspective(400px) rotateX(12deg) rotateY(-23deg) rotateZ(-16deg);
+}
+@media (max-width: 680px) {
+  .site-footer::before, .site-footer::after {
+    right: 8px;
+    bottom: -13px;
+  }
+}
+@media (forced-colors: active) {
+  .site-footer::before, .site-footer::after { display: none; }
+}
