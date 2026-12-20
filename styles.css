@@ -1795,8 +1795,8 @@ main {
   position: absolute;
   z-index: -1;
   right: clamp(3px, 3vw, 42px);
-  bottom: -10px;
-  width: clamp(122px, 24vw, 216px);
+  bottom: 5px;
+  width: clamp(112px, 22vw, 190px);
   aspect-ratio: 244 / 252;
   pointer-events: none;
   opacity: .47;
@@ -1804,7 +1804,7 @@ main {
   transform: perspective(440px) rotateX(13deg) rotateY(-15deg) rotateZ(24deg);
 }
 @media (max-width: 680px) {
-  .site-footer::before { right: 9px; bottom: -6px; }
+  .site-footer::before { right: 12px; bottom: 8px; }
 }
 @media (forced-colors: active) {
   .site-footer::before { display: none; }
