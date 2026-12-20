@@ -43,6 +43,22 @@
     background: none;
     color: currentColor;
   }
+  .js .nav-controls .call-button {
+    font-size: clamp(.8rem, 3.25vw, .96rem);
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+  .js .nav-controls .call-button svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 2.15;
+  }
+  .js .nav-controls .call-button > span {
+    text-decoration: underline;
+    text-decoration-color: #3a6a8d;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: .25em;
+  }
   .js .nav-controls .menu-glyph { width: 16px; }
   .js .nav-controls .menu-glyph i { height: 1.6px; }
   .js .nav-controls .menu-glyph i:nth-child(2) { width: 85%; }
