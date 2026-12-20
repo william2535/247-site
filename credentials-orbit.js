@@ -2,7 +2,7 @@
   const art = document.querySelector('.credential-orbit');
   const panel = art?.closest('.home-credentials');
   const button = panel?.querySelector('.orbit-toggle');
-  if (!button || !('IntersectionObserver' in window)) return;
+  if (!button) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const forced = matchMedia('(forced-colors: active)');
   const halves = ['back', 'front'].map(side => {
@@ -57,7 +57,7 @@
     if (!shown || !visible || paused || document.hidden) { frame=0; return; }
     if (!last) last=now;
     if (now-last>=33) {
-      elapsed=(elapsed+Math.min(now-last,120))%8400;
+      elapsed=(elapsed+(now-last))%8400;
       last=now;
       paint((2.66+elapsed/8400*tau)%tau);
     }
@@ -77,10 +77,26 @@
     } else if (frame) { cancelAnimationFrame(frame); frame=0; last=0; }
   }
   paint(2.66);
-  new IntersectionObserver(([entry])=>{ visible=entry.isIntersecting; sync(); },{threshold:0}).observe(art);
+  // Measure the artwork after scroll/resize. Measuring on demand also works
+  // in WebKit when the transformed, negative-z watermark is behind the page.
+  let check=0;
+  function checkViewport() {
+    if (check) return;
+    check=requestAnimationFrame(()=>{
+      check=0;
+      const box=art.getBoundingClientRect();
+      const inView=box.height>0 && box.bottom>0 && box.top<innerHeight;
+      if (inView!==visible) { visible=inView; sync(); }
+    });
+  }
+  window.addEventListener('scroll',checkViewport,{passive:true});
+  window.addEventListener('resize',checkViewport,{passive:true});
+  window.addEventListener('pageshow',checkViewport);
   button.addEventListener('click',()=>{paused=!paused; sync();});
-  reduced.addEventListener('change',sync);
-  forced.addEventListener('change',sync);
+  const preferenceChanged=()=>{ sync(); checkViewport(); };
+  reduced.addEventListener('change',preferenceChanged);
+  forced.addEventListener('change',preferenceChanged);
   document.addEventListener('visibilitychange',sync);
   sync();
+  checkViewport();
 })();
