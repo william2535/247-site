@@ -1908,3 +1908,65 @@ main {
   .masthead-uptick img { width: 14px; height: 16px; }
   .masthead .portal-link svg { width: 12px; height: 12px; }
 }
+
+/* Home credentials: coloured paper cards, not altered certification marks. */
+.home-credentials.home-section {
+  margin-inline: 0;
+  padding: clamp(16px, 3.6vw, 36px);
+  border: 1px solid #d7e3eb;
+  border-top: 1px solid #cadce8;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 102% 100%, #deebf5 0%, transparent 72%),
+    repeating-linear-gradient(150deg, transparent 0 29px,#dce8f066 30px 31px,transparent 32px 56px),
+    linear-gradient(140deg,#fcfdfe,#f1f6fa);
+}
+.home-credentials .credential-grid,
+.home-credentials .industry-memberships ul {
+  gap: clamp(9px, 1.8vw, 16px);
+  margin-top: 16px;
+}
+.home-credentials .seal-bafe { --seal-ink:#a6354b; --seal-edge:#e1b6c0; --seal-paper:#fff3f5; }
+.home-credentials .seal-ssaib { --seal-ink:#234e89; --seal-edge:#bfcfe7; --seal-paper:#edf4fd; }
+.home-credentials .seal-adsa { --seal-ink:#34778e; --seal-edge:#bdd7e0; --seal-paper:#eff8fb; }
+.home-credentials .seal-fia { --seal-ink:#af5348; --seal-edge:#e4c4bb; --seal-paper:#fff5f1; }
+.home-credentials .seal-lanpac { --seal-ink:#69588d; --seal-edge:#d4cbe6; --seal-paper:#f7f3fb; }
+.home-credentials :is(.credential-grid article,.industry-memberships li) {
+  border: 1px solid var(--seal-edge);
+  border-inline-start: 3px solid var(--seal-ink);
+  border-radius: 11px;
+  padding: clamp(10px, 2vw, 18px);
+  gap: clamp(9px, 1.8vw, 18px);
+  min-width: 0;
+  box-shadow: 0 3px 8px #16395009, inset 0 0 0 2px #ffffff9c;
+  background: linear-gradient(112deg,#fff 4%,var(--seal-paper) 100%);
+}
+.home-credentials :is(.credential-grid img,.industry-memberships img) {
+  background: #fff;
+  border: 1px solid var(--seal-edge);
+  outline: 1px dashed var(--seal-edge);
+  outline-offset: -4px;
+  border-radius: 8px;
+  padding: 7px;
+}
+.home-credentials .industry-memberships {
+  border-color: #cadce7;
+  margin-top: 21px;
+  padding-top: 19px;
+}
+.home-credentials .industry-memberships span {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.home-credentials .industry-memberships li { align-items: center; }
+@media (max-width: 700px) {
+  .home-credentials .credential-grid img { width: 74px; height: 76px; }
+  .home-credentials .industry-memberships img { width: 72px; height: 55px; }
+}
+@media (forced-colors: active) {
+  .home-credentials :is(.credential-grid img,.industry-memberships img) {
+    forced-color-adjust: none;
+    border-color: #617583;
+    outline-color: #617583;
+  }
+}
