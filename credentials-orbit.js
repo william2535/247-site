@@ -7,11 +7,19 @@
   const forced = matchMedia('(forced-colors: active)');
   const halves = ['back', 'front'].map(side => {
     const group = art.querySelector('[data-orbit-' + side + ']');
-    return [group.querySelector('[data-orbit-wall]'), group.querySelector('[data-orbit-face]')];
+    const tail = Array.from({length: 5}, (_, i) => {
+      const square = document.createElementNS('http://www.w3.org/2000/svg','path');
+      square.setAttribute('data-orbit-square',String(i));
+      square.setAttribute('fill','#ac6971');
+      square.setAttribute('opacity',String(.98-i*.15));
+      group.prepend(square);
+      return square;
+    });
+    return {tail, paths:[group.querySelector('[data-orbit-wall]'), group.querySelector('[data-orbit-face]')]};
   });
   const tau = Math.PI * 2;
-  const arc = 1.75;
-  const shape = [[0,2.8],[.15,8],[.69,9.5],[.700,9.5],[.701,19],[1,0]];
+  const arc = 1.75, period = 6800;
+  const shape = [[0,3.5],[.15,9.6],[.69,11.5],[.700,11.5],[.701,21],[1,0]];
   const width = u => {
     for (let i = 1; i < shape.length; i++) {
       if (u <= shape[i][0]) {
@@ -25,7 +33,7 @@
     const z = Math.sin(theta) * radius;
     const perspective = 520 / (520 - z * .9);
     const x = 117 + Math.cos(theta) * radius * perspective;
-    const y = 162 + (z * .37 + bevel) * perspective;
+    const y = 154 + (z * .37 + bevel) * perspective;
     return x.toFixed(1) + ',' + y.toFixed(1);
   }
   function contour(a, b, tail, bevel) {
@@ -45,11 +53,24 @@
       // Split exactly at the sides of the orbit. The lock is painted between the two layers.
       const b=Math.min(head,(Math.floor((a+1e-7)/Math.PI)+1)*Math.PI);
       const side=Math.sin((a+b)/2)>0?1:0;
-      commands[side][0] += contour(a,b,tail,5.4);
+      commands[side][0] += contour(a,b,tail,6.3);
       commands[side][1] += contour(a,b,tail,0);
       a=b;
     }
-    halves.forEach((paths,i)=>paths.forEach((path,j)=>path.setAttribute('d',commands[i][j])));
+    halves.forEach(({paths},i)=>paths.forEach((path,j)=>path.setAttribute('d',commands[i][j])));
+    // Project square tiles into the same orbit plane and split at the lock's depth boundary.
+    for (let i=0; i<5; i++) {
+      const center=tail-.105-i*.16, size=11-i*1.02, half=size/(2*92);
+      const end=center+half, tiles=['',''];
+      const near=92+size/2, far=92-size/2;
+      for (let a=center-half; a<end-1e-7;) {
+        const b=Math.min(end,(Math.floor((a+1e-7)/Math.PI)+1)*Math.PI);
+        const side=Math.sin((a+b)/2)>0?1:0;
+        tiles[side]+='M'+[project(a,near,0),project(b,near,0),project(b,far,0),project(a,far,0)].join('L')+'Z';
+        a=b;
+      }
+      halves.forEach(({tail:squares},side)=>squares[i].setAttribute('d',tiles[side]));
+    }
   }
   let frame=0, last=0, elapsed=0, visible=false, paused=false;
   let shown=false;
@@ -57,9 +78,9 @@
     if (!shown || !visible || paused || document.hidden) { frame=0; return; }
     if (!last) last=now;
     if (now-last>=33) {
-      elapsed=(elapsed+(now-last))%8400;
+      elapsed=(elapsed+(now-last))%period;
       last=now;
-      paint((2.66+elapsed/8400*tau)%tau);
+      paint((2.66+elapsed/period*tau)%tau);
     }
     frame=requestAnimationFrame(loop);
   }
