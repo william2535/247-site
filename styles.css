@@ -1805,7 +1805,7 @@ main {
     url("assets/247-logo.webp") left center / auto 100% no-repeat;
   -webkit-mask: url("assets/247-logo.webp") left center / auto 100% no-repeat;
   mask: url("assets/247-logo.webp") left center / auto 100% no-repeat;
-  transform: perspective(400px) rotateX(12deg) rotateY(-23deg) rotateZ(-16deg);
+  transform: perspective(380px) rotateX(27deg) rotateY(-36deg) rotateZ(-32deg);
 }
 .site-footer::after {
   content: "";
@@ -1816,16 +1816,16 @@ main {
   width: clamp(118px, 24vw, 208px);
   aspect-ratio: 233 / 284;
   pointer-events: none;
-  opacity: .22;
+  opacity: .18;
   background: #7d9cb2;
   -webkit-mask: url("assets/247-logo.webp") left center / auto 100% no-repeat;
   mask: url("assets/247-logo.webp") left center / auto 100% no-repeat;
-  transform: translate(4px, 5px) perspective(400px) rotateX(12deg) rotateY(-23deg) rotateZ(-16deg);
+  transform: translate(6px, 5px) perspective(380px) rotateX(27deg) rotateY(-36deg) rotateZ(-32deg);
 }
 @media (max-width: 680px) {
   .site-footer::before, .site-footer::after {
-    right: 8px;
-    bottom: -13px;
+    right: 10px;
+    bottom: -6px;
   }
 }
 @media (forced-colors: active) {
