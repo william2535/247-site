@@ -1,4 +1,17 @@
-#home-award { display: block; margin-bottom: clamp(24px, 4vw, 42px); }
+#home-award {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  gap: clamp(14px,3vw,34px);
+  margin-bottom: clamp(24px, 4vw, 42px);
+}
+#home-award .award-winner-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 700px) {
+  #home-award { grid-template-columns: minmax(0,1fr); }
+}
 #home-award .award-team-heading {
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(100px,46%);
@@ -54,4 +67,8 @@
 @keyframes award-shine { to { transform:translateX(120%); } }
 @media (forced-colors: active) {
   .award-star { forced-color-adjust:none; background: CanvasText; }
+}
+
+@media (min-width: 701px) {
+  #home-award .award-team-heading h2 { font-size: clamp(1.27rem, 2.7vw, 2.4rem); }
 }
