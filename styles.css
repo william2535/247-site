@@ -2070,3 +2070,53 @@ main {
 @media (max-width: 700px) and (prefers-reduced-transparency: reduce) {
   .js .navigation, .js #main-menu { background: #fff; }
 }
+
+/* One light outline treatment across the preview. Active and keyboard states
+   remain distinct, without making the default controls heavy or filled. */
+main .button:not(.call-button) {
+  background: transparent;
+  color: var(--brand);
+  border-color: var(--brand);
+  border-color: color-mix(in srgb, var(--brand) 62%, transparent);
+  border-radius: 8px;
+}
+main .button:not(.call-button):hover {
+  border-color: var(--brand);
+  box-shadow: none;
+  text-decoration: underline;
+}
+main .directory-card,
+main .category-nav a {
+  background: transparent;
+  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 56%, transparent);
+}
+main .category-nav a[aria-current] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--tint) 34%, white);
+}
+main :is(.topic-link,.feature-link,.maintenance-link,.help-panel,.portal-panel,.enquiry-strip) {
+  background: linear-gradient(125deg, #fff 15%, #f4f8fb);
+  border: 1px solid #cbdce7;
+  border-radius: 10px;
+}
+main :is(.topic-link,.feature-link):hover {
+  border-color: var(--brand);
+  background: #f7fafc;
+}
+main :is(.directory-card,.topic-link,.feature-link,.category-nav a,.button):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+.image-credits > div {
+  margin-block: 0 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.image-credits dt { font-weight: 700; }
+.image-credits dd {
+  margin: 5px 0 0;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}

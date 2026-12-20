@@ -7,6 +7,7 @@ DATA = json.loads((ROOT / 'content/company.json').read_text())
 PHOTOS = json.loads((ROOT / 'content/photos.json').read_text()) if (ROOT / 'content/photos.json').exists() else {}
 OFFICIAL = 'https://247protection.co.uk/'
 PORTAL = 'https://protection.onuptick.com/login/'
+EMAIL = 'mailto:enquiries@247protection.co.uk'
 ICONS = {
  'fire':'<path d="M13 3c1 5-4 5-2 9 2-1 3-3 3-3 4 4 5 7 2 10-3 3-9 2-10-2-1-4 1-6 3-8 0 3 1 3 1 3-1-4 4-5 3-9Z"/>',
  'security':'<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/>',
@@ -31,6 +32,9 @@ def footer_social_links():
 def icon(k):return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[k]}</svg>'
 def prefix(route):return '../' * len(route.strip('/').split('/')) if route else './'
 def url(route,to):return prefix(route)+to.strip('/')+('/' if to else '')
+def internal(route,target,text,cls='text-link',anchor=''):
+ return f'<a class="{cls}" href="{e(url(route,target)+anchor)}">{text}{icon("arrow")}</a>'
+def service_slug(item):return item['url'].rstrip('/').rsplit('/',1)[-1]
 def ext(href,text,cls='text-link'):return f'<a class="{cls}" href="{e(href)}">{text}{icon("external")}</a>'
 def button(href,text,kind='primary'):return f'<a class="button {kind}" href="{e(href)}">{text}{icon("arrow")}</a>'
 def intro(label,title,desc):
@@ -42,9 +46,7 @@ def photo_gallery(route,key):
  if not photos:return ''
  figures=[]
  for p in photos:
-  credit=f'<a href="{e(p["source"])}">{e(p["author"])}</a>'
-  if p.get('license_url'):credit+=f' · <a href="{e(p["license_url"])}">{e(p["license"])}</a>'
-  else:credit+=' · '+e(p['license'])
+  credit=f'{e(p["author"])} · {e(p["license"])} · <a href="{url(route,"credits")}#{e(p["file"])}">Photo credits</a>'
   figures.append(f'<figure><img src="{prefix(route)}assets/{e(p["file"])}" width="{p["width"]}" height="{p["height"]}" loading="lazy" decoding="async" alt="{e(p["alt"])}"><figcaption><strong>{e(p["caption"])}</strong><span>{e(p["context"])}</span><span class="photo-credit">{credit}</span></figcaption></figure>')
  return '<div class="photo-grid">'+''.join(figures)+'</div>'
 def directory_art(tone,studio):
@@ -57,28 +59,28 @@ def service_cards(route,maintenance=True,studio=False):
 def service_subnav(route):
  return '<nav class="category-nav" aria-label="Service categories">'+''.join(f'<a class="tone-{c["tone"]}" href="{url(route,"services/"+c["slug"])}"'+(' aria-current="page"' if route=='services/'+c['slug'] else '')+f'>{c["title"]}</a>' for c in DATA['categories'])+'</nav>'
 def cta(route,title='Not sure what your site needs?'):
- return f'<aside class="enquiry-strip"><div><h2>{title}</h2><p>Talk to the team about your building and existing equipment.</p></div>{button(OFFICIAL+"contact-us/","Make an enquiry")}</aside>'
+ return f'<aside class="enquiry-strip"><div><h2>{title}</h2><p>Talk to the team about your building and existing equipment.</p></div>{button(url(route,"contact"),"Make an enquiry")}</aside>'
 def shell(route,title,body,section='',tone='brand'):
  nav=''.join(f'<a href="{url(route,slug)}"'+(' aria-current="page"' if route==slug else ' aria-current="true"' if section==slug else '')+f'>{label}</a>' for slug,label in [('services','Services'),('maintenance','Maintenance'),('about','About'),('contact','Contact')])
- studio_css='<link rel="stylesheet" href="./home-studio.css?v=soft-outlines">' if not route else ''
+ studio_css='<link rel="stylesheet" href="./home-studio.css?v=independent">' if not route else ''
  html=f'''<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=soft-outlines">{studio_css}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=independent">{studio_css}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
 <div class="preview-bar"><div class="wrap"><span><span class="preview-dot" aria-hidden="true"></span> Design preview</span>{ext(OFFICIAL,'Company website','preview-link')}</div></div>
 <div class="menu-backdrop" hidden aria-hidden="true"></div>
 <header class="site-header"><div class="masthead"><div class="wrap header-main"><div class="masthead-brand"><a class="brand" href="{url(route,'')}" aria-label="24/7 Protection home"><img src="{prefix(route)}assets/247-logo.webp" width="1080" height="284" alt="24/7 Protection"></a><span class="masthead-location">Darwen <span aria-hidden="true">·</span> Lancashire</span></div><a class="portal-link" href="{e(PORTAL)}" aria-label="Customer portal on Uptick"><span class="masthead-uptick"><img src="{prefix(route)}assets/uptick-portal-mark.svg" width="20" height="22" alt=""></span><span class="masthead-portal-text">Customer portal<small>Uptick</small></span>{icon('external')}</a></div></div><div class="wrap navigation"><div class="nav-controls"><a class="button call-button" href="tel:+441254416247">{icon('phone')}Call 01254 416247</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>Menu <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div><nav id="main-menu" aria-label="Main navigation">{nav}</nav></div></header>
 <main id="main" class="wrap" tabindex="-1">{body}</main>
-<footer class="site-footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="footer-home" href="{url(route,'')}"><img src="{prefix(route)}assets/247-logo.webp" width="1080" height="284" alt="24/7 Protection"></a><nav class="footer-socials" aria-label="Social media">{footer_social_links()}</nav></div><p>Wood Street, Darwen · Lancashire, BB3 1LS</p><a href="{url(route,'contact')}">Contact the team {icon('arrow')}</a></div><div class="footer-bottom"><p>24/7 Fire and Security Protection Ltd · Company no. 11264942</p><nav aria-label="Legal links"><a href="{OFFICIAL}privacy-policy/">Privacy</a><a href="{OFFICIAL}terms/">Terms</a></nav></div></div></footer></body></html>'''
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="footer-home" href="{url(route,'')}"><img src="{prefix(route)}assets/247-logo.webp" width="1080" height="284" alt="24/7 Protection"></a><nav class="footer-socials" aria-label="Social media">{footer_social_links()}</nav></div><p>Wood Street, Darwen · Lancashire, BB3 1LS</p><a href="{url(route,'contact')}">Contact the team {icon('arrow')}</a></div><div class="footer-bottom"><p>24/7 Fire and Security Protection Ltd · Company no. 11264942</p><nav aria-label="Legal links"><a href="{url(route,'privacy')}">Privacy</a><a href="{url(route,'terms')}">Terms</a></nav></div></div></footer></body></html>'''
  target=ROOT / route / 'index.html' if route else ROOT/'index.html'
  target.parent.mkdir(parents=True,exist_ok=True);target.write_text(html)
 
 # Keep service choices near the top; the home page now also introduces the people and credentials.
-award_source='https://www.redroseawards.co.uk/news/general-news/revealed-the-red-rose-awards-2926-winners'
+AWARD_ROUTE='about/news/red-rose-awards-2026'
 home=intro('','What can we help<br>you protect?','Fire safety, electronic security and life safety. Designed, installed and maintained across Lancashire and beyond.')
 home+='<div class="home-proof"><span>24/7 Protection since 2018</span><a href="#home-award">Red Rose Awards 2026 winner '+icon('arrow')+'</a></div>'
 home+='<section class="home-directory" aria-label="Choose a service">'+service_cards('',studio=True)+'<p class="studio-caption">Illustrative equipment images.</p></section>'
 home+='<section class="home-about home-section" aria-labelledby="home-about-title"><div><p class="eyebrow">About us</p><h2 id="home-about-title">Local people.<br>Long-term protection.</h2><p>Based in Darwen, 24/7 Fire and Security Protection Ltd has traded as 24/7 Protection since 2018. We design, install and maintain systems for businesses, schools, healthcare premises and homes.</p><p>From a new installation to taking over an existing system, our team helps you plan the protection and ongoing care your building needs.</p><div class="home-about-links">'+button(url('','about'),'Get to know us','secondary')+'<a class="text-link" href="'+url('','about/team')+'">Meet the team '+icon('arrow')+'</a></div></div><div class="about-facts"><div><h3>Here in Lancashire</h3><p>Darwen is our home, with work across Lancashire, Manchester and parts of Yorkshire.</p></div><div><h3>Support beyond installation</h3><p>Servicing, monitoring and takeover options for new and existing equipment.</p></div><div><h3>Part of our community</h3><p>Support for local groups, apprenticeships and staff development.</p></div></div></section>'
-home+='<section class="home-award home-section" id="home-award" aria-labelledby="home-award-title"><div class="award-art"><img src="assets/red-rose-award-2026.jpg" width="1024" height="307" loading="lazy" decoding="async" alt="Winner, Small Business Award, Lancashire Business View Red Rose Awards 2026"></div><div><p class="eyebrow">Award-winning local business</p><h2 id="home-award-title">Small Business Award winner.</h2><p class="award-year">Red Rose Awards 2026</p><p>24/7 Fire and Security Protection was named the Small Business winner at the Lancashire Business View Red Rose Awards 2026.</p>'+ext(award_source,'See the official winners')+'</div></section>'
-home+='<section class="home-credentials home-section" aria-labelledby="home-credentials-title"><p class="eyebrow">Professional credentials</p><h2 id="home-credentials-title">Credentials you can check.</h2><p>Fire safety registration and electronic security certification, with published details on our company website.</p><div class="credential-grid"><article><img src="assets/bafe.webp" width="300" height="284" loading="lazy" decoding="async" alt="BAFE Registered Organisation 303037"><div><h3>BAFE registered</h3><p>Fire safety work.<br>Registered organisation 303037.</p></div></article><article><img src="assets/ssaib.webp" width="300" height="214" loading="lazy" decoding="async" alt="SSAIB certificated"><div><h3>SSAIB certificated</h3><p>Electronic security systems, including intruder alarms, CCTV and access control.</p></div></article></div>'+ext(OFFICIAL+'about/certifications/','View certification details and scope')+'<div class="industry-memberships"><h3>Industry &amp; community memberships</h3><ul><li><img src="assets/adsa.jpg" width="300" height="122" loading="lazy" decoding="async" alt="ADSA"><span>Automatic Door Suppliers Association</span></li><li><img src="assets/fia.webp" width="300" height="207" loading="lazy" decoding="async" alt="FIA"><span>Fire Industry Association</span></li><li><img src="assets/lanpac.webp" width="300" height="300" loading="lazy" decoding="async" alt="LANPAC"><span>Lancashire Partnership Against Crime</span></li></ul></div></section>'
+home+='<section class="home-award home-section" id="home-award" aria-labelledby="home-award-title"><div class="award-art"><img src="assets/red-rose-award-2026.jpg" width="1024" height="307" loading="lazy" decoding="async" alt="Winner, Small Business Award, Lancashire Business View Red Rose Awards 2026"></div><div><p class="eyebrow">Award-winning local business</p><h2 id="home-award-title">Small Business Award winner.</h2><p class="award-year">Red Rose Awards 2026</p><p>24/7 Fire and Security Protection was named the Small Business winner at the Lancashire Business View Red Rose Awards 2026.</p>'+internal('',AWARD_ROUTE,'Read about the award')+'</div></section>'
+home+='<section class="home-credentials home-section" aria-labelledby="home-credentials-title"><p class="eyebrow">Professional credentials</p><h2 id="home-credentials-title">Credentials you can check.</h2><p>Fire safety registration and electronic security certification, with registration details and scheme scope.</p><div class="credential-grid"><article><img src="assets/bafe.webp" width="300" height="284" loading="lazy" decoding="async" alt="BAFE Registered Organisation 303037"><div><h3>BAFE registered</h3><p>Fire safety work.<br>Registered organisation 303037.</p></div></article><article><img src="assets/ssaib.webp" width="300" height="214" loading="lazy" decoding="async" alt="SSAIB certificated"><div><h3>SSAIB certificated</h3><p>Electronic security systems, including intruder alarms, CCTV and access control.</p></div></article></div>'+internal('','about/certifications','View certification details and scope')+'<div class="industry-memberships"><h3>Industry &amp; community memberships</h3><ul><li><img src="assets/adsa.jpg" width="300" height="122" loading="lazy" decoding="async" alt="ADSA"><span>Automatic Door Suppliers Association</span></li><li><img src="assets/fia.webp" width="300" height="207" loading="lazy" decoding="async" alt="FIA"><span>Fire Industry Association</span></li><li><img src="assets/lanpac.webp" width="300" height="300" loading="lazy" decoding="async" alt="LANPAC"><span>Lancashire Partnership Against Crime</span></li></ul></div></section>'
 home+=cta('','A new system, or a fresh start?')
 shell('', 'Fire & security in Lancashire',home,tone='brand')
 route='services'
@@ -87,7 +89,7 @@ for c in DATA['categories']:
  route='services/'+c['slug']
  desc={'fire':'From identifying fire risks to installing and servicing the equipment that protects your building.','security':'Control access, identify incidents and protect your people and premises.','life':'Support evacuation, assistance calls and day-to-day care.'}[c['tone']]
  body=crumb(route,[('services','Services'),(None,c['title'])])+service_subnav(route)+intro(c['title'],{'fire':'Fire protection, from the first check.','security':'Security that fits your premises.','life':'Support when it matters most.'}[c['tone']],desc)
- body+='<section class="service-section" aria-labelledby="service-list-title"><div class="section-heading"><h2 id="service-list-title">'+c['title']+' services</h2><p>Explore the details on our official company website.</p></div><ul class="service-list">'+''.join(f'<li><div><h3>{ext(s["url"],e(s["title"]),"service-link")}</h3><p>{e(s["description"])}</p></div></li>' for s in c['services'])+'</ul></section>'
+ body+='<section class="service-section" aria-labelledby="service-list-title"><div class="section-heading"><h2 id="service-list-title">'+c['title']+' services</h2><p>Choose a service to see what it covers.</p></div><ul class="service-list">'+''.join(f'<li><div><h3>{internal(route,route+"/"+service_slug(s),e(s["title"]),"service-link")}</h3><p>{e(s["description"])}</p></div></li>' for s in c['services'])+'</ul></section>'
  dest='maintenance/fire-alarm-maintenance' if c['tone']=='fire' else 'maintenance'
  body+=f'<aside class="maintenance-link tone-maintenance"><span class="category-icon">{icon("maintenance")}</span><div><h2>{"Need fire alarm maintenance?" if c["tone"]=="fire" else "Looking for ongoing support?"}</h2><p>Servicing and takeover options for new and existing systems.</p></div>{button(url(route,dest),"Fire alarm maintenance" if c["tone"]=="fire" else "Maintenance &amp; Monitoring","secondary")}</aside>'
  body+=photo_gallery(route,c['tone'])+cta(route)
@@ -95,28 +97,28 @@ for c in DATA['categories']:
 route='maintenance'
 body=crumb(route,[(None,'Maintenance')])+intro('Maintenance &amp; Monitoring','Keep your protection working.','Scheduled servicing, monitoring and callout options. We can take over many systems installed by another provider.')
 body+=f'<a class="feature-link" href="{url(route,"maintenance/fire-alarm-maintenance")}"><span class="category-icon">{icon("fire")}</span><div><h2>Fire alarm maintenance</h2><p>Health checks, servicing and taking over an existing fire alarm.</p></div>{icon("arrow")}</a>'
-body+='<section class="content-section"><h2>A new provider. Keep what works.</h2><p>We also support CCTV, intruder alarms, access control, emergency lighting, gates and barriers.</p><ol class="steps"><li><h3>Start with a free health check</h3><p>Check the existing equipment and review what needs attention.</p></li><li><h3>Make the handover simple</h3><p>The team handles the takeover and liaises with monitoring centres where required.</p></li><li><h3>Keep working equipment</h3><p>Retain working equipment where possible and upgrade the parts that need attention.</p></li><li><h3>Plan ongoing support</h3><p>Agree scheduled visits, monitoring and callout arrangements.</p></li></ol>'+ext(OFFICIAL+'maintenance-and-monitoring-packages/','View official maintenance packages')+'</section>'
+body+='<section class="content-section"><h2>A new provider. Keep what works.</h2><p>We also support CCTV, intruder alarms, access control, emergency lighting, gates and barriers.</p><ol class="steps"><li><h3>Start with a free health check</h3><p>Check the existing equipment and review what needs attention.</p></li><li><h3>Make the handover simple</h3><p>The team handles the takeover and liaises with monitoring centres where required.</p></li><li><h3>Keep working equipment</h3><p>Retain working equipment where possible and upgrade the parts that need attention.</p></li><li><h3>Plan ongoing support</h3><p>Agree scheduled visits, monitoring and callout arrangements.</p></li></ol>'+internal(route,'contact','Ask about maintenance packages')+'</section>'
 body+=f'<aside class="portal-panel"><div><h2>Already a customer?</h2><p>Uptick keeps asset-level test records, defects, reports and certificates together.</p></div>{ext(PORTAL,"Open customer portal","button secondary")}</aside>'+photo_gallery(route,'maintenance')+cta(route)
 shell(route,'Maintenance & Monitoring',body,section='maintenance',tone='maintenance')
 route='maintenance/fire-alarm-maintenance'
 body=crumb(route,[('maintenance','Maintenance'),(None,'Fire alarm maintenance')])+intro('Fire alarm maintenance','Care for the system you rely on.','Servicing and support for existing fire alarm systems, including many systems installed by another provider.')
-body+='<div class="reading-layout"><section><h2>Start with your existing system</h2><p>The team can check the condition of your equipment, review what needs attention and discuss a maintenance package for your premises.</p><h2>What happens next?</h2><ul class="plain-list"><li>A free system health check and a review of the equipment.</li><li>A handover, including liaison with monitoring centres where required.</li><li>Keep working equipment where possible; identify any upgrades needed.</li><li>Agree servicing visits, monitoring and callout arrangements.</li></ul></section><aside class="help-panel"><h2>Discuss your fire alarm</h2><p>Contact the team about your site, current equipment and the support you need.</p>'+button(OFFICIAL+'contact-us/','Make an enquiry')+'<a class="text-link" href="tel:+441254416247">Call 01254 416247</a></aside></div>'
-body+='<div class="related-links">'+ext(OFFICIAL+'maintenance-and-monitoring-packages/','Official maintenance packages')+ext(OFFICIAL+'what-we-do/fire-safety-services/fire-alarm-systems/','Fire alarm systems on our company site')+'</div>'+photo_gallery(route,'fire')
+body+='<div class="reading-layout"><section><h2>Start with your existing system</h2><p>The team can check the condition of your equipment, review what needs attention and discuss a maintenance package for your premises.</p><h2>What happens next?</h2><ul class="plain-list"><li>A free system health check and a review of the equipment.</li><li>A handover, including liaison with monitoring centres where required.</li><li>Keep working equipment where possible; identify any upgrades needed.</li><li>Agree servicing visits, monitoring and callout arrangements.</li></ul></section><aside class="help-panel"><h2>Discuss your fire alarm</h2><p>Contact the team about your site, current equipment and the support you need.</p>'+button(url(route,'contact'),'Make an enquiry')+'<a class="text-link" href="tel:+441254416247">Call 01254 416247</a></aside></div>'
+body+='<div class="related-links">'+internal(route,'maintenance','Maintenance &amp; Monitoring')+internal(route,'services/fire-safety/fire-alarm-systems','Fire alarm systems')+'</div>'+photo_gallery(route,'fire')
 shell(route,'Fire alarm maintenance',body,section='maintenance',tone='maintenance')
 # About is also a directory, with short routes to each topic.
 ABOUT=[('team','Meet the team','The people looking after your protection.','people'),('coverage','Where we work','Darwen, Lancashire and the wider region.','pin'),('sectors','Who we work with','From local schools to manufacturing sites.','building'),('certifications','Certifications & memberships','Published registration and membership details.','check'),('news','News & advice','Checks, insights and practical advice.','news')]
 route='about'
 body=crumb(route,[(None,'About')])+intro('About 24/7 Protection','Local knowledge. Professional care.','24/7 Fire and Security Protection Ltd has traded as 24/7 Protection since 2018.')
 body+='<div class="topic-grid">'+''.join(f'<a class="topic-link" href="{url(route,"about/"+slug)}">{icon(ico)}<div><h2>{name}</h2><p>{desc}</p></div>{icon("arrow")}</a>' for slug,name,desc,ico in ABOUT)+'</div>'
-body+='<section class="content-section community"><h2>Part of our community</h2><p>Our commitments include support for local groups and charities, apprenticeships and staff development, recycling and digital-first working.</p>'+ext(OFFICIAL+'about/corporate-and-social-responsibility/','Our community commitments')+'</section>'
+body+='<section class="content-section community"><h2>Part of our community</h2><p>Our commitments include support for local groups and charities, apprenticeships and staff development, recycling and digital-first working.</p>'+internal(route,AWARD_ROUTE,'Read our Red Rose Awards story')+'</section>'
 shell(route,'About',body,section='about')
 route='about/team'
 body=crumb(route,[('about','About'),(None,'Team')])+intro('Our team','The people behind your protection.','Meet the team at 24/7 Protection.')+photo_gallery(route,'team')
-body+='<ul class="team-list">'+''.join(f'<li><h2>{e(p["name"])}</h2><p>{e(p["role"])}</p></li>' for p in DATA['team'])+'</ul>'+ext(OFFICIAL+'about/the-team/','Read the full team profiles')
+body+='<ul class="team-list">'+''.join(f'<li><h2>{e(p["name"])}</h2><p>{e(p["role"])}</p></li>' for p in DATA['team'])+'</ul>'+internal(route,'contact','Contact the team')
 shell(route,'Meet the team',body,section='about')
 route='about/coverage'
 body=crumb(route,[('about','About'),(None,'Coverage')])+intro('Where we work','Rooted in Darwen. Working across the region.','Lancashire is our core patch, including Darwen, Blackburn, Burnley and Preston.')
-body+='<div class="reading-layout"><section><h2>Across the wider region</h2><p>We also work in Manchester and parts of Yorkshire, including around Leeds, Bradford and Sheffield.</p>'+ext(OFFICIAL+'about/where-we-cover/','View the official coverage map')+'</section><aside class="help-panel"><h2>Outside these areas?</h2><p>Talk to us about your site and the support you need.</p>'+button(OFFICIAL+'contact-us/','Check your location')+'</aside></div>'
+body+='<div class="reading-layout"><section><h2>Across the wider region</h2><p>We also work in Manchester and parts of Yorkshire, including around Leeds, Bradford and Sheffield.</p>'+internal(route,'about/sectors','See the sectors we work with')+'</section><aside class="help-panel"><h2>Outside these areas?</h2><p>Talk to us about your site and the support you need.</p>'+button(url(route,'contact'),'Check your location')+'</aside></div>'
 shell(route,'Coverage',body,section='about')
 route='about/sectors'
 body=crumb(route,[('about','About'),(None,'Sectors')])+intro('Who we work with','Different buildings. The same care.','From a local school to a manufacturing site, each package starts with the needs of the building.')
@@ -124,15 +126,70 @@ body+='<div class="sector-list">'+''.join(f'<article><h2>{s["title"]}</h2><p>{s[
 shell(route,'Sectors',body,section='about')
 route='about/certifications'
 body=crumb(route,[('about','About'),(None,'Certifications')])+intro('Certifications &amp; memberships','Professional standards. Published details.','The company lists BAFE registration for fire safety work and SSAIB certification for electronic security.')
-body+='<section class="reading-copy"><h2>Registrations and memberships</h2><p>Alongside BAFE and SSAIB, the company lists ADSA, FIA and LANPAC memberships. Visit the official certifications page for the published details and scope.</p><ul class="cert-list"><li>BAFE</li><li>SSAIB</li><li>ADSA</li><li>FIA</li><li>LANPAC</li></ul>'+ext(OFFICIAL+'about/certifications/','View published certification details')+'</section>'
+body+='<div class="credential-grid"><article><img src="../../assets/bafe.webp" width="300" height="284" alt="BAFE Registered Organisation 303037"><div><h3>BAFE registered</h3><p>Registration ID 303037. Look up the business on the BAFE Fire Safety Register to check current coverage.</p></div></article><article><img src="../../assets/ssaib.webp" width="300" height="214" alt="SSAIB certificated"><div><h3>SSAIB certificated</h3><p>Reference LANC189. The SSAIB listing covers access control, intruder alarms and visual surveillance, plus BAFE SP203-1 design, installation, commissioning and handover, and maintenance.</p></div></article></div><section class="content-section"><h2>Industry &amp; community memberships</h2><p>ADSA, the Fire Industry Association and the Lancashire Partnership Against Crime are shown as memberships, not certification schemes.</p></section>'
+body+=internal(route,'','Back to the Home credentials',anchor='#home-credentials-title')
 shell(route,'Certifications & memberships',body,section='about')
+NEWS_NOTES = [
+ ('winter-checks','Winter checks for fire and security systems','If notifications or faults change with the weather, note where and when it happens and tell your service provider. Ask about standby battery condition and whether cameras still give useful pictures after dark.'),
+ ('cctv-coverage','When CCTV is not doing what you expect','A live picture does not always show that coverage is good. Review the view of the entrances and other areas the system is meant to cover. Changes to lighting, stock or the site layout can make an old setup less useful.'),
+ ('cctv-footage','Making sure CCTV footage is available when needed','Ask the person responsible for CCTV to confirm that recorded footage can be found and exported when needed. Check that the date and time are useful and that the system retains footage in line with your site’s policy.'),
+]
+NEWS_TITLES = [('red-rose-awards-2026','Red Rose Awards 2026: Small Business winner')]+[(slug,title) for slug,title,_ in NEWS_NOTES]
+
 route='about/news'
-body=crumb(route,[('about','About'),(None,'News')])+intro('News &amp; advice','Worth knowing.','Checks, insights and practical advice from the company blog.')
-body+='<ul class="news-list">'+''.join(f'<li>{ext(n["url"],e(n["title"]),"news-link")}</li>' for n in DATA['news'])+'</ul>'+ext(OFFICIAL+'blog/','All news &amp; articles')
+body=crumb(route,[('about','About'),(None,'News')])+intro('News &amp; advice','Worth knowing.','Checks, insights and practical advice on looking after fire and security systems.')
+body+='<ul class="news-list">'+''.join(f'<li>{internal(route,AWARD_ROUTE if slug=="red-rose-awards-2026" else route, e(title),"news-link",anchor="" if slug=="red-rose-awards-2026" else "#"+slug)}</li>' for slug,title in NEWS_TITLES)+'</ul>'
+for slug,title,copy in NEWS_NOTES:
+ body+=f'<section class="content-section reading-copy" id="{slug}"><h2>{e(title)}</h2><p>{e(copy)}</p></section>'
 shell(route,'News & advice',body,section='about')
 route='contact'
 body=crumb(route,[(None,'Contact')])+intro('Contact the team','Let’s talk about your site.','Get in touch about a survey, a new installation or taking over an existing system.')
-body+='<div class="contact-grid"><section><h2>Enquiries</h2><a class="contact-number" href="tel:+441254416247">01254 416247</a><a class="email" href="mailto:enquiries@247protection.co.uk">enquiries@247protection.co.uk</a>'+button(OFFICIAL+'contact-us/','Official enquiry form')+'<p class="form-note">Enquiries go directly to the company’s official website. This preview does not collect your details.</p></section><section><h2>Find us</h2><address><strong>24/7 Fire and Security Protection Ltd</strong><br>Wood Street, Darwen<br>Lancashire, BB3 1LS</address>'+ext(OFFICIAL,'Visit the company website')+'</section></div>'
+body+='<div class="contact-grid"><section><h2>Enquiries</h2><a class="contact-number" href="tel:+441254416247">01254 416247</a><a class="email" href="mailto:enquiries@247protection.co.uk">enquiries@247protection.co.uk</a>'+button(EMAIL,'Email the team')+'<p class="form-note">The email button opens your own mail app. This preview does not collect enquiries.</p></section><section><h2>Find us</h2><address><strong>24/7 Fire and Security Protection Ltd</strong><br>Wood Street, Darwen<br>Lancashire, BB3 1LS</address>'+internal(route,'about/coverage','See where we work')+'</section></div>'
 body+=f'<aside class="portal-panel"><div><h2>Customer portal</h2><p>Existing customers can sign in to Uptick for their records and reports.</p></div>{ext(PORTAL,"Sign in to Uptick","button secondary")}</aside><nav class="social-links" aria-label="Social media">'+ext('https://www.facebook.com/247fsp','Facebook')+ext('https://www.instagram.com/247_protection/','Instagram')+ext('https://www.linkedin.com/company/247fsp/','LinkedIn')+'</nav>'
 shell(route,'Contact',body,section='contact')
-print('Built 14 static pages.')
+route=AWARD_ROUTE
+body=crumb(route,[('about','About'),('about/news','News'),(None,'Red Rose Awards 2026')])+intro('Red Rose Awards 2026','Small Business Award winner.','24/7 Fire and Security Protection won the Small Business Award at the 2026 Lancashire Business View Red Rose Awards.')
+body+='<section class="home-award content-section"><div class="award-art"><img src="../../../assets/red-rose-award-2026.jpg" width="1024" height="307" alt="Red Rose Awards 2026 Small Business Award winner"></div><div><h2>Recognition for the Darwen team</h2><p>The award recognises the business and the people behind it. It is separate from the company’s fire and security certifications.</p><p class="form-note">Source: Red Rose Awards 2026 winners list, Small Business Award category.</p>'+internal(route,'about/team','Meet the team')+'</div></section>'
+shell(route,'Red Rose Awards 2026',body,section='about')
+
+SERVICE_NOTES = {
+ 'fire-risk-assessments': 'Tell us how the building is used, who uses it and whether anything has changed since the previous assessment.',
+ 'fire-alarm-systems': 'Tell us whether you need a new system, an extension or help looking after equipment already in place.',
+ 'fire-extinguishers': 'Share the type of premises, what equipment you already have and any changes to how the space is used.',
+ 'aspiration-systems': 'Tell us which areas need protection and what makes conventional detection difficult there.',
+ 'aov-systems': 'Let us know where the vents are, what controls them and whether this is a new installation or a service issue.',
+ 'access-control-and-door-entry-systems': 'Tell us which doors need control and how staff, visitors and contractors need to use them.',
+ 'intruder-alarm-systems': 'Tell us what you need to protect, how the premises are occupied and whether monitoring is already in place.',
+ 'cctv-systems': 'Tell us which areas and activities you need to see, how the site is lit and whether existing cameras will be kept.',
+ 'lockdown-systems': 'Tell us how your building already handles lockdown and which areas need to receive the alert.',
+ 'automatic-doors-gates-and-barriers': 'Tell us where the equipment is fitted, who uses it and whether you need installation or ongoing servicing.',
+ 'nurse-call-systems': 'Tell us about the rooms, resident or patient needs, and how staff should receive and acknowledge calls.',
+ 'disabled-refuge': 'Tell us where the refuge points and central control are, and whether you are planning a new installation or looking after an existing one.',
+ 'wc-alarms': 'Tell us how many accessible toilets there are and who needs to receive an assistance call.',
+ 'emergency-lighting': 'Share any existing records and let us know whether you need a new installation, a test visit or work on an existing system.',
+}
+for category in DATA['categories']:
+ parent='services/'+category['slug']
+ for item in category['services']:
+  slug=service_slug(item)
+  route=parent+'/'+slug
+  title=e(item['title'])
+  body=crumb(route,[('services','Services'),(parent,category['title']),(None,title)])
+  body+=intro(category['title'],title,e(item['description']))
+  body+='<section class="content-section reading-copy"><h2>What to tell us</h2><p>'+e(SERVICE_NOTES[slug])+'</p>'+internal(route,parent,'Back to '+category['title'])+'</section>'+cta(route)
+  shell(route,item['title'],body,section='services',tone=category['tone'])
+
+route='privacy'
+body=crumb(route,[(None,'Privacy')])+intro('Design preview','Privacy on this preview.','There are no accounts, analytics, tracking scripts or forms in this preview.')
+body+='<section class="content-section reading-copy"><h2>Hosting and external services</h2><p>GitHub Pages hosts the preview and logs visitor IP addresses for security. The customer portal and social links open services with their own privacy notices. If you choose to email the team, your mail app handles the message.</p><p class="form-note">This is a note about the design preview, not the privacy notice for 24/7 Protection’s operational website.</p></section>'
+shell(route,'Preview privacy',body)
+route='terms'
+body=crumb(route,[(None,'Terms')])+intro('Design preview','About this preview.','This site is a design preview, not a booking, payment or contracting service.')
+body+='<section class="content-section reading-copy"><h2>Service information</h2><p>For scope, current availability and the terms that apply to a quote or contract, speak to the team. Equipment photos are illustrative.</p>'+internal(route,'contact','Contact the team')+'</section>'
+shell(route,'Preview terms',body)
+route='credits'
+body=crumb(route,[(None,'Image credits')])+intro('Image credits','Credits for the images.','Equipment photos illustrate the service areas. They do not show work carried out by 24/7 Protection.')
+unique={p['file']:p for entries in PHOTOS.values() for p in entries}
+body+='<dl class="image-credits">'+''.join(f'<div id="{e(p["file"])}"><dt>{e(p["caption"])}</dt><dd>{e(p["author"])} · {e(p["license"])}</dd><dd>Source: {e(p["source"])}</dd>'+ (f'<dd>Licence: {e(p["license_url"])}</dd>' if p.get("license_url") else '')+'</div>' for p in unique.values())+'</dl>'
+shell(route,'Image credits',body)
+print('Built 32 static pages.')
