@@ -1,0 +1,132 @@
+{
+  "fire": [
+    {
+      "file": "smoke-detector.jpg",
+      "width": 1280,
+      "height": 853,
+      "alt": "Ceiling-mounted smoke detector. Representative equipment photograph.",
+      "caption": "Smoke detection",
+      "context": "Representative equipment photo, not a 24/7 installation.",
+      "source": "https://commons.wikimedia.org/wiki/File:Smoke_detector.JPG",
+      "author": "Tumi-1983",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "file": "fire-extinguisher.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "Fire extinguisher and manual call point beside an exit. Representative equipment photograph.",
+      "caption": "Extinguishers and call points",
+      "context": "Representative equipment photo, not a 24/7 installation.",
+      "source": "https://commons.wikimedia.org/wiki/File:Fire_extinguisher_with_ID_sign,_call_point_and_fire_action_sign.JPG",
+      "author": "KRoock74",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "security": [
+    {
+      "file": "cctv.jpg",
+      "width": 1280,
+      "height": 848,
+      "alt": "Two CCTV cameras on a building corner. Representative equipment photograph.",
+      "caption": "CCTV cameras",
+      "context": "Representative equipment photo, not a 24/7 installation.",
+      "source": "https://commons.wikimedia.org/wiki/File:AxisCCTV3.jpg",
+      "author": "Raysonho @ Open Grid Scheduler / Scalable Grid Engine",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "file": "access-control.jpg",
+      "width": 1280,
+      "height": 1707,
+      "alt": "Access-control readers and a keypad. Representative equipment photograph.",
+      "caption": "Access control",
+      "context": "Representative equipment photo, not a 24/7 installation.",
+      "source": "https://commons.wikimedia.org/wiki/File:Access_control_solutions_from_Axis_Communications.jpg",
+      "author": "Lindiloue",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  ],
+  "life": [
+    {
+      "file": "emergency-lighting.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "Corridor lighting shown with normal lighting and emergency lighting. Representative equipment photograph.",
+      "caption": "Normal and emergency lighting",
+      "context": "Representative equipment photo, not a 24/7 installation.",
+      "source": "https://commons.wikimedia.org/wiki/File:Emergency_light_at_hallway_in_building.jpg",
+      "author": "Darklanlan",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "file": "exit-sign.jpg",
+      "width": 1280,
+      "height": 960,
+      "alt": "Green emergency exit sign over a doorway. Representative equipment photograph.",
+      "caption": "Emergency exit signage",
+      "context": "Representative equipment photo, not a 24/7 installation.",
+      "source": "https://commons.wikimedia.org/wiki/File:Emergency_Exit_Sign_Europe_EU_(17490734555).jpg",
+      "author": "Tony Webster",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    }
+  ],
+  "maintenance": [
+    {
+      "file": "smoke-detector.jpg",
+      "width": 1280,
+      "height": 853,
+      "alt": "Ceiling-mounted smoke detector. Representative equipment photograph.",
+      "caption": "Smoke detection",
+      "context": "Representative equipment photo, not a 24/7 installation.",
+      "source": "https://commons.wikimedia.org/wiki/File:Smoke_detector.JPG",
+      "author": "Tumi-1983",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "file": "cctv.jpg",
+      "width": 1280,
+      "height": 848,
+      "alt": "Two CCTV cameras on a building corner. Representative equipment photograph.",
+      "caption": "CCTV cameras",
+      "context": "Representative equipment photo, not a 24/7 installation.",
+      "source": "https://commons.wikimedia.org/wiki/File:AxisCCTV3.jpg",
+      "author": "Raysonho @ Open Grid Scheduler / Scalable Grid Engine",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  ],
+  "team": [
+    {
+      "file": "robert-charnock.png",
+      "width": 768,
+      "height": 768,
+      "alt": "Robert Charnock, Co-owner and Operations Director",
+      "caption": "Robert Charnock",
+      "context": "Co-owner and Operations Director",
+      "source": "https://247protection.co.uk/about/the-team/",
+      "author": "24/7 Protection",
+      "license": "Company photograph",
+      "license_url": null
+    },
+    {
+      "file": "lucy-charnock.png",
+      "width": 768,
+      "height": 768,
+      "alt": "Lucy Charnock, Co-owner and Finance Director",
+      "caption": "Lucy Charnock",
+      "context": "Co-owner and Finance Director",
+      "source": "https://247protection.co.uk/about/the-team/",
+      "author": "24/7 Protection",
+      "license": "Company photograph",
+      "license_url": null
+    }
+  ]
+}

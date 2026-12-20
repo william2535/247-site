@@ -1,0 +1,192 @@
+{
+  "categories": [
+    {
+      "slug": "fire-safety",
+      "title": "Fire Safety",
+      "tone": "fire",
+      "description": "Fire alarms, risk assessments, extinguishers and smoke control.",
+      "services": [
+        {
+          "title": "Fire risk assessments",
+          "url": "https://247protection.co.uk/what-we-do/fire-safety-services/fire-risk-assessments/",
+          "description": "Site inspections, a written assessment and a prioritised list of actions."
+        },
+        {
+          "title": "Fire alarm systems",
+          "url": "https://247protection.co.uk/what-we-do/fire-safety-services/fire-alarm-systems/",
+          "description": "Design, installation, commissioning and servicing for conventional, addressable and wireless systems."
+        },
+        {
+          "title": "Fire extinguishers",
+          "url": "https://247protection.co.uk/what-we-do/fire-safety-services/fire-extinguishers/",
+          "description": "Supply, installation and servicing for the extinguishers appropriate to the premises."
+        },
+        {
+          "title": "Aspirating detection",
+          "url": "https://247protection.co.uk/what-we-do/fire-safety-services/aspiration-systems/",
+          "description": "Air-sampling smoke detection for applications that need earlier warning."
+        },
+        {
+          "title": "Automatic opening vents",
+          "url": "https://247protection.co.uk/what-we-do/fire-safety-services/aov-systems/",
+          "description": "Installation and maintenance of AOV systems for smoke control."
+        }
+      ]
+    },
+    {
+      "slug": "electronic-security",
+      "title": "Electronic Security",
+      "tone": "security",
+      "description": "CCTV, intruder alarms and access control for people and premises.",
+      "services": [
+        {
+          "title": "Access control and door entry",
+          "url": "https://247protection.co.uk/what-we-do/electronic-security-services/access-control-and-door-entry-systems/",
+          "description": "Manage who can enter a site, from single doors to larger installations."
+        },
+        {
+          "title": "Intruder alarms",
+          "url": "https://247protection.co.uk/what-we-do/electronic-security-services/intruder-alarm-systems/",
+          "description": "Intruder detection suited to the building, with monitored options where appropriate."
+        },
+        {
+          "title": "CCTV systems",
+          "url": "https://247protection.co.uk/what-we-do/electronic-security-services/cctv-systems/",
+          "description": "Camera systems for surveillance, recording and incident review."
+        },
+        {
+          "title": "Lockdown systems",
+          "url": "https://247protection.co.uk/what-we-do/electronic-security-services/lockdown-systems/",
+          "description": "Site-wide alerts and controls to support a building\u2019s lockdown procedures."
+        },
+        {
+          "title": "Automatic doors, gates and barriers",
+          "url": "https://247protection.co.uk/what-we-do/electronic-security-services/automatic-doors-gates-and-barriers/",
+          "description": "Automated pedestrian and vehicle access, with installation and servicing."
+        }
+      ]
+    },
+    {
+      "slug": "life-safety",
+      "title": "Life Safety",
+      "tone": "life",
+      "description": "Emergency lighting, refuge communication and assistance calls.",
+      "services": [
+        {
+          "title": "Nurse call",
+          "url": "https://247protection.co.uk/what-we-do/other-life-safety-services/nurse-call-systems/",
+          "description": "Patient and resident call systems for healthcare and care settings."
+        },
+        {
+          "title": "Disabled refuge and EVCS",
+          "url": "https://247protection.co.uk/what-we-do/other-life-safety-services/disabled-refuge/",
+          "description": "Emergency voice communication between refuge points and a central control point."
+        },
+        {
+          "title": "Accessible WC alarms",
+          "url": "https://247protection.co.uk/what-we-do/other-life-safety-services/wc-alarms/",
+          "description": "Assistance alarms for accessible toilets."
+        },
+        {
+          "title": "Emergency lighting",
+          "url": "https://247protection.co.uk/what-we-do/other-life-safety-services/emergency-lighting/",
+          "description": "Escape-route lighting, installation and ongoing testing and servicing."
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "name": "Robert Charnock",
+      "role": "Co-owner and Operations Director"
+    },
+    {
+      "name": "Lucy Charnock",
+      "role": "Co-owner and Finance Director"
+    },
+    {
+      "name": "Karl Price",
+      "role": "Technical Manager"
+    },
+    {
+      "name": "Daniel Devitt",
+      "role": "Operations Manager"
+    },
+    {
+      "name": "Mark Webb",
+      "role": "Service Supervisor"
+    },
+    {
+      "name": "Harry Eccles",
+      "role": "Installation Engineer"
+    },
+    {
+      "name": "Mark Dunkerley",
+      "role": "Installation Engineer"
+    },
+    {
+      "name": "Jason Johanson",
+      "role": "Installation Engineer"
+    },
+    {
+      "name": "Leah Earnshaw",
+      "role": "Office Administrator"
+    },
+    {
+      "name": "Will Flood",
+      "role": "Systems Engineer"
+    },
+    {
+      "name": "Jack Marsh",
+      "role": "Trainee Engineer"
+    },
+    {
+      "name": "Ruby",
+      "role": "Office dog"
+    }
+  ],
+  "sectors": [
+    {
+      "title": "Education",
+      "description": "Fire and security systems for schools and colleges."
+    },
+    {
+      "title": "Healthcare",
+      "description": "Fire detection, nurse call and monitoring for care homes, clinics and hospitals."
+    },
+    {
+      "title": "Commercial",
+      "description": "Integrated protection for workplaces, staff and business assets."
+    },
+    {
+      "title": "Industrial",
+      "description": "Fire protection, CCTV and access management for warehouses and manufacturing sites."
+    },
+    {
+      "title": "Hospitality",
+      "description": "Systems suited to hotels, gyms and leisure venues."
+    }
+  ],
+  "news": [
+    {
+      "title": "Winter checks for fire and security systems",
+      "url": "https://247protection.co.uk/winter-is-hard-on-fire-and-security-systems/"
+    },
+    {
+      "title": "When CCTV is not doing what you expect",
+      "url": "https://247protection.co.uk/part-4-when-the-cameras-arent-really-watching/"
+    },
+    {
+      "title": "Making sure CCTV footage is available when needed",
+      "url": "https://247protection.co.uk/part-3-the-footage-that-wasnt-there/"
+    }
+  ],
+  "clients": [
+    "Darwen Cricket Club",
+    "Pets Choice",
+    "Blackburn Youth Zone",
+    "St Wilfrid\u2019s Academy",
+    "English Football League",
+    "Blackburn Empire Theatre"
+  ]
+}

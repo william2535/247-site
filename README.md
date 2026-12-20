@@ -1,23 +1,36 @@
-# 24/7 Protection website preview
+# 24/7 Protection directory preview
 
-Static design preview, published by the repository's existing GitHub Pages deployment from `main` at https://william2535.github.io/247-site/. This is not the production company website.
+Static, white-only website preview published by the existing GitHub Pages deployment from `main`: https://william2535.github.io/247-site/ . This repository does not publish to the production company site.
 
-## Local preview
+## Pages and journeys
 
-Run `python -m http.server 3000` from this directory, then open http://localhost:3000.
+- Home: compact introduction, phone button and four service shortcuts.
+- `/services/`: Fire Safety, Electronic Security and Life Safety. Each category has its own page with the existing official service links (5 + 5 + 4).
+- `/maintenance/`: servicing, takeovers, monitoring and an immediate link to `/maintenance/fire-alarm-maintenance/` (two taps from Home).
+- `/about/`: directory for team, coverage, sectors, certifications and news, each on its own page.
+- `/contact/`: official phone, email, address, enquiry destination and separate Uptick portal.
 
-- `index.html`: company content, official destinations and illustrative SVG.
-- `styles.css`: responsive layout, Daylight/Midnight/Signal palettes and reduced-motion rules.
-- `site.js`: progressive enhancement for theme links, mobile navigation and one-time section reveals.
+Every route is a real directory containing `index.html`; direct links work on GitHub Pages without a client router or redirect fallback. All navigation is ordinary browser navigation, preserving Back/Forward behavior. Main navigation has four links, with a single Menu disclosure on phones. JavaScript enhances that disclosure only; without it, the navigation stays visible.
 
-Daylight is the default. Direct links use `?style=daylight`, `?style=midnight` or `?style=signal`; an unknown value falls back to Daylight. Theme changes preserve the current section. No theme preference is stored, no third-party requests are made by the page, and no forms, analytics or tracking are included. The mobile navigation remains available without JavaScript. Reduced-motion mode disables all transitions and animations.
+## Editing and running
 
-## Content and assets
+Edit `content/company.json`, `content/photos.json`, `scripts/build.py`, `styles.css` or `site.js`. Regenerate all pages with:
 
-Company information and all 14 service destinations were checked against https://247protection.co.uk/. Enquiries, detailed service information and portal sign-in stay on their official destinations.
+```sh
+python scripts/build.py
+python -m http.server 3000
+```
 
-`assets/247-logo.webp` is the unchanged official company logo from https://247protection.co.uk/wp-content/uploads/2025/07/247logo.webp. The inline building graphic is an illustration, labelled as such, and does not depict an actual installation.
+The generator uses only Python's standard library. Commit the generated HTML with source changes; Pages serves these files directly. No runtime dependencies, fonts, analytics, forms or third-party scripts are loaded.
 
-## Release checks
+Themes and the picker have been removed. Older `?style=` links simply display the white site. There are no entrance animations; reduced-motion preferences disable the small hover transitions.
 
-Before publishing, check phone (including 320px), tablet and desktop widths in all three themes: no overflow or clipping, visible service links, text contrast, keyboard focus, menu open/close and anchor navigation, direct theme links, phone and portal destinations, reduced motion and the no-JavaScript fallback. Publishing changes only this GitHub Pages preview; it does not update the production site.
+## Content and photography
+
+Company information, team entries, contact details and all 14 official service links are retained from the latest verified preview. Enquiries stay on https://247protection.co.uk/contact-us/ and portal sign-in on https://protection.onuptick.com/login/ . Every page retains `noindex, nofollow` and the design-preview label.
+
+The company logo and two identified team portraits come from the official company site. Equipment photography comes from Wikimedia Commons under the licenses listed in [assets/CREDITS.md](assets/CREDITS.md). Those photographs are explicitly labelled as representative equipment, not company installations. Image files are unchanged source thumbnails; the layout scales them proportionally without cropping. Photo credits link to their sources and licenses beside each image. Do not portray this imagery as evidence of company projects or replace licensing information with a generic stock-image credit.
+
+## Before publishing
+
+Check all 14 routes at phone, tablet and desktop widths, including direct links, Back/Forward, keyboard focus, mobile Menu, no-script navigation, contrast and overflow. Confirm Home's four shortcuts and phone/portal links are visible near the top. Complete Home → Maintenance → Fire alarm maintenance in two taps. Preserve the official service destinations and prevent requests to tracking or third-party assets.

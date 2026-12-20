@@ -1,0 +1,35 @@
+# Photo credits
+
+Equipment photos are representative images, not 24/7 Protection installations. Files are unchanged Wikimedia thumbnails, displayed proportionally without cropping. Each file retains its stated license; the page text is not licensed by these photo licenses.
+
+## smoke-detector.jpg
+
+**Smoke detector.JPG** — Tumi-1983. [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0). [Source and original file](https://commons.wikimedia.org/wiki/File:Smoke_detector.JPG).
+
+## fire-extinguisher.jpg
+
+**Fire extinguisher with ID sign, call point and fire action sign.JPG** — KRoock74. [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0). [Source and original file](https://commons.wikimedia.org/wiki/File:Fire_extinguisher_with_ID_sign,_call_point_and_fire_action_sign.JPG).
+
+## cctv.jpg
+
+**AxisCCTV3.jpg** — Raysonho @ Open Grid Scheduler / Scalable Grid Engine. [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en). [Source and original file](https://commons.wikimedia.org/wiki/File:AxisCCTV3.jpg).
+
+## access-control.jpg
+
+**Access control solutions from Axis Communications.jpg** — Lindiloue. [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en). [Source and original file](https://commons.wikimedia.org/wiki/File:Access_control_solutions_from_Axis_Communications.jpg).
+
+## emergency-lighting.jpg
+
+**Emergency light at hallway in building.jpg** — Darklanlan. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0). [Source and original file](https://commons.wikimedia.org/wiki/File:Emergency_light_at_hallway_in_building.jpg).
+
+## exit-sign.jpg
+
+**Emergency Exit Sign Europe EU (17490734555).jpg** — Tony Webster. [CC BY 2.0](https://creativecommons.org/licenses/by/2.0). [Source and original file](https://commons.wikimedia.org/wiki/File:Emergency_Exit_Sign_Europe_EU_(17490734555).jpg).
+
+## Company assets
+
+- `247-logo.webp`: [official company logo](https://247protection.co.uk/wp-content/uploads/2025/07/247logo.webp).
+- `robert-charnock.png`: Robert Charnock, Co-owner and Operations Director. [Official portrait](https://247protection.co.uk/wp-content/uploads/2026/12/cropped-Rob-Charnock-768x768.png).
+- `lucy-charnock.png`: Lucy Charnock, Co-owner and Finance Director. [Official portrait](https://247protection.co.uk/wp-content/uploads/2026/12/Lucy-Charnock-768x768.png).
+
+Company images are sourced from the official website for this company preview, not offered under a stock-image license. [Official team page](https://247protection.co.uk/about/the-team/).
