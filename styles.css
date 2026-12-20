@@ -1976,3 +1976,26 @@ main {
 @media (forced-colors: active) {
   .home-credentials .credential-grid article:has(> img[src$="/bafe.webp"])::before { display: none; }
 }
+
+/* A matching SSAIB treatment, using its blue and sage palette. */
+.home-credentials .credential-grid article:has(> img[src$="/ssaib.webp"]) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: #cbd9df;
+  background: linear-gradient(117deg, #fff 22%, #fff 46%, #eef3fa 87%, #edf5f1 100%);
+}
+.home-credentials .credential-grid article:has(> img[src$="/ssaib.webp"])::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(144deg, transparent 58%, #3a7c641a 82% 83.4%, transparent 84%),
+    url("assets/credentials-rosette.svg") right -16px top 44% / clamp(126px, 22vw, 176px) auto no-repeat;
+  opacity: .29;
+}
+@media (forced-colors: active) {
+  .home-credentials .credential-grid article:has(> img[src$="/ssaib.webp"])::before { display: none; }
+}
