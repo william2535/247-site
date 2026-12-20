@@ -1,30 +1,54 @@
+#home-award { display: block; margin-bottom: clamp(24px, 4vw, 42px); }
 #home-award .award-team-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(85px, 35%);
+  grid-template-columns: minmax(0,1fr) minmax(100px,46%);
   align-items: center;
-  gap: clamp(10px, 3vw, 25px);
+  gap: clamp(12px,3vw,34px);
   margin-bottom: 14px;
 }
 #home-award .award-team-heading h2 {
-  font-size: clamp(1.32rem, 5.1vw, 2.55rem);
+  font-size: clamp(1.25rem,5.3vw,2.75rem);
   line-height: 1.14;
   overflow-wrap: break-word;
 }
 #home-award .award-team-heading .award-year {
-  font-size: clamp(.91rem, 2.6vw, 1.125rem);
+  font-size: clamp(.86rem,2.6vw,1.125rem);
   margin-bottom: 0;
 }
-#home-award .award-team-photo {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  height: auto;
-  padding: 3px;
-  border: 1px solid #e8cfd4;
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 5px 15px #4a14220d;
+#home-award .award-team-photo { display:block; width:100%; height:auto; border:0; padding:0; }
+.home-award-stars {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(8px, 2.9vw, 16px);
+  padding: 10px 0 14px;
 }
-@media (min-width: 701px) and (max-width: 980px) {
-  #home-award .award-team-heading h2 { font-size: clamp(1.35rem, 3.1vw, 2rem); }
+.award-star {
+  display: block;
+  flex: none;
+  width: clamp(21px,6vw,30px);
+  aspect-ratio: 1;
+  background: linear-gradient(146deg,#fff1b3 0%,#e5b949 48%,#ad741d 83%);
+  clip-path: polygon(50% 0%,64% 34%,100% 38%,73% 63%,81% 100%,50% 80%,19% 100%,27% 63%,0% 38%,36% 34%);
+  position: relative;
+}
+.award-star-2,.award-star-4 { width: clamp(25px,7vw,35px); }
+.award-star-3 { width: clamp(32px,9vw,44px); }
+.award-star::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(110deg,transparent 28%,#fffbe4 50%,transparent 72%);
+  transform:translateX(-120%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-award-stars.has-shone .award-star::after { animation: award-shine .75s ease-out calc(var(--delay, 0ms)) both; }
+  .award-star-2 { --delay: 105ms; }
+  .award-star-3 { --delay: 210ms; }
+  .award-star-4 { --delay: 315ms; }
+  .award-star-5 { --delay: 420ms; }
+}
+@keyframes award-shine { to { transform:translateX(120%); } }
+@media (forced-colors: active) {
+  .award-star { forced-color-adjust:none; background: CanvasText; }
 }
