@@ -52,9 +52,9 @@ def photo_gallery(route,key):
 def directory_art(tone,studio):
  if studio:return f'<span class="studio-art studio-{tone}" aria-hidden="true"><span></span></span>'
  return f'<span class="category-icon">{icon(tone)}</span>'
-def service_cards(route,maintenance=True,studio=False):
+def service_cards(route,maintenance=True,studio=False,maintenance_desc="Servicing, system takeovers and ongoing support."):
  cats=[*DATA['categories']]
- if maintenance:cats.append({'slug':'maintenance','tone':'maintenance','title':'Maintenance &amp; Monitoring','description':'Servicing, system takeovers and ongoing support.'})
+ if maintenance:cats.append({'slug':'maintenance','tone':'maintenance','title':'Maintenance &amp; Monitoring','description':maintenance_desc})
  return '<div class="directory-grid">'+''.join(f'<a class="directory-card tone-{c["tone"]}" href="{url(route,"maintenance" if c["slug"]=="maintenance" else "services/"+c["slug"])}">{directory_art(c["tone"],studio)}<span class="card-content"><h2>{c["title"]}</h2><p>{e(c["description"])}</p></span><span class="card-arrow">{icon("arrow")}</span></a>' for c in cats)+'</div>'
 def service_subnav(route):
  return '<nav class="category-nav" aria-label="Service categories">'+''.join(f'<a class="tone-{c["tone"]}" href="{url(route,"services/"+c["slug"])}"'+(' aria-current="page"' if route=='services/'+c['slug'] else '')+f'>{c["title"]}</a>' for c in DATA['categories'])+'</nav>'
@@ -62,7 +62,7 @@ def cta(route,title='Not sure what your site needs?'):
  return f'<aside class="enquiry-strip"><div><h2>{title}</h2><p>Talk to the team about your building and existing equipment.</p></div>{button(url(route,"contact"),"Make an enquiry")}</aside>'
 def shell(route,title,body,section='',tone='brand'):
  nav=''.join(f'<a href="{url(route,slug)}"'+(' aria-current="page"' if route==slug else ' aria-current="true"' if section==slug else '')+f'>{label}</a>' for slug,label in [('services','Services'),('maintenance','Maintenance'),('about','About'),('contact','Contact')])
- studio_css='<link rel="stylesheet" href="./home-studio.css?v=brand-headline">' if not route else ''
+ studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v=service-directory">' if route in ('','services') else ''
  html=f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=independent">{studio_css}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
 <div class="preview-bar"><div class="wrap"><span><span class="preview-dot" aria-hidden="true"></span> Design preview</span>{ext(OFFICIAL,'Company website','preview-link')}</div></div>
@@ -84,7 +84,9 @@ home+='<section class="home-award home-section" id="home-award" aria-labelledby=
 home+='<a class="about-skyline" id="about-banner" href="'+url('','about')+'" aria-labelledby="about-banner-title"><img class="about-skyline-art" src="assets/darwen-skyline.svg" width="174" height="90" alt="" decoding="async"><span class="about-skyline-copy"><span class="about-skyline-eyebrow">A team close to home</span><span class="about-skyline-line"><span class="about-skyline-title" id="about-banner-title">About 24/7 Protection</span><span class="about-skyline-arrow" aria-hidden="true">'+icon('arrow')+'</span></span></span></a>'
 shell('', 'Fire & security in Lancashire',home,tone='brand')
 route='services'
-shell(route,'Services',crumb(route,[(None,'Services')])+intro('Our services','Find the right protection.','Choose a service area to see how we can help your building.')+service_cards(route,False)+f'<aside class="maintenance-link tone-maintenance"><span class="category-icon">{icon("maintenance")}</span><div><h2>Already have a system?</h2><p>Explore servicing, monitoring and taking over equipment installed by another provider.</p></div>{button(url(route,"maintenance"),"Maintenance &amp; Monitoring","secondary")}</aside>',section='services')
+body=crumb(route,[(None,'Services')])+intro('Our services','Find the right protection.','Choose a service area to see how we can help your building.')
+body+='<section class="services-directory" aria-label="Choose a service">'+service_cards(route,studio=True,maintenance_desc='Already have a system? Explore servicing, monitoring and taking over equipment installed by another provider.')+'<p class="studio-caption">Illustrative equipment images.</p></section>'
+shell(route,'Services',body,section='services')
 for c in DATA['categories']:
  route='services/'+c['slug']
  desc={'fire':'From identifying fire risks to installing and servicing the equipment that protects your building.','security':'Control access, identify incidents and protect your people and premises.','life':'Support evacuation, assistance calls and day-to-day care.'}[c['tone']]

@@ -1,5 +1,5 @@
-/* Home only. The full card is one link; a visible arrow signals the action. */
-.home-directory .directory-card {
+/* Home and Services. The full card is one link; a visible arrow signals the action. */
+:is(.home-directory,.services-directory) .directory-card {
   grid-template-rows: auto 1fr;
   align-content: start;
   gap: .55rem;
@@ -11,13 +11,13 @@
   box-shadow: 0 2px 6px #203e5410;
   cursor: pointer;
 }
-.home-directory .tone-fire { --card-edge:#e2c2c5; --studio-glow:#f7e1e2; --arrow-ink:#88434c; }
-.home-directory .tone-security { --card-edge:#c5d5e9; --studio-glow:#deebfa; --arrow-ink:#315d8a; }
-.home-directory .tone-life { --card-edge:#c3dfd4; --studio-glow:#ddf1e7; --arrow-ink:#326857; }
-.home-directory .tone-maintenance { --card-edge:#e4d7bc; --studio-glow:#f7edda; --arrow-ink:#785c31; }
-.home-directory .card-content { padding-inline:.45rem; }
-.home-directory .directory-card h2 { color:var(--text); max-width:none; }
-.home-directory .directory-card .card-arrow {
+:is(.home-directory,.services-directory) .tone-fire { --card-edge:#e2c2c5; --studio-glow:#f7e1e2; --arrow-ink:#88434c; }
+:is(.home-directory,.services-directory) .tone-security { --card-edge:#c5d5e9; --studio-glow:#deebfa; --arrow-ink:#315d8a; }
+:is(.home-directory,.services-directory) .tone-life { --card-edge:#c3dfd4; --studio-glow:#ddf1e7; --arrow-ink:#326857; }
+:is(.home-directory,.services-directory) .tone-maintenance { --card-edge:#e4d7bc; --studio-glow:#f7edda; --arrow-ink:#785c31; }
+:is(.home-directory,.services-directory) .card-content { padding-inline:.45rem; }
+:is(.home-directory,.services-directory) .directory-card h2 { color:var(--text); max-width:none; }
+:is(.home-directory,.services-directory) .directory-card .card-arrow {
   display:grid;
   place-items:center;
   position:absolute;
@@ -30,20 +30,20 @@
   background: #fff;
   color: var(--arrow-ink);
 }
-.home-directory .card-arrow svg { width:16px; height:16px; }
-.home-directory .directory-card:focus-visible { outline:3px solid var(--brand); outline-offset:3px; }
-.home-directory .directory-card:is(:active,:focus-visible) .card-arrow {
+:is(.home-directory,.services-directory) .card-arrow svg { width:16px; height:16px; }
+:is(.home-directory,.services-directory) .directory-card:focus-visible { outline:3px solid var(--brand); outline-offset:3px; }
+:is(.home-directory,.services-directory) .directory-card:is(:active,:focus-visible) .card-arrow {
   color: #fff;
   background: var(--arrow-ink);
   border-color: var(--arrow-ink);
 }
 @media (hover:hover) {
-  .home-directory .directory-card:hover {
+  :is(.home-directory,.services-directory) .directory-card:hover {
     border-color: color-mix(in srgb,var(--arrow-ink) 48%,var(--card-edge));
     box-shadow: 0 4px 12px #203e541c;
   }
-  .home-directory .directory-card:hover h2 { text-decoration:underline; text-underline-offset:.16em; }
-  .home-directory .directory-card:hover .card-arrow { color:#fff; background:var(--arrow-ink); border-color:var(--arrow-ink); }
+  :is(.home-directory,.services-directory) .directory-card:hover h2 { text-decoration:underline; text-underline-offset:.16em; }
+  :is(.home-directory,.services-directory) .directory-card:hover .card-arrow { color:#fff; background:var(--arrow-ink); border-color:var(--arrow-ink); }
 }
 .studio-art {
   display:grid;
@@ -73,14 +73,47 @@
 .studio-maintenance { --studio-x:92.79%; --studio-y:85.55%; }
 .studio-caption { margin-top:.45rem; font-size:.75rem; color:var(--soft); }
 @media(max-width:700px) {
-  .home-directory .directory-card { gap:.44rem; padding:.5rem .45rem .7rem; }
-  .home-directory .card-content { padding-inline:.3rem; }
-  .home-directory .directory-card .card-arrow { right:.49rem; top:.49rem; width:1.65rem; height:1.65rem; }
-  .home-directory .card-arrow svg { width:14px; height:14px; }
+  :is(.home-directory,.services-directory) .directory-card { gap:.44rem; padding:.5rem .45rem .7rem; }
+  :is(.home-directory,.services-directory) .card-content { padding-inline:.3rem; }
+  :is(.home-directory,.services-directory) .directory-card .card-arrow { right:.49rem; top:.49rem; width:1.65rem; height:1.65rem; }
+  :is(.home-directory,.services-directory) .card-arrow svg { width:14px; height:14px; }
   .studio-art { height:clamp(3.8rem,16vw,5.4rem); }
 }
 @media (forced-colors: active) {
-  .home-directory .directory-card,.home-directory .directory-card .card-arrow { border-color: LinkText; }
+  :is(.home-directory,.services-directory) .directory-card,:is(.home-directory,.services-directory) .directory-card .card-arrow { border-color: LinkText; }
+}
+/* Services keeps the full descriptions in compact, readable rows. */
+.services-directory > .directory-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 18px);
+}
+.services-directory .directory-grid > .directory-card {
+  grid-template-columns: clamp(74px, 10vw, 125px) minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  align-items: center;
+  column-gap: clamp(9px, 1.5vw, 17px);
+  min-height: 126px;
+  padding: 14px 15px 14px 11px;
+}
+.services-directory .directory-grid .card-content { padding: 0; }
+.services-directory .directory-card h2 {
+  padding-right: 34px;
+  color: var(--brand);
+  font-size: clamp(1.04rem, 2vw, 1.23rem);
+  line-height: 1.18;
+}
+.services-directory .directory-card p { margin-top: 5px; color:var(--soft); font-size: .93rem; line-height: 1.42; }
+.services-directory .directory-grid .card-arrow { right: .65rem; top: .65rem; }
+.services-directory .studio-art { height: clamp(62px, 11vw, 102px); }
+@media (max-width: 780px) {
+  .services-directory > .directory-grid { grid-template-columns: minmax(0,1fr); }
+  .services-directory .directory-grid > .directory-card {
+    grid-template-columns: clamp(68px, 20vw, 108px) minmax(0,1fr);
+    min-height: 108px;
+    padding: 12px 12px 12px 8px;
+  }
+  .services-directory .studio-art { height: clamp(60px, 18vw, 87px); }
+  .services-directory .directory-card p { font-size: .87rem; }
 }
 /* Compact About link, with the chosen Darwen skyline artwork. */
 .home-page .about-skyline {
