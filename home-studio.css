@@ -1,52 +1,87 @@
-/* Home only: one optimised image supplies the four decorative equipment crops.
-   The card headings remain real text. The source board labels are outside the crops. */
+/* Home only. The full card is one link; a visible arrow signals the action. */
 .home-directory .directory-card {
   grid-template-rows: auto 1fr;
-  gap: .65rem;
-  min-height: 0;
-  padding: .55rem .55rem .85rem;
-  border: 1px solid var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 56%, transparent);
-  border-radius: .85rem;
-  background: transparent;
   align-content: start;
+  gap: .55rem;
+  min-height: 0;
+  padding: .6rem .6rem .82rem;
+  border: 1px solid var(--card-edge);
+  border-radius: .9rem;
+  background: #fff;
+  box-shadow: 0 2px 6px #203e5410;
+  cursor: pointer;
 }
-.home-directory .directory-card:hover {border-color:var(--accent)}
-.home-directory .card-content {padding-inline:.45rem}
-.home-directory .directory-card h2 {color:var(--text);max-width:none}
-.home-directory .directory-card .card-arrow {right:.9rem;top:auto;bottom:.95rem}
-.home-directory .card-content p {padding-right:1.2rem}
+.home-directory .tone-fire { --card-edge:#e2c2c5; --studio-glow:#f7e1e2; --arrow-ink:#88434c; }
+.home-directory .tone-security { --card-edge:#c5d5e9; --studio-glow:#deebfa; --arrow-ink:#315d8a; }
+.home-directory .tone-life { --card-edge:#c3dfd4; --studio-glow:#ddf1e7; --arrow-ink:#326857; }
+.home-directory .tone-maintenance { --card-edge:#e4d7bc; --studio-glow:#f7edda; --arrow-ink:#785c31; }
+.home-directory .card-content { padding-inline:.45rem; }
+.home-directory .directory-card h2 { color:var(--text); max-width:none; }
+.home-directory .directory-card .card-arrow {
+  display:grid;
+  place-items:center;
+  position:absolute;
+  right:.62rem;
+  top:.62rem;
+  width:1.85rem;
+  height:1.85rem;
+  border:1px solid var(--card-edge);
+  border-radius:50%;
+  background: #fff;
+  color: var(--arrow-ink);
+}
+.home-directory .card-arrow svg { width:16px; height:16px; }
+.home-directory .directory-card:focus-visible { outline:3px solid var(--brand); outline-offset:3px; }
+.home-directory .directory-card:is(:active,:focus-visible) .card-arrow {
+  color: #fff;
+  background: var(--arrow-ink);
+  border-color: var(--arrow-ink);
+}
+@media (hover:hover) {
+  .home-directory .directory-card:hover {
+    border-color: color-mix(in srgb,var(--arrow-ink) 48%,var(--card-edge));
+    box-shadow: 0 4px 12px #203e541c;
+  }
+  .home-directory .directory-card:hover h2 { text-decoration:underline; text-underline-offset:.16em; }
+  .home-directory .directory-card:hover .card-arrow { color:#fff; background:var(--arrow-ink); border-color:var(--arrow-ink); }
+}
 .studio-art {
   display:grid;
   place-items:center;
   height:clamp(6rem,9vw,8.2rem);
-  overflow:hidden;
-  background:transparent;
-  border-radius:.57rem;
+  background: radial-gradient(ellipse 56% 58% at 49% 55%,var(--studio-glow),transparent 96%);
 }
 .studio-art > span {
   display:block;
   width:auto;
   height:100%;
-  max-width:100%;
+  max-width:90%;
   aspect-ratio:484 / 426;
   background-image:url("./assets/home-studio-kit.webp");
   background-size:231.82% 329.11%;
   background-repeat:no-repeat;
   background-position:var(--studio-x) var(--studio-y);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 11% 89%,transparent),linear-gradient(0deg,transparent,#000 9% 92%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 11% 89%,transparent),linear-gradient(0deg,transparent,#000 9% 92%,transparent);
+  mask-composite:intersect;
+  mix-blend-mode:multiply;
 }
-.studio-fire {--studio-bg:#f6e6e5;--studio-x:7.21%;--studio-y:27.66%}
-.studio-security {--studio-bg:#e6ecf4;--studio-x:92.79%;--studio-y:27.66%}
-.studio-life {--studio-bg:#e5efea;--studio-x:7.21%;--studio-y:85.55%}
-.studio-maintenance {--studio-bg:#f6eee4;--studio-x:92.79%;--studio-y:85.55%}
-.studio-caption {margin-top:.45rem;font-size:.75rem;color:var(--soft)}
+.studio-fire { --studio-x:7.21%; --studio-y:27.66%; }
+.studio-security { --studio-x:92.79%; --studio-y:27.66%; }
+.studio-life { --studio-x:7.21%; --studio-y:85.55%; }
+.studio-maintenance { --studio-x:92.79%; --studio-y:85.55%; }
+.studio-caption { margin-top:.45rem; font-size:.75rem; color:var(--soft); }
 @media(max-width:700px) {
-  .home-directory .directory-card {gap:.45rem;padding:.4rem .4rem .65rem}
-  .home-directory .card-content {padding-inline:.3rem}
-  .home-directory .directory-card .card-arrow {display:none}
-  .studio-art {height:clamp(3.7rem,16vw,5.4rem)}
+  .home-directory .directory-card { gap:.44rem; padding:.5rem .45rem .7rem; }
+  .home-directory .card-content { padding-inline:.3rem; }
+  .home-directory .directory-card .card-arrow { right:.49rem; top:.49rem; width:1.65rem; height:1.65rem; }
+  .home-directory .card-arrow svg { width:14px; height:14px; }
+  .studio-art { height:clamp(3.8rem,16vw,5.4rem); }
 }
-
+@media (forced-colors: active) {
+  .home-directory .directory-card,.home-directory .directory-card .card-arrow { border-color: LinkText; }
+}
 /* Compact About link, with the chosen Darwen skyline artwork. */
 .home-page .about-skyline {
   position: relative;
