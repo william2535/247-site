@@ -1953,3 +1953,26 @@ main {
 @media (forced-colors: active) {
   .home-credentials::before, .home-credentials::after { display: none; }
 }
+
+/* BAFE-inspired card background only; the official registration mark is unchanged. */
+.home-credentials .credential-grid article:has(> img[src$="/bafe.webp"]) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: #ddc9d1;
+  background: linear-gradient(117deg, #fff 22%, #fff 46%, #faf0f3 88%, #edf3fa 100%);
+}
+.home-credentials .credential-grid article:has(> img[src$="/bafe.webp"])::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(144deg, transparent 58%, #ac344511 82% 83.4%, transparent 84%),
+    url("assets/credentials-rosette.svg") right -16px top 44% / clamp(126px, 22vw, 176px) auto no-repeat;
+  opacity: .29;
+}
+@media (forced-colors: active) {
+  .home-credentials .credential-grid article:has(> img[src$="/bafe.webp"])::before { display: none; }
+}
