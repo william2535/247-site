@@ -1,6 +1,8 @@
-(() => {
-  const art = document.querySelector('.credential-orbit');
-  const panel = art?.closest('.home-credentials');
+document.querySelectorAll('.credential-orbit, .footer-orbit').forEach(art => {
+  const footer = art.classList.contains('footer-orbit');
+  const panel = art.closest(footer ? '.site-footer' : '.home-credentials');
+  const enhanced = footer ? 'has-footer-orbit' : 'has-credential-orbit';
+  const labelName = footer ? 'footer lock animation' : 'watermark animation';
   const button = panel?.querySelector('.orbit-toggle');
   if (!button) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -88,8 +90,8 @@
     shown=!reduced.matches && !forced.matches;
     art.hidden=!shown;
     button.hidden=!shown;
-    panel.classList.toggle('has-credential-orbit',shown);
-    const label=paused?'Play watermark animation':'Pause watermark animation';
+    panel.classList.toggle(enhanced,shown);
+    const label=(paused?'Play ':'Pause ')+labelName;
     button.setAttribute('aria-label',label);
     button.title=label;
     button.dataset.paused=String(paused);
@@ -120,4 +122,4 @@
   document.addEventListener('visibilitychange',sync);
   sync();
   checkViewport();
-})();
+});
