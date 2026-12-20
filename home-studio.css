@@ -264,7 +264,7 @@
 .studio-life { --studio-x:0%; --studio-y:90.24%; }
 .studio-maintenance { --studio-x:100%; --studio-y:90.24%; }
 .studio-maintenance > span {
-  background-image: url("assets/service-studio-maintenance-red.webp");
+  background-image: url("assets/service-studio-maintenance-clear.webp");
   background-size: 100% auto;
   background-position: center;
 }
