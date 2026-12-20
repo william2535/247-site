@@ -65,7 +65,7 @@ def shell(route,title,body,section='',tone='brand'):
  nav=''.join(f'<a href="{url(route,slug)}"'+(' aria-current="page"' if route==slug else ' aria-current="true"' if section==slug else '')+f'>{label}</a>' for slug,label in [('services','Services'),('maintenance','Maintenance'),('about','About'),('contact','Contact')])
  orbit_script=f'<script src="{prefix(route)}credentials-orbit.js?v=auto-loop" defer></script>'
  footer_orbit=(ROOT/'scripts/credentials-orbit.inc').read_text().strip().replace('credential-','footer-')
- studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v={"auto-loop" if not route else "credential-orbit"}">' if route in ('','services') else ''
+ studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v=studio-red">' if route in ('','services') else ''
  html=f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=auto-loop">{studio_css}{orbit_script}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
 <div class="preview-bar"><div class="wrap"><span><span class="preview-dot" aria-hidden="true"></span> Design preview</span>{ext(OFFICIAL,'Company website','preview-link')}</div></div>

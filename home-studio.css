@@ -247,3 +247,24 @@
 /* These two source images include extra white margins around the marks. */
 .home-client-strip .client-mark-pets-choice img { transform:scale(1.32); }
 .home-client-strip .client-mark-blackburn-youth-zone img { transform:scale(1.26); }
+
+/* Selected studio set: two complementary devices per service, on white. */
+.studio-art { background: none; }
+.studio-art > span {
+  aspect-ratio: 1.32;
+  max-width: 100%;
+  background-image: url("assets/service-studio-pairs.webp");
+  background-size: 200% auto;
+  mask-image: linear-gradient(90deg, transparent, #000 5% 95%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5% 95%, transparent);
+  mix-blend-mode: normal;
+}
+.studio-fire { --studio-x:0%; --studio-y:9.76%; }
+.studio-security { --studio-x:100%; --studio-y:9.76%; }
+.studio-life { --studio-x:0%; --studio-y:90.24%; }
+.studio-maintenance { --studio-x:100%; --studio-y:90.24%; }
+.studio-maintenance > span {
+  background-image: url("assets/service-studio-maintenance-red.webp");
+  background-size: 100% auto;
+  background-position: center;
+}
