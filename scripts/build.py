@@ -20,6 +20,14 @@ ICONS = {
  'building':'<path d="M4 21V3h12v18M16 10h4v11M8 7h4M8 11h4M8 15h4M8 21v-3h4v3"/>',
  'check':'<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/>',
  'news':'<path d="M4 3h16v18H4ZM8 7h8M8 11h8M8 15h8M8 18h5"/>'}
+FOOTER_SOCIALS = (
+ ('Facebook', 'https://www.facebook.com/247fsp', '<path fill="currentColor" d="M14.1 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H8v3.1h2.7v8z"/>'),
+ ('Instagram', 'https://www.instagram.com/247_protection/?igsh=NWRqc3Rwa2VjNTF1#', '<g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.7" y="3.7" width="16.6" height="16.6" rx="4.6"/><circle cx="12" cy="12" r="3.6"/></g><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/>'),
+ ('LinkedIn', 'https://www.linkedin.com/company/247fsp/', '<path fill="currentColor" d="M5 9h3v10H5zm1.5-4.6a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM10 9h2.9v1.4h.1a3.3 3.3 0 0 1 2.8-1.6c3 0 3.6 2 3.6 4.3V19h-3v-5.3c0-1.3 0-2.4-1.6-2.4s-1.8 1.2-1.8 2.3V19h-3z"/>'),
+)
+def footer_social_links():
+ return ''.join(f'<a class="footer-social footer-social-{label.lower()}" href="{e(href)}" aria-label="24/7 Protection on {label}" title="{label}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{art}</svg></a>' for label, href, art in FOOTER_SOCIALS)
+
 def icon(k):return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[k]}</svg>'
 def prefix(route):return '../' * len(route.strip('/').split('/')) if route else './'
 def url(route,to):return prefix(route)+to.strip('/')+('/' if to else '')
@@ -57,7 +65,7 @@ def shell(route,title,body,section='',tone='brand'):
 <div class="menu-backdrop" hidden aria-hidden="true"></div>
 <header class="site-header"><div class="wrap header-main"><a class="brand" href="{url(route,'')}" aria-label="24/7 Protection home"><img src="{prefix(route)}assets/247-logo.webp" width="1080" height="284" alt="24/7 Protection"></a>{ext(PORTAL,'Customer portal','portal-link')}</div><div class="wrap navigation"><div class="nav-controls"><a class="button call-button" href="tel:+441254416247">{icon('phone')}Call 01254 416247</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>Menu <span aria-hidden="true">+</span></button></div><nav id="main-menu" aria-label="Main navigation">{nav}</nav></div></header>
 <main id="main" class="wrap" tabindex="-1">{body}</main>
-<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="footer-home" href="{url(route,'')}">24/7 Protection</a><p>Wood Street, Darwen · Lancashire, BB3 1LS</p><a href="{url(route,'contact')}">Contact the team {icon('arrow')}</a></div><div class="footer-bottom"><p>24/7 Fire and Security Protection Ltd · Company no. 11264942</p><nav aria-label="Legal links"><a href="{OFFICIAL}privacy-policy/">Privacy</a><a href="{OFFICIAL}terms/">Terms</a></nav></div></div></footer></body></html>'''
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="footer-home" href="{url(route,'')}"><img src="{prefix(route)}assets/247-logo.webp" width="1080" height="284" alt="24/7 Protection"></a><nav class="footer-socials" aria-label="Social media">{footer_social_links()}</nav></div><p>Wood Street, Darwen · Lancashire, BB3 1LS</p><a href="{url(route,'contact')}">Contact the team {icon('arrow')}</a></div><div class="footer-bottom"><p>24/7 Fire and Security Protection Ltd · Company no. 11264942</p><nav aria-label="Legal links"><a href="{OFFICIAL}privacy-policy/">Privacy</a><a href="{OFFICIAL}terms/">Terms</a></nav></div></div></footer></body></html>'''
  target=ROOT / route / 'index.html' if route else ROOT/'index.html'
  target.parent.mkdir(parents=True,exist_ok=True);target.write_text(html)
 
