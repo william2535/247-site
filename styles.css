@@ -2005,11 +2005,13 @@ main {
 .nav-controls .menu-toggle {
   color: var(--brand);
   background: transparent;
-  border: 2px solid var(--brand);
+  border: 1px solid var(--brand);
+  border-color: color-mix(in srgb, var(--brand) 64%, transparent);
 }
 .nav-controls .call-button:hover,
 .nav-controls .menu-toggle:hover {
-  box-shadow: inset 0 0 0 1px var(--brand);
+  box-shadow: none;
+  border-color: var(--brand);
 }
 .menu-toggle .menu-glyph {
   position: relative;
@@ -2058,4 +2060,13 @@ main {
 }
 @media (min-width: 701px) {
   .menu-toggle { display: none; }
+}
+
+@media (max-width: 700px) {
+  .js .navigation { background: rgb(255 255 255 / 92%); }
+  .js #main-menu { background: rgb(255 255 255 / 91%); }
+  .menu-backdrop:not([hidden]) { background: rgb(25 47 64 / 8%); }
+}
+@media (max-width: 700px) and (prefers-reduced-transparency: reduce) {
+  .js .navigation, .js #main-menu { background: #fff; }
 }
