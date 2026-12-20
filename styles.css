@@ -2164,34 +2164,52 @@ main :is(.directory-card,.topic-link,.feature-link,.category-nav a,.button):focu
   .js .nav-controls :is(.call-button,.dock-email,.menu-toggle) { padding-inline: 5px; }
 }
 
-/* A single illustrated strip behind the three mobile actions. */
+/* Layer the existing ribbon artwork under one glass contact panel. */
 @media (max-width:700px) {
   .js .navigation {
-    background: #e7f1f7 url("assets/contact-dock-art.svg") center / 100% 100% no-repeat;
-    border-top-color: #aec8d8;
-    box-shadow: 0 -4px 20px #143c5421;
+    background: #e5eff6 url("assets/contact-dock-art.svg") center / 100% 100% no-repeat;
+    border-top-color: #7294ac;
+    box-shadow: 0 -5px 24px #173f591e;
+  }
+  .js .nav-controls {
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid #ffffffd9;
+    border-radius: 15px;
+    background: linear-gradient(165deg,#ffffffc9 6%,#edf5fbc2 55%,#ffffff85);
+    background-clip: padding-box;
+    box-shadow: 0 1px 0 #3c5d7440, 0 3px 10px #10395624, inset 0 0 0 1px #345d7724;
   }
   .js .nav-controls :is(.call-button,.dock-email,.menu-toggle) {
-    border-radius: 9px;
-    background-color: #f9fdfff0;
-    border-color: #87aabf;
-    box-shadow: inset 0 1px 0 #fff, 0 2px 4px #264c6212;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--brand);
+    min-height: 46px;
   }
-  .js .nav-controls .call-button { background:linear-gradient(145deg,#f8fcffed,#dcecf7ed); }
+  .js .nav-controls .call-button {
+    color: white;
+    background: linear-gradient(150deg,#1c567a 0%,#0a3b5a 52%,#092e46 100%);
+    border-color: #0b3954;
+    box-shadow: inset 0 1px #ffffff37, 0 1px 3px #072c3d43;
+  }
   .js .nav-controls .dock-email {
-    background:linear-gradient(145deg,#fffafbfa,#fae3e7ef);
-    border-color:#ce919a;
-    color:#803742;
+    color: #81333e;
+    background: linear-gradient(152deg,#fff9fb80,#f6e0e74d);
   }
-  .js .nav-controls .menu-toggle { background:linear-gradient(145deg,#ffffffed,#e8f0f7f0); }
-  .js .nav-controls .menu-toggle[aria-expanded="true"] {
-    background:#d8e8f3;
-    border-color:#426f8d;
+  .js .nav-controls .menu-toggle {
+    background: linear-gradient(145deg,#f9fcff96,#f6fbff36);
+    border-left-color: #274e6820;
   }
-  .js .nav-controls :is(a,button):active { box-shadow: inset 0 1px 3px #153c5326; }
+  .js .nav-controls .menu-toggle[aria-expanded="true"] { background:#d5e7f3; border-color:#739bb8; }
+  .js .nav-controls :is(a,button):active { box-shadow: inset 0 1px 4px #153c5333; }
+}
+@media (max-width:700px) and (prefers-reduced-transparency:reduce) {
+  .js .nav-controls { background:#f5f9fc; }
 }
 @media (max-width:700px) and (forced-colors:active) {
-  .js .navigation { background:Canvas; }
+  .js .navigation, .js .nav-controls { background:Canvas; box-shadow:none; }
   .js .nav-controls :is(.call-button,.dock-email,.menu-toggle) {
     color:ButtonText; border-color:ButtonText; background:ButtonFace; box-shadow:none;
   }
