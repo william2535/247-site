@@ -1,10 +1,8 @@
 document.querySelectorAll('.credential-orbit, .footer-orbit').forEach(art => {
   const footer = art.classList.contains('footer-orbit');
   const panel = art.closest(footer ? '.site-footer' : '.home-credentials');
+  if (!panel) return;
   const enhanced = footer ? 'has-footer-orbit' : 'has-credential-orbit';
-  const labelName = footer ? 'footer lock animation' : 'watermark animation';
-  const button = panel?.querySelector('.orbit-toggle');
-  if (!button) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const forced = matchMedia('(forced-colors: active)');
   const halves = ['back', 'front'].map(side => {
@@ -74,10 +72,10 @@ document.querySelectorAll('.credential-orbit, .footer-orbit').forEach(art => {
       halves.forEach(({tail:squares},side)=>squares[i].setAttribute('d',tiles[side]));
     }
   }
-  let frame=0, last=0, elapsed=0, visible=false, paused=false;
+  let frame=0, last=0, elapsed=0, visible=false;
   let shown=false;
   function loop(now) {
-    if (!shown || !visible || paused || document.hidden) { frame=0; return; }
+    if (!shown || !visible || document.hidden) { frame=0; return; }
     if (!last) last=now;
     if (now-last>=33) {
       elapsed=(elapsed+(now-last))%period;
@@ -89,13 +87,8 @@ document.querySelectorAll('.credential-orbit, .footer-orbit').forEach(art => {
   function sync() {
     shown=!reduced.matches && !forced.matches;
     art.hidden=!shown;
-    button.hidden=!shown;
     panel.classList.toggle(enhanced,shown);
-    const label=(paused?'Play ':'Pause ')+labelName;
-    button.setAttribute('aria-label',label);
-    button.title=label;
-    button.dataset.paused=String(paused);
-    if (shown && visible && !paused && !document.hidden) {
+    if (shown && visible && !document.hidden) {
       if (!frame) { last=0; frame=requestAnimationFrame(loop); }
     } else if (frame) { cancelAnimationFrame(frame); frame=0; last=0; }
   }
@@ -115,7 +108,6 @@ document.querySelectorAll('.credential-orbit, .footer-orbit').forEach(art => {
   window.addEventListener('scroll',checkViewport,{passive:true});
   window.addEventListener('resize',checkViewport,{passive:true});
   window.addEventListener('pageshow',checkViewport);
-  button.addEventListener('click',()=>{paused=!paused; sync();});
   const preferenceChanged=()=>{ sync(); checkViewport(); };
   reduced.addEventListener('change',preferenceChanged);
   forced.addEventListener('change',preferenceChanged);

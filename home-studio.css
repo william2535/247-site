@@ -182,30 +182,12 @@
   opacity: .44;
 }
 .credential-orbit svg { width: 62%; height: auto; overflow: visible; }
-.credential-orbit[hidden], .orbit-toggle[hidden] { display: none; }
-.orbit-toggle {
-  display: grid;
-  place-items: center;
-  position: absolute;
-  right: 0;
-  top: 3px;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #42667c;
-  cursor: pointer;
-}
-.orbit-toggle svg { width: 20px; height: 20px; padding: 1px; background: #ffffffa3; border: 1px solid #a9c0cf; border-radius: 50%; }
-.orbit-toggle path { fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
-.orbit-toggle .orbit-play, .orbit-toggle[data-paused="true"] .orbit-pause { display: none; }
-.orbit-toggle[data-paused="true"] .orbit-play { display: block; }
+.credential-orbit[hidden] { display:none; }
 @media(max-width:700px) {
   .credential-orbit { top:22px; right:4px; opacity:.39; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .credential-orbit, .orbit-toggle { display:none; }
+  .credential-orbit { display:none; }
   .home-credentials.has-credential-orbit::after {
     background:
       url("assets/footer-lock-relief.svg") center / 62% auto no-repeat,
