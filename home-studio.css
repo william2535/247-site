@@ -46,3 +46,41 @@
   .home-directory .directory-card .card-arrow {display:none}
   .studio-art {height:clamp(3.7rem,16vw,5.4rem)}
 }
+
+/* Compact About link, with the chosen Darwen skyline artwork. */
+.home-page .about-skyline {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 94px;
+  margin-block: clamp(18px, 3.4vw, 36px);
+  padding: 14px clamp(14px, 3vw, 25px);
+  overflow: hidden;
+  border: 1px solid #a6b9c5;
+  border-radius: 14px;
+  background: linear-gradient(96deg, #fff 37%, #f0f6fa);
+  color: #12384e;
+  text-decoration: none;
+}
+.about-skyline-copy { min-width: 0; display: grid; gap: 4px; }
+.about-skyline-eyebrow { color: #923942; font-size: .71rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.about-skyline-title { font-size: clamp(1.06rem, 3.9vw, 1.47rem); font-weight: 750; line-height: 1.18; letter-spacing: -.025em; }
+.about-skyline-art { position: absolute; z-index: -1; right: 1px; bottom: -2px; width: clamp(150px, 34%, 270px); height: auto; pointer-events: none; }
+.about-skyline-arrow { display: grid; place-items: center; flex: none; width: 39px; height: 39px; border: 1px solid #90acbc; border-radius: 50%; background: #fffffff0; }
+.about-skyline-arrow svg { width: 20px; height: 20px; }
+.home-page .about-skyline:hover { border-color: #41687d; }
+.about-skyline:hover .about-skyline-title { text-decoration: underline; text-underline-offset: .18em; }
+.home-page .about-skyline:focus-visible { outline: 3px solid #0d577d; outline-offset: 4px; }
+@media (max-width: 520px) {
+  .about-skyline-art { opacity: .78; mask-image: linear-gradient(90deg, transparent 0, #000 47%); }
+}
+@media (max-width: 360px) {
+  .about-skyline-art { width: 132px; }
+}
+@media (forced-colors: active) {
+  .about-skyline-art { display: none; }
+  .home-page .about-skyline, .about-skyline-arrow { border-color: LinkText; }
+}
