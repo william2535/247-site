@@ -1,78 +1,1099 @@
 <!doctype html>
 <html lang="en-GB" data-style="daylight">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Design preview for 24/7 Protection. Explore fire, electronic security and life safety services from Darwen across Lancashire.">
-<title>247 site | 24/7 Protection design preview</title>
-<style>
-:root{color-scheme:dark;--bg:#101820;--sheet:#152330;--text:#f4f7fa;--soft:#bbc9d5;--line:#334857;--accent:#75e1ce;--ink:#082522;--graphic:#0b151e;--font:system-ui,sans-serif}
-[data-style="daylight"]{color-scheme:light;--bg:#f3f7fb;--sheet:#fff;--text:#12263a;--soft:#456077;--line:#bdcddd;--accent:#1745ad;--ink:#fff;--graphic:#e3edfa}
-[data-style="signal"]{--bg:#131310;--sheet:#22211a;--text:#fff9e8;--soft:#d8ccb4;--line:#514635;--accent:#ffbf55;--ink:#2f1f0b;--graphic:#211b11}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 var(--font)}p{margin:.55rem 0;color:var(--soft)}a{color:inherit}button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{max-width:1160px;margin:auto;padding-inline:clamp(1rem,4vw,3rem)}.skip{position:absolute;left:1rem;top:-10rem}.skip:focus{top:1rem;background:var(--bg);padding:1rem;z-index:5}
-header{border-bottom:1px solid var(--line)}.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:5rem}.brand{font-size:1.6rem;font-weight:850;letter-spacing:-.06em;text-decoration:none}.brand b{color:var(--accent)}.tag,.eyebrow{font-size:.875rem;letter-spacing:.09em;text-transform:uppercase;font-weight:750}.tag{border:1px solid var(--line);border-radius:2rem;padding:.25rem .7rem;color:var(--soft)}.eyebrow{color:var(--accent)}
-.switch{border-bottom:1px solid var(--line);padding-block:1rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.switch strong{margin-right:.75rem}.switch button{min-height:44px;border-radius:.5rem;border:1px solid var(--line);color:var(--text);background:var(--sheet);padding:.45rem .85rem;cursor:pointer}.switch button[aria-pressed=true]{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:750}
-.hero{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(1.7rem,5vw,4rem);padding-block:clamp(2.5rem,7vw,6rem);border-bottom:1px solid var(--line)}h1,h2,h3{margin:.35em 0;line-height:1.05}h1{font-size:clamp(3rem,6.8vw,6.2rem);letter-spacing:-.075em;max-width:11ch}h2{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.045em}.intro{font-size:1.15rem;max-width:40ch}.cta{display:inline-flex;margin-top:1.1rem;padding:.7rem 1rem;background:var(--accent);color:var(--ink);font-weight:800;text-decoration:none;border-radius:.5rem}
-.visual{background:var(--graphic);border:1px solid var(--line);border-radius:1.25rem;overflow:hidden;color:var(--accent);margin:0}.visual svg{display:block;width:100%;height:auto}.visual figcaption{border-top:1px solid var(--line);padding:.65rem 1rem;color:var(--soft);font-size:.875rem}.services{padding-block:clamp(2rem,6vw,4rem)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.35rem}.card{background:var(--sheet);border:1px solid var(--line);padding:1.25rem;border-radius:.8rem}.card svg{width:30px;height:30px;color:var(--accent)}.card h3{font-size:1.28rem}footer{padding-block:1.25rem 2rem;border-top:1px solid var(--line);color:var(--soft)}
-[data-style="signal"] .hero .visual{border-radius:0}[data-style="signal"] h1{text-transform:uppercase;letter-spacing:-.06em}[data-style="daylight"] .hero{grid-template-columns:.95fr 1.05fr}[data-style="daylight"] .visual{border-radius:3rem 1rem 1rem 1rem}
-@media(max-width:720px){.hero,[data-style="daylight"] .hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.top{min-height:4rem}.switch strong{width:100%;margin:0}}
-
-html{scroll-padding-top:1rem}header .top{min-height:4.7rem}.brand small{font-size:.84rem;letter-spacing:0;display:block;color:var(--soft);font-weight:620}.toplinks,.menu{display:flex;gap:clamp(.75rem,3vw,1.6rem);flex-wrap:wrap;align-items:center}.toplinks a,.menu a{text-underline-offset:.2em}.menu{border-top:1px solid var(--line);padding-block:.55rem;gap:.65rem 1.4rem}.menu a{display:inline-flex;min-height:40px;align-items:center}.preview-label{font-size:.875rem;color:var(--soft);padding:.5rem 0 .3rem;margin:0}.switch{padding-top:.45rem}.switch .mode-note{width:100%;margin:0;font-size:.875rem}.hero h1{font-size:clamp(2.65rem,6vw,5.6rem);max-width:12ch}.hero{padding-block:clamp(2.1rem,6vw,5rem)}.actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-top:1.15rem}.actions .cta{margin:0}.secondary{display:inline-flex;padding:.68rem 1rem;border:1px solid var(--line);font-weight:750;border-radius:.5rem;text-decoration:none}.secondary:hover,.switch button:hover{border-color:var(--accent)}.section{padding-block:clamp(2rem,5vw,3.8rem);border-bottom:1px solid var(--line)}.lede{max-width:70ch}.cards{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.sector-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.8rem;margin-top:1rem}.sector-grid article{border-top:1px solid var(--line);padding:.65rem .15rem}.sector-grid h3{font-size:1.15rem}.service-card,.company .card{min-height:9rem}.inline,.service-list a,.news-list a,.contact-card a{color:var(--accent);text-underline-offset:.2em}.inline{display:inline-block;margin-top:.6rem}summary{min-height:44px;align-content:center;color:var(--accent);font-weight:750;cursor:pointer;padding:.6rem 0}summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.service-list,.team-list,.news-list{list-style:none;padding:0;margin:.35rem 0}.service-list li,.team-list li,.news-list li{padding:.65rem 0;border-top:1px solid var(--line)}.service-list p{margin:.2rem 0}.team{margin-top:1rem}.team-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:0 1rem}.team-list span{display:block;color:var(--soft)}.chips{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}.chips li{background:var(--sheet);border:1px solid var(--line);border-radius:2rem;padding:.3rem .75rem}.subhead{margin-top:1.75rem}.contact-card{display:flex;flex-wrap:wrap;gap:1rem 3rem;margin-top:1.1rem}.contact-card address{font-style:normal}.contact-links{display:grid;gap:.35rem;overflow-wrap:anywhere}footer{border:0}.footlinks{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.75rem 0}.company{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:720px){.cards,.company{grid-template-columns:1fr}.toplinks{gap:.45rem 1rem}.top .tag{display:none}.top{align-items:flex-start;padding-block:.75rem}.menu{gap:.2rem 1rem}.hero h1{max-width:14ch}.hero .visual{max-width:30rem}.preview-label{font-size:.84rem}}
-/* Midnight uses a true-black page; depth comes from quiet borders and surfaces. */
-[data-style="midnight"]{--bg:#000;--sheet:#090b0c;--text:#f5f7f7;--soft:#b6c0c1;--line:#242b2c;--accent:#86e4d3;--ink:#071a18;--graphic:#030707;background:#000}
-[data-style="midnight"] .card{border-color:#2b3334}
-[data-style="midnight"] .visual{border-color:#304340;background:radial-gradient(ellipse at 58% 42%,#10201d 0%,#060d0c 45%,#020404 83%);box-shadow:0 0 0 1px #000,0 18px 45px #000}
-[data-style="midnight"] .visual figcaption{background:#070909}
-[data-style="midnight"] .switch button:not([aria-pressed=true]),[data-style="midnight"] .secondary{border-color:#596263}
-[data-style="midnight"] .cta,[data-style="midnight"] .switch button[aria-pressed=true]{background:linear-gradient(115deg,#a1efdf,#72d5c4);color:var(--ink)}
-</style></head><body>
-<a class="skip" href="#main">Skip to main content</a>
-<header><div class="wrap top"><a class="brand" href="#main" aria-label="24/7 Protection home"><b>24/7</b> Protection<small>Fire &amp; security</small></a><div class="toplinks"><a href="tel:+441254416247">01254 416247</a><a href="https://protection.onuptick.com/login/">Customer portal</a></div><span class="tag">Design preview</span></div>
-<nav class="wrap menu" aria-label="Main navigation"><a href="#services">Services</a><a href="#maintenance">Maintenance</a><a href="#sectors">Sectors</a><a href="#about">About</a><a href="#news">News</a><a href="#contact">Contact</a></nav></header>
-<main class="wrap" id="main">
-<aside aria-label="Design preview controls"><p class="preview-label">Website design preview. <a href="https://247protection.co.uk/">Visit the current 24/7 Protection site.</a></p>
-<div class="switch" role="group" aria-label="Choose a design"><strong>Compare styles</strong><button data-pick="daylight" aria-pressed="true">Daylight</button><button data-pick="midnight" aria-pressed="false">Midnight</button><button data-pick="signal" aria-pressed="false">Signal</button><p id="summary" class="mode-note" aria-live="polite">A bright, approachable look with clear white panels and confident blue accents.</p></div></aside>
-<section class="hero" aria-labelledby="headline">
-<div><div class="eyebrow">Darwen · Blackburn · Burnley · Lancashire</div><h1 id="headline">Fire protection across Lancashire.</h1><p class="intro">24/7 Protection designs, installs and maintains fire and security systems for businesses, schools, healthcare premises and homes. The team can also help take over a system installed by another provider.</p><div class="actions"><a class="cta" href="#contact">Talk to the team</a><a class="secondary" href="#services">Explore services</a></div></div><figure class="visual">
-<svg viewBox="0 0 520 410" role="img" aria-label="Illustrated building plan with three protection zones">
-<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="currentColor" stroke-opacity=".13"/></pattern></defs>
-<rect width="520" height="410" fill="url(#grid)"/><path d="M72 99H440V320H72z M72 197H440 M202 99V197 M331 99V197 M160 197V320 M300 197V320" fill="none" stroke="currentColor" stroke-width="3" stroke-opacity=".62"/><path d="M75 102H199V194H75z M205 102H328V194H205z M303 200H437V317H303z" fill="currentColor" opacity=".16"/><path d="M137 146H264V250H367" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6"/>
-<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="137" cy="146" r="19"/><circle cx="264" cy="146" r="19"/><circle cx="367" cy="250" r="19"/></g><g fill="currentColor"><circle cx="137" cy="146" r="5"/><circle cx="264" cy="146" r="5"/><circle cx="367" cy="250" r="5"/></g>
-</svg><figcaption>Illustrative site plan · not a real installation</figcaption>
-</figure></section><section class="section" id="services" aria-labelledby="services-title"><div class="eyebrow">What we do</div><h2 id="services-title">Fire, security and life safety</h2><p class="lede">Explore the services listed by 24/7 Protection. Individual links open the relevant page on the current company site.</p><div class="cards"><article class="card service-card"><h3>Fire safety</h3><p>From identifying fire risks to installing and servicing the equipment that protects the building.</p><details><summary>View 5 services</summary><ul class="service-list"><li><strong><a href="https://247protection.co.uk/what-we-do/fire-safety-services/fire-risk-assessments/">Fire risk assessments</a></strong><p>Site inspections, a written assessment and a prioritised list of actions.</p></li><li><strong><a href="https://247protection.co.uk/what-we-do/fire-safety-services/fire-alarm-systems/">Fire alarm systems</a></strong><p>Design, installation, commissioning and servicing for conventional, addressable and wireless systems.</p></li><li><strong><a href="https://247protection.co.uk/what-we-do/fire-safety-services/fire-extinguishers/">Fire extinguishers</a></strong><p>Supply, installation and servicing for the extinguishers appropriate to the premises.</p></li><li><strong><a href="https://247protection.co.uk/what-we-do/fire-safety-services/aspiration-systems/">Aspirating detection</a></strong><p>Air-sampling smoke detection for applications that need earlier warning.</p></li><li><strong><a href="https://247protection.co.uk/what-we-do/fire-safety-services/aov-systems/">Automatic opening vents</a></strong><p>Installation and maintenance of AOV systems for smoke control.</p></li></ul></details></article><article class="card service-card"><h3>Electronic security</h3><p>Systems that help control access, identify incidents and protect people and premises.</p><details><summary>View 5 services</summary><ul class="service-list"><li><strong><a href="https://247protection.co.uk/what-we-do/electronic-security-services/access-control-and-door-entry-systems/">Access control and door entry</a></strong><p>Manage who can enter a site, from single doors to larger installations.</p></li><li><strong><a href="https://247protection.co.uk/what-we-do/electronic-security-services/intruder-alarm-systems/">Intruder alarms</a></strong><p>Intruder detection suited to the building, with monitored options where appropriate.</p></li><li><strong><a href="https://247protection.co.uk/what-we-do/electronic-security-services/cctv-systems/">CCTV systems</a></strong><p>Camera systems for surveillance, recording and incident review.</p></li><li><strong><a href="https://247protection.co.uk/what-we-do/electronic-security-services/lockdown-systems/">Lockdown systems</a></strong><p>Site-wide alerts and controls to support a building’s lockdown procedures.</p></li><li><strong><a href="https://247protection.co.uk/what-we-do/electronic-security-services/automatic-doors-gates-and-barriers/">Automatic doors, gates and barriers</a></strong><p>Automated pedestrian and vehicle access, with installation and servicing.</p></li></ul></details></article><article class="card service-card"><h3>Life safety</h3><p>Equipment that supports evacuation, assistance calls and day-to-day care.</p><details><summary>View 4 services</summary><ul class="service-list"><li><strong><a href="https://247protection.co.uk/what-we-do/other-life-safety-services/nurse-call-systems/">Nurse call</a></strong><p>Patient and resident call systems for healthcare and care settings.</p></li><li><strong><a href="https://247protection.co.uk/what-we-do/other-life-safety-services/disabled-refuge/">Disabled refuge and EVCS</a></strong><p>Emergency voice communication between refuge points and a central control point.</p></li><li><strong><a href="https://247protection.co.uk/what-we-do/other-life-safety-services/wc-alarms/">Accessible WC alarms</a></strong><p>Assistance alarms for accessible toilets.</p></li><li><strong><a href="https://247protection.co.uk/what-we-do/other-life-safety-services/emergency-lighting/">Emergency lighting</a></strong><p>Escape-route lighting, installation and ongoing testing and servicing.</p></li></ul></details></article><article class="card service-card"><h3>Maintenance and monitoring</h3><p>Scheduled servicing, monitoring and callout options for new or existing systems.</p><a class="inline" href="#maintenance">See takeover and servicing options</a></article></div></section><section class="section" id="maintenance" aria-labelledby="maintenance-title"><div class="eyebrow">Service &amp; support</div><h2 id="maintenance-title">Switching provider? Keep the system.</h2><p class="lede">24/7 Protection can take over many systems fitted by another provider, including fire alarms, CCTV, intruder alarms, access control, emergency lighting, gates and barriers.</p>
-<div class="steps">
-<article class="card"><h3>Health check</h3><p>Start with a free check of the existing equipment and a review of what needs attention.</p></article>
-<article class="card"><h3>Takeover</h3><p>The team handles the handover and liaises with monitoring centres where required.</p></article>
-<article class="card"><h3>Upgrades</h3><p>Keep working equipment where possible and update the parts that need attention.</p></article>
-<article class="card"><h3>Ongoing support</h3><p>Agree scheduled visits, monitoring and callout arrangements. Uptick keeps asset-level test records, defects, reports and certificates together.</p></article>
-</div>
-<div class="actions"><a class="cta" href="https://247protection.co.uk/maintenance-and-monitoring-packages/">Maintenance packages</a><a class="secondary" href="https://protection.onuptick.com/login/">Customer portal</a></div>
-</section><section class="section" id="sectors" aria-labelledby="sectors-title"><div class="eyebrow">247 Protection</div><h2 id="sectors-title">Who we work with</h2><p class="lede">From a local school to a manufacturing site, each package starts with the needs of the building.</p><div class="sector-grid"><article><h3>Education</h3><p>Fire and security systems for schools and colleges.</p></article><article><h3>Healthcare</h3><p>Fire detection, nurse call and monitoring for care homes, clinics and hospitals.</p></article><article><h3>Commercial</h3><p>Integrated protection for workplaces, staff and business assets.</p></article><article><h3>Industrial</h3><p>Fire protection, CCTV and access management for warehouses and manufacturing sites.</p></article><article><h3>Hospitality</h3><p>Systems suited to hotels, gyms and leisure venues.</p></article></div><h3 class="subhead">Clients and partners featured by 24/7 Protection</h3><ul class="chips"><li>Darwen Cricket Club</li><li>Pets Choice</li><li>Blackburn Youth Zone</li><li>St Wilfrid’s Academy</li><li>English Football League</li><li>Blackburn Empire Theatre</li></ul></section><section class="section" id="about" aria-labelledby="about-title"><div class="eyebrow">About the company</div><h2 id="about-title">Based in Darwen. Working across the region.</h2><p class="lede">24/7 Fire and Security Protection Ltd has traded as 24/7 Protection since 2018.</p>
-<div class="cards company">
-<article class="card" id="coverage"><h3>Where we cover</h3><p>Lancashire is the core patch, including Darwen, Blackburn, Burnley and Preston. The company also works in Manchester and parts of Yorkshire, including around Leeds, Bradford and Sheffield.</p><a class="inline" href="https://247protection.co.uk/about/where-we-cover/">View the coverage map</a></article>
-<article class="card"><h3>Certifications and memberships</h3><p>The company lists BAFE registration for fire safety work and SSAIB certification for electronic security, alongside ADSA, FIA and LANPAC memberships. Check its certifications page for the published details.</p><a class="inline" href="https://247protection.co.uk/about/certifications/">View certifications</a></article>
-<article class="card"><h3>Community and environment</h3><p>24/7 Protection describes support for local groups and charities, apprenticeships and staff development, recycling and digital-first working.</p><a class="inline" href="https://247protection.co.uk/about/corporate-and-social-responsibility/">Read about community commitments</a></article>
-</div>
-<details class="card team"><summary>Meet the team</summary><ul class="team-list">
-<li><strong>Robert Charnock</strong><span>Co-owner and Operations Director</span></li><li><strong>Lucy Charnock</strong><span>Co-owner and Finance Director</span></li><li><strong>Karl Price</strong><span>Technical Manager</span></li><li><strong>Daniel Devitt</strong><span>Operations Manager</span></li><li><strong>Mark Webb</strong><span>Service Supervisor</span></li><li><strong>Harry Eccles</strong><span>Installation Engineer</span></li><li><strong>Mark Dunkerley</strong><span>Installation Engineer</span></li><li><strong>Jason Johanson</strong><span>Installation Engineer</span></li><li><strong>Leah Earnshaw</strong><span>Office Administrator</span></li><li><strong>Will Flood</strong><span>Systems Engineer</span></li><li><strong>Jack Marsh</strong><span>Trainee Engineer</span></li><li><strong>Ruby</strong><span>Office dog</span></li>
-</ul><a class="inline" href="https://247protection.co.uk/about/the-team/">Read the full team profiles</a></details></section><section class="section" id="news" aria-labelledby="news-title"><div class="eyebrow">From the company blog</div><h2 id="news-title">News and advice</h2><p class="lede">Recent articles from the current 24/7 Protection site.</p><ul class="news-list"><li><a href="https://247protection.co.uk/winter-is-hard-on-fire-and-security-systems/">Winter checks for fire and security systems</a></li><li><a href="https://247protection.co.uk/part-4-when-the-cameras-arent-really-watching/">When CCTV is not doing what you expect</a></li><li><a href="https://247protection.co.uk/part-3-the-footage-that-wasnt-there/">Making sure CCTV footage is available when needed</a></li></ul><a class="inline" href="https://247protection.co.uk/blog/">All news and articles</a></section><section class="section" id="contact" aria-labelledby="contact-title"><div class="eyebrow">Contact</div><h2 id="contact-title">Talk to 24/7 Protection</h2><p class="lede">Get in touch about a site survey, a new installation or taking over your existing system.</p>
-<div class="contact-card card">
-<address><strong>24/7 Fire and Security Protection Ltd</strong><br>Wood Street, Darwen<br>Lancashire, BB3 1LS</address>
-<div class="contact-links"><a href="tel:+441254416247">01254 416247</a><a href="mailto:enquiries@247protection.co.uk">enquiries@247protection.co.uk</a><a href="https://247protection.co.uk/contact-us/">Official enquiry form</a></div>
-</div></section><footer><p><strong>24/7 Fire and Security Protection Ltd</strong> · Company no. 11264942 · Trading as 24/7 Protection</p>
-<nav class="footlinks" aria-label="Company links"><a href="https://247protection.co.uk/privacy-policy/">Privacy policy</a><a href="https://247protection.co.uk/terms/">Terms</a><a href="https://www.facebook.com/247fsp">Facebook</a><a href="https://www.instagram.com/247_protection/">Instagram</a><a href="https://www.linkedin.com/company/247fsp/">LinkedIn</a></nav>
-<p>Design preview based on the current company website. This page does not collect enquiries or handle portal sign-in.</p></footer></main><script>
-const notes={midnight:'True OLED black with fine charcoal borders and a soft teal accent.',daylight:'A bright, approachable look with clear white panels and confident blue accents.',signal:'A bolder direction with warm amber, industrial edges and punchy type.'};
-const picks=[...document.querySelectorAll('[data-pick]')];
-function show(key){
- if(!Object.hasOwn(notes,key))return;
- document.documentElement.dataset.style=key;
- document.querySelector('#summary').textContent=notes[key];
- picks.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===key)));
-}
-const fromUrl=new URL(location.href).searchParams.get('style');if(fromUrl)show(fromUrl);
-picks.forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.pick;show(key);const url=new URL(location.href);url.searchParams.set('style',key);try{history.replaceState(null,'',url);}catch{}}));
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="24/7 Protection design preview. Fire safety, electronic security, life safety and maintenance from Darwen across Lancashire."
+    />
+    <meta name="theme-color" content="#fafaf7" />
+    <title>
+      24/7 Protection | Fire &amp; security, Lancashire | Design preview
+    </title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <div class="preview-bar">
+      <div class="wrap preview-inner">
+        <p>
+          <span class="preview-dot" aria-hidden="true"></span> Design preview
+          <span class="preview-divider" aria-hidden="true">/</span>
+          <a href="https://247protection.co.uk/"
+            >Company website
+            <svg
+              class="external-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M7 7h10v10" /></svg
+          ></a>
+        </p>
+        <nav class="style-switch" aria-label="Preview style">
+          <a href="?style=daylight" data-pick="daylight" aria-current="true"
+            >Daylight</a
+          ><a href="?style=midnight" data-pick="midnight">Midnight</a
+          ><a href="?style=signal" data-pick="signal">Signal</a>
+        </nav>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="wrap header-main">
+        <a class="brand" href="#main" aria-label="24/7 Protection home"
+          ><img
+            src="assets/247-logo.webp"
+            width="1080"
+            height="284"
+            alt="24/7 Protection"
+        /></a>
+        <div class="header-contact">
+          <a class="portal-link" href="https://protection.onuptick.com/login/"
+            >Customer portal
+            <svg
+              class="external-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M7 7h10v10" /></svg></a
+          ><a class="header-phone" href="tel:+441254416247"
+            >Call 01254 416247</a
+          >
+        </div>
+      </div>
+      <div class="wrap nav-row">
+        <span class="nav-caption">Fire. Security. Peace of mind.</span
+        ><button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="main-menu"
+          hidden
+        >
+          Menu <span aria-hidden="true">+</span>
+        </button>
+        <nav id="main-menu" class="main-menu" aria-label="Main navigation">
+          <a href="#services">Services</a><a href="#maintenance">Maintenance</a
+          ><a href="#coverage">Coverage</a><a href="#sectors">Sectors</a
+          ><a href="#about">About us</a><a href="#news">News</a
+          ><a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero wrap" aria-labelledby="headline">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span></span> Based in Darwen. Here for Lancashire.
+          </p>
+          <h1 id="headline">
+            Protecting people.<br />Securing <em>peace of mind.</em>
+          </h1>
+          <p class="intro">
+            Fire safety, electronic security and life safety systems. Designed,
+            installed and maintained by 24/7 Protection.
+          </p>
+          <p class="hero-area">
+            For businesses, schools, healthcare premises and homes across
+            Lancashire and beyond.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="tel:+441254416247"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="m6 3 4 5-3 3a16 16 0 0 0 6 6l3-3 5 4c-1 5-5 4-9 2S3 13 3 8c0-3 1-4 3-5Z"
+                /></svg
+              >Call 01254 416247</a
+            ><a
+              class="button secondary"
+              href="https://247protection.co.uk/contact-us/"
+              >Make an enquiry
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14m-5-5 5 5-5 5" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <div class="visual-top">
+            <span>PROTECTION. CONNECTED.</span
+            ><span aria-hidden="true">24 / 7</span>
+          </div>
+          <svg
+            class="building"
+            viewBox="0 0 520 400"
+            fill="none"
+            role="img"
+            aria-label="Illustration connecting fire safety, security and life safety around a building"
+          >
+            <defs>
+              <pattern
+                id="grid"
+                width="32"
+                height="32"
+                patternUnits="userSpaceOnUse"
+              >
+                <path d="M32 0H0V32" stroke="currentColor" opacity=".09" />
+              </pattern>
+            </defs>
+            <rect width="520" height="400" fill="url(#grid)" />
+            <g
+              class="building-lines"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            >
+              <path
+                d="m115 160 180-80 130 70v155l-180 78-130-70Z"
+                fill="var(--graphic)"
+              />
+              <path d="m115 160 130 72 180-82M245 232v151M295 80v151" />
+              <path
+                d="m143 193 25 14v35l-25-14Zm49 27 25 14v35l-25-14Zm-49 54 25 14v35l-25-14Zm49 27 25 14v34l-25-14Z"
+              />
+              <path
+                d="m275 237 33-14v32l-33 14Zm58-26 33-14v32l-33 14Zm57-25 15-6v32l-15 6Zm-115 103 33-14v32l-33 14Zm58-26 33-14v32l-33 14Zm57-25 15-6v32l-15 6Z"
+              />
+              <path d="m333 366 33-15v-41l-33 15Z" />
+            </g>
+            <g class="connection" stroke="var(--accent)" stroke-width="2">
+              <path
+                d="M151 170V74h-51M384 187V64h45M246 300H65"
+                stroke-dasharray="4 5"
+              />
+              <circle cx="151" cy="170" r="5" fill="var(--accent)" />
+              <circle cx="384" cy="187" r="5" fill="var(--accent)" />
+              <circle cx="246" cy="300" r="5" fill="var(--accent)" />
+            </g>
+            <g fill="var(--sheet)" stroke="var(--accent)" stroke-width="1.5">
+              <rect x="54" y="50" width="48" height="48" rx="12" />
+              <rect x="429" y="40" width="48" height="48" rx="12" />
+              <rect x="20" y="276" width="48" height="48" rx="12" />
+            </g>
+            <g
+              stroke="var(--accent)"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M79 61c2 7-5 7-3 13l4-4c7 8 5 16-3 16-8 0-10-9-5-14 0 5 2 4 2 4-2-7 5-9 5-15Z"
+              />
+              <path d="m453 51 12 5v9c0 8-12 13-12 13s-12-5-12-13v-9Z" />
+              <path d="m448 64 4 4 7-8M41 288h6v9h9v6h-9v9h-6v-9h-9v-6h9Z" />
+            </g>
+          </svg>
+          <figcaption>
+            <span>One building. Every detail matters.</span
+            ><small>Illustrative building · not an installation plan</small>
+          </figcaption>
+        </figure>
+      </section>
+      <nav
+        class="wrap service-entry"
+        aria-label="Explore our four service areas"
+      >
+        <a href="#fire-safety"
+          ><span class="service-icon"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M13 3c1 5-4 5-2 9 2-1 3-3 3-3 4 4 5 7 2 10-3 3-9 2-10-2-1-4 1-6 3-8 0 3 1 3 1 3-1-4 4-5 3-9Z"
+              /></svg></span
+          ><span
+            ><strong>Fire Safety</strong
+            ><span>Fire alarms, risk assessments & more</span></span
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14m-5-5 5 5-5 5" /></svg></a
+        ><a href="#electronic-security"
+          ><span class="service-icon"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" />
+              <path d="m8 12 3 3 5-6" /></svg></span
+          ><span
+            ><strong>Electronic Security</strong
+            ><span>CCTV, intruder alarms & access control</span></span
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14m-5-5 5 5-5 5" /></svg></a
+        ><a href="#life-safety"
+          ><span class="service-icon"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z" /></svg></span
+          ><span
+            ><strong>Life Safety</strong
+            ><span>Emergency lighting, refuge & call systems</span></span
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14m-5-5 5 5-5 5" /></svg></a
+        ><a href="#maintenance"
+          ><span class="service-icon"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 7a8 8 0 1 0 0 10M20 3v5h-5M12 7v5l3 2" /></svg></span
+          ><span
+            ><strong>Maintenance & Monitoring</strong
+            ><span>Servicing, takeovers & ongoing support</span></span
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14m-5-5 5 5-5 5" /></svg
+        ></a>
+      </nav>
+      <section
+        class="section wrap"
+        id="services"
+        aria-labelledby="services-title"
+      >
+        <div class="section-intro reveal">
+          <div>
+            <p class="eyebrow">01 / What we do</p>
+            <h2 id="services-title">
+              The right protection.<br />All in one place.
+            </h2>
+          </div>
+          <p>
+            From the first assessment to ongoing care, find the support your
+            building needs. Service links take you to the official company
+            website.
+          </p>
+        </div>
+        <div class="service-grid reveal">
+          <article
+            class="service-detail"
+            id="fire-safety"
+            aria-labelledby="service-title-0"
+          >
+            <div class="service-heading">
+              <span class="section-number">01</span>
+              <h3 id="service-title-0">Fire Safety</h3>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13 3c1 5-4 5-2 9 2-1 3-3 3-3 4 4 5 7 2 10-3 3-9 2-10-2-1-4 1-6 3-8 0 3 1 3 1 3-1-4 4-5 3-9Z"
+                />
+              </svg>
+            </div>
+            <p>
+              From identifying fire risks to installing and servicing the
+              equipment that protects your building.
+            </p>
+            <ul class="service-list">
+              <li>
+                <strong
+                  ><a
+                    href="https://247protection.co.uk/what-we-do/fire-safety-services/fire-risk-assessments/"
+                    >Fire risk assessments</a
+                  ></strong
+                >
+                <p>
+                  Site inspections, a written assessment and a prioritised list
+                  of actions.
+                </p>
+              </li>
+              <li>
+                <strong
+                  ><a
+                    href="https://247protection.co.uk/what-we-do/fire-safety-services/fire-alarm-systems/"
+                    >Fire alarm systems</a
+                  ></strong
+                >
+                <p>
+                  Design, installation, commissioning and servicing for
+                  conventional, addressable and wireless systems.
+                </p>
+              </li>
+              <li>
+                <strong
+                  ><a
+                    href="https://247protection.co.uk/what-we-do/fire-safety-services/fire-extinguishers/"
+                    >Fire extinguishers</a
+                  ></strong
+                >
+                <p>
+                  Supply, installation and servicing for the extinguishers
+                  appropriate to the premises.
+                </p>
+              </li>
+              <li>
+                <strong
+                  ><a
+                    href="https://247protection.co.uk/what-we-do/fire-safety-services/aspiration-systems/"
+                    >Aspirating detection</a
+                  ></strong
+                >
+                <p>
+                  Air-sampling smoke detection for applications that need
+                  earlier warning.
+                </p>
+              </li>
+              <li>
+                <strong
+                  ><a
+                    href="https://247protection.co.uk/what-we-do/fire-safety-services/aov-systems/"
+                    >Automatic opening vents</a
+                  ></strong
+                >
+                <p>
+                  Installation and maintenance of AOV systems for smoke control.
+                </p>
+              </li>
+            </ul>
+          </article>
+          <article
+            class="service-detail"
+            id="electronic-security"
+            aria-labelledby="service-title-1"
+          >
+            <div class="service-heading">
+              <span class="section-number">02</span>
+              <h3 id="service-title-1">Electronic Security</h3>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" />
+                <path d="m8 12 3 3 5-6" />
+              </svg>
+            </div>
+            <p>
+              Control access, identify incidents and protect your people and
+              premises.
+            </p>
+            <ul class="service-list">
+              <li>
+                <strong
+                  ><a
+                    href="https://247protection.co.uk/what-we-do/electronic-security-services/access-control-and-door-entry-systems/"
+                    >Access control and door entry</a
+                  ></strong
+                >
+                <p>
+                  Manage who can enter a site, from single doors to larger
+                  installations.
+                </p>
+              </li>
+              <li>
+                <strong
+                  ><a
+                    href="https://247protection.co.uk/what-we-do/electronic-security-services/intruder-alarm-systems/"
+                    >Intruder alarms</a
+                  ></strong
+                >
+                <p>
+                  Intruder detection suited to the building, with monitored
+                  options where appropriate.
+                </p>
+              </li>
+              <li>
+                <strong
+                  ><a
+                    href="https://247protection.co.uk/what-we-do/electronic-security-services/cctv-systems/"
+                    >CCTV systems</a
+                  ></strong
+                >
+                <p>
+                  Camera systems for surveillance, recording and incident
+                  review.
+                </p>
+              </li>
+              <li>
+                <strong
+                  ><a
+                    href="https://247protection.co.uk/what-we-do/electronic-security-services/lockdown-systems/"
+                    >Lockdown systems</a
+                  ></strong
+                >
+                <p>
+                  Site-wide alerts and controls to support a building’s lockdown
+                  procedures.
+                </p>
+              </li>
+              <li>
+                <strong
+                  ><a
+                    href="https://247protection.co.uk/what-we-do/electronic-security-services/automatic-doors-gates-and-barriers/"
+                    >Automatic doors, gates and barriers</a
+                  ></strong
+                >
+                <p>
+                  Automated pedestrian and vehicle access, with installation and
+                  servicing.
+                </p>
+              </li>
+            </ul>
+          </article>
+          <article
+            class="service-detail"
+            id="life-safety"
+            aria-labelledby="service-title-2"
+          >
+            <div class="service-heading">
+              <span class="section-number">03</span>
+              <h3 id="service-title-2">Life Safety</h3>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z" />
+              </svg>
+            </div>
+            <p>Support evacuation, assistance calls and day-to-day care.</p>
+            <ul class="service-list">
+              <li>
+                <strong
+                  ><a
+                    href="https://247protection.co.uk/what-we-do/other-life-safety-services/nurse-call-systems/"
+                    >Nurse call</a
+                  ></strong
+                >
+                <p>
+                  Patient and resident call systems for healthcare and care
+                  settings.
+                </p>
+              </li>
+              <li>
+                <strong
+                  ><a
+                    href="https://247protection.co.uk/what-we-do/other-life-safety-services/disabled-refuge/"
+                    >Disabled refuge and EVCS</a
+                  ></strong
+                >
+                <p>
+                  Emergency voice communication between refuge points and a
+                  central control point.
+                </p>
+              </li>
+              <li>
+                <strong
+                  ><a
+                    href="https://247protection.co.uk/what-we-do/other-life-safety-services/wc-alarms/"
+                    >Accessible WC alarms</a
+                  ></strong
+                >
+                <p>Assistance alarms for accessible toilets.</p>
+              </li>
+              <li>
+                <strong
+                  ><a
+                    href="https://247protection.co.uk/what-we-do/other-life-safety-services/emergency-lighting/"
+                    >Emergency lighting</a
+                  ></strong
+                >
+                <p>
+                  Escape-route lighting, installation and ongoing testing and
+                  servicing.
+                </p>
+              </li>
+            </ul>
+          </article>
+          <article class="service-detail support-detail">
+            <div class="service-heading">
+              <span class="section-number">04</span>
+              <h3>Maintenance &amp; Monitoring</h3>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 7a8 8 0 1 0 0 10M20 3v5h-5M12 7v5l3 2" />
+              </svg>
+            </div>
+            <p>
+              Keep your protection working with scheduled servicing, monitoring
+              and callout options for new or existing systems.
+            </p>
+            <div class="support-note">
+              <h4>Already have a system?</h4>
+              <p>
+                It doesn’t have to be installed by us. Start with a health check
+                and a conversation about what you need.
+              </p>
+              <a class="text-link" href="#maintenance"
+                >Explore maintenance &amp; takeovers
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14m-5-5 5 5-5 5" /></svg
+              ></a>
+            </div>
+            <a
+              class="text-link"
+              href="https://247protection.co.uk/maintenance-and-monitoring-packages/"
+              >View official maintenance packages
+              <svg
+                class="external-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+          </article>
+        </div>
+      </section>
+      <section
+        class="maintenance-band"
+        id="maintenance"
+        aria-labelledby="maintenance-title"
+      >
+        <div class="wrap maintenance-layout">
+          <div class="maintenance-copy reveal">
+            <p class="eyebrow">02 / Maintenance &amp; monitoring</p>
+            <h2 id="maintenance-title">
+              A new provider.<br /><em>Not a new system.</em>
+            </h2>
+            <p>
+              Already have fire or security equipment? We can take over many
+              systems fitted by another provider, keeping what works and
+              addressing what needs attention.
+            </p>
+            <p>
+              Fire alarms, CCTV, intruder alarms, access control, emergency
+              lighting, gates and barriers.
+            </p>
+            <a
+              class="button primary"
+              href="https://247protection.co.uk/maintenance-and-monitoring-packages/"
+              >Explore maintenance packages
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14m-5-5 5 5-5 5" /></svg></a
+            ><a
+              class="text-link portal-link"
+              href="https://protection.onuptick.com/login/"
+              >Existing customer? Open your portal
+              <svg
+                class="external-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+          </div>
+          <ol class="takeover-steps reveal">
+            <li>
+              <div>
+                <h3>Start with a free health check</h3>
+                <p>
+                  A check of your existing equipment and a review of what needs
+                  attention.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Make the handover simple</h3>
+                <p>
+                  The team handles the takeover and liaises with monitoring
+                  centres where required.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Keep what works</h3>
+                <p>
+                  Retain working equipment where possible and upgrade the parts
+                  that need attention.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Plan for ongoing support</h3>
+                <p>
+                  Agree servicing, monitoring and callout arrangements. Access
+                  asset-level test records, defects, reports and certificates
+                  through Uptick.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section
+        class="section wrap coverage-layout"
+        id="coverage"
+        aria-labelledby="coverage-title"
+      >
+        <div class="reveal">
+          <p class="eyebrow">03 / Close to your business</p>
+          <h2 id="coverage-title">
+            Rooted in Darwen.<br />Working across the region.
+          </h2>
+          <p>
+            Lancashire is our core patch. We also work in Manchester and parts
+            of Yorkshire, including around Leeds, Bradford and Sheffield.
+          </p>
+          <a
+            class="text-link"
+            href="https://247protection.co.uk/about/where-we-cover/"
+            >View the official coverage map
+            <svg
+              class="external-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M7 7h10v10" /></svg
+          ></a>
+        </div>
+        <div class="coverage-panel reveal">
+          <p class="eyebrow">Our Lancashire patch</p>
+          <ul class="place-list">
+            <li>Darwen <span>Our home</span></li>
+            <li>Blackburn</li>
+            <li>Burnley</li>
+            <li>Preston</li>
+          </ul>
+          <p>
+            Outside these areas?
+            <a href="https://247protection.co.uk/contact-us/"
+              >Talk to us about your site.</a
+            >
+          </p>
+        </div>
+      </section>
+      <section
+        class="section wrap"
+        id="sectors"
+        aria-labelledby="sectors-title"
+      >
+        <div class="section-intro reveal">
+          <div>
+            <p class="eyebrow">04 / Who we work with</p>
+            <h2 id="sectors-title">Different buildings.<br />The same care.</h2>
+          </div>
+          <p>
+            From a local school to a manufacturing site, each package starts
+            with the needs of the building.
+          </p>
+        </div>
+        <div class="sector-grid reveal">
+          <article>
+            <h3>Education</h3>
+            <p>Fire and security systems for schools and colleges.</p>
+          </article>
+          <article>
+            <h3>Healthcare</h3>
+            <p>
+              Fire detection, nurse call and monitoring for care homes, clinics
+              and hospitals.
+            </p>
+          </article>
+          <article>
+            <h3>Commercial</h3>
+            <p>
+              Integrated protection for workplaces, staff and business assets.
+            </p>
+          </article>
+          <article>
+            <h3>Industrial</h3>
+            <p>
+              Fire protection, CCTV and access management for warehouses and
+              manufacturing sites.
+            </p>
+          </article>
+          <article>
+            <h3>Hospitality</h3>
+            <p>Systems suited to hotels, gyms and leisure venues.</p>
+          </article>
+        </div>
+        <div class="client-strip reveal">
+          <h3>Clients &amp; partners<br />featured by 24/7 Protection</h3>
+          <ul class="chips">
+            <li>Darwen Cricket Club</li>
+            <li>Pets Choice</li>
+            <li>Blackburn Youth Zone</li>
+            <li>St Wilfrid’s Academy</li>
+            <li>English Football League</li>
+            <li>Blackburn Empire Theatre</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section wrap" id="about" aria-labelledby="about-title">
+        <div class="about-layout reveal">
+          <div>
+            <p class="eyebrow">05 / The people behind the protection</p>
+            <h2 id="about-title">Local knowledge.<br />Professional care.</h2>
+            <p>
+              24/7 Fire and Security Protection Ltd has traded as 24/7
+              Protection since 2018.
+            </p>
+            <p>
+              Our community commitments include support for local groups and
+              charities, apprenticeships and staff development, recycling and
+              digital-first working.
+            </p>
+            <a
+              class="text-link"
+              href="https://247protection.co.uk/about/corporate-and-social-responsibility/"
+              >Our community commitments
+              <svg
+                class="external-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+          </div>
+          <div class="certifications">
+            <h3>Certifications &amp; memberships</h3>
+            <p>
+              The company lists BAFE registration for fire safety work and SSAIB
+              certification for electronic security, alongside ADSA, FIA and
+              LANPAC memberships.
+            </p>
+            <ul class="cert-list" aria-label="Listed organisations">
+              <li>BAFE</li>
+              <li>SSAIB</li>
+              <li>ADSA</li>
+              <li>FIA</li>
+              <li>LANPAC</li>
+            </ul>
+            <a
+              class="text-link"
+              href="https://247protection.co.uk/about/certifications/"
+              >View published certification details
+              <svg
+                class="external-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+          </div>
+        </div>
+        <details class="team">
+          <summary>
+            <span
+              >Meet the team
+              <small>The people looking after your protection</small></span
+            ><span class="details-indicator" aria-hidden="true">+</span>
+          </summary>
+          <ul class="team-list">
+            <li>
+              <strong>Robert Charnock</strong
+              ><span>Co-owner and Operations Director</span>
+            </li>
+            <li>
+              <strong>Lucy Charnock</strong
+              ><span>Co-owner and Finance Director</span>
+            </li>
+            <li><strong>Karl Price</strong><span>Technical Manager</span></li>
+            <li>
+              <strong>Daniel Devitt</strong><span>Operations Manager</span>
+            </li>
+            <li><strong>Mark Webb</strong><span>Service Supervisor</span></li>
+            <li>
+              <strong>Harry Eccles</strong><span>Installation Engineer</span>
+            </li>
+            <li>
+              <strong>Mark Dunkerley</strong><span>Installation Engineer</span>
+            </li>
+            <li>
+              <strong>Jason Johanson</strong><span>Installation Engineer</span>
+            </li>
+            <li>
+              <strong>Leah Earnshaw</strong><span>Office Administrator</span>
+            </li>
+            <li><strong>Will Flood</strong><span>Systems Engineer</span></li>
+            <li><strong>Jack Marsh</strong><span>Trainee Engineer</span></li>
+            <li><strong>Ruby</strong><span>Office dog</span></li>
+          </ul>
+          <a
+            class="text-link"
+            href="https://247protection.co.uk/about/the-team/"
+            >Read the full team profiles
+            <svg
+              class="external-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M7 7h10v10" /></svg
+          ></a>
+        </details>
+      </section>
+      <section
+        class="section wrap news-layout"
+        id="news"
+        aria-labelledby="news-title"
+      >
+        <div class="reveal">
+          <p class="eyebrow">06 / News &amp; advice</p>
+          <h2 id="news-title">Worth knowing.</h2>
+          <p>Checks, insights and practical advice from the company blog.</p>
+          <a class="text-link" href="https://247protection.co.uk/blog/"
+            >All news &amp; articles
+            <svg
+              class="external-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M7 7h10v10" /></svg
+          ></a>
+        </div>
+        <div class="reveal">
+          <ul class="news-list">
+            <li>
+              <a
+                href="https://247protection.co.uk/winter-is-hard-on-fire-and-security-systems/"
+                >Winter checks for fire and security systems</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://247protection.co.uk/part-4-when-the-cameras-arent-really-watching/"
+                >When CCTV is not doing what you expect</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://247protection.co.uk/part-3-the-footage-that-wasnt-there/"
+                >Making sure CCTV footage is available when needed</a
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section
+        class="contact-band"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <div class="wrap contact-layout reveal">
+          <div>
+            <p class="eyebrow">07 / Let’s talk</p>
+            <h2 id="contact-title">What can we<br />help you protect?</h2>
+            <p>
+              A new installation, a site survey or a fresh start with your
+              existing system. Talk to the team.
+            </p>
+            <a class="contact-number" href="tel:+441254416247"
+              >01254 416247
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14m-5-5 5 5-5 5" /></svg
+            ></a>
+          </div>
+          <div class="contact-details">
+            <a
+              class="button primary"
+              href="https://247protection.co.uk/contact-us/"
+              >Make an enquiry
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14m-5-5 5 5-5 5" /></svg></a
+            ><a class="email" href="mailto:enquiries@247protection.co.uk"
+              >enquiries@247protection.co.uk</a
+            >
+            <address>
+              <strong>24/7 Fire and Security Protection Ltd</strong><br />Wood
+              Street, Darwen<br />Lancashire, BB3 1LS
+            </address>
+            <a class="text-link" href="https://protection.onuptick.com/login/"
+              >Customer portal
+              <svg
+                class="external-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <p>
+        <strong>24/7 Fire and Security Protection Ltd</strong> · Company no.
+        11264942 · Trading as 24/7 Protection
+      </p>
+      <nav class="footlinks" aria-label="Company links">
+        <a href="https://247protection.co.uk/privacy-policy/">Privacy policy</a
+        ><a href="https://247protection.co.uk/terms/">Terms</a
+        ><a href="https://www.facebook.com/247fsp">Facebook</a
+        ><a href="https://www.instagram.com/247_protection/">Instagram</a
+        ><a href="https://www.linkedin.com/company/247fsp/">LinkedIn</a>
+      </nav>
+      <p>
+        Design preview based on the current company website. This page does not
+        collect enquiries or handle portal sign-in.
+      </p>
+      <a class="back-top" href="#main">Back to top ↑</a>
+      <p id="style-status" class="sr-only" aria-live="polite"></p>
+    </footer>
+  </body>
 </html>
