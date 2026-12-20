@@ -16,12 +16,15 @@
   margin-bottom: 0;
 }
 #home-award .award-team-photo { display:block; width:100%; height:auto; border:0; padding:0; }
+/* The star row occupies the old gap instead of adding to it. */
+.home-page #main { padding-bottom: 0; }
+.home-page .home-client-strip { margin-bottom: 0; }
 .home-award-stars {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: clamp(8px, 2.9vw, 16px);
-  padding: 10px 0 14px;
+  padding: 0;
 }
 .award-star {
   display: block;
