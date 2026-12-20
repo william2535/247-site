@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'content/company.json').read_text())
 PHOTOS = json.loads((ROOT / 'content/photos.json').read_text()) if (ROOT / 'content/photos.json').exists() else {}
+CREDENTIALS = json.loads((ROOT / 'content/credentials.json').read_text())
 OFFICIAL = 'https://247protection.co.uk/'
 PORTAL = 'https://protection.onuptick.com/login/'
 EMAIL = 'mailto:enquiries@247protection.co.uk'
@@ -61,12 +62,27 @@ def service_subnav(route):
  return '<nav class="category-nav" aria-label="Service categories">'+''.join(f'<a class="tone-{c["tone"]}" href="{url(route,"services/"+c["slug"])}"'+(' aria-current="page"' if route=='services/'+c['slug'] else '')+f'>{c["title"]}</a>' for c in DATA['categories'])+'</nav>'
 def cta(route,title='Not sure what your site needs?'):
  return f'<aside class="enquiry-strip"><div><h2>{title}</h2><p>Talk to the team about your building and existing equipment.</p></div>{button(url(route,"contact"),"Make an enquiry")}</aside>'
+def credential_logo(route, card, lazy=True):
+ loading=' loading="lazy" decoding="async"' if lazy else ''
+ return f'<img src="{prefix(route)}assets/{card["image"]}" width="{card["width"]}" height="{card["height"]}" alt=""{loading}>'
+def credential_cards(route):
+ root='about/certifications/'
+ cards=[]
+ for c in CREDENTIALS:
+  slug=c['slug']
+  href=url(route,root+slug)
+  arrow=f'<span class="explainer-arrow" aria-hidden="true">{icon("arrow")}</span>'
+  if 'summary' in c:
+   cards.append(f'<article class="credential-tile"><a href="{href}" class="explainer-card" aria-labelledby="credential-{slug}">{credential_logo(route,c)}<div><h3 id="credential-{slug}">{e(c["card"])}</h3><p>{e(c["summary"])}</p></div>{arrow}</a></article>')
+  else:
+   cards.append(f'<li class="member-{slug}"><a href="{href}" class="explainer-card">{credential_logo(route,c)}<span class="membership-name">{e(c["card"])}</span>{arrow}</a></li>')
+ return '<div class="credential-grid">' + ''.join(cards[:2]) + '</div><div class="industry-memberships membership-banners" id="industry-memberships"><h3>Industry &amp; community memberships</h3><ul>' + ''.join(cards[2:]) + '</ul></div>'
 def shell(route,title,body,section='',tone='brand'):
  nav=''.join(f'<a href="{url(route,slug)}"'+(' aria-current="page"' if route==slug else ' aria-current="true"' if section==slug else '')+f'>{label}</a>' for slug,label in [('services','Services'),('maintenance','Maintenance'),('about','About'),('contact','Contact')])
  orbit_script=f'<script src="{prefix(route)}credentials-orbit.js?v=auto-loop" defer></script>'
  footer_orbit=(ROOT/'scripts/credentials-orbit.inc').read_text().strip().replace('credential-','footer-')
  studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v=studio-clear-cup">' if route in ('','services') else ''
- membership_css='<link rel="stylesheet" href="./membership-banners.css?v=1">' if not route else ''
+ membership_css=f'<link rel="stylesheet" href="{prefix(route)}membership-banners.css?v=explainers">' if not route or route.startswith('about/certifications') else ''
  html=f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=auto-loop">{studio_css}{membership_css}{orbit_script}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
 <div class="preview-bar"><div class="wrap"><span><span class="preview-dot" aria-hidden="true"></span> Design preview</span>{ext(OFFICIAL,'Company website','preview-link')}</div></div>
@@ -82,7 +98,7 @@ AWARD_ROUTE='about/news/red-rose-awards-2026'
 home=intro('','Why you should be 24/7 protected','Fire safety, electronic security and life safety. Designed, installed and maintained across Lancashire and beyond.')
 home+='<div class="home-proof"><span>24/7 Protection since 2018</span><a href="#home-award">Red Rose Awards 2026 winner '+icon('arrow')+'</a></div>'
 home+='<section class="home-directory" id="choose-a-service" aria-label="Choose a service">'+service_cards('',studio=True)+'<p class="studio-caption">Illustrative equipment images.</p></section>'
-home+='<section class="home-credentials home-section" aria-labelledby="home-credentials-title">'+(ROOT/'scripts/credentials-orbit.inc').read_text().strip()+'<p class="eyebrow">Professional credentials</p><h2 id="home-credentials-title">Credentials you can check.</h2><p>Fire safety registration and electronic security certification, with registration details and scheme scope.</p><div class="credential-grid"><article><img src="assets/bafe.webp" width="300" height="284" loading="lazy" decoding="async" alt="BAFE Registered Organisation 303037"><div><h3>BAFE registered</h3><p>Fire safety work.<br>Registered organisation 303037.</p></div></article><article><img src="assets/ssaib.webp" width="300" height="214" loading="lazy" decoding="async" alt="SSAIB certificated"><div><h3>SSAIB certificated</h3><p>Electronic security systems, including intruder alarms, CCTV and access control.</p></div></article></div>'+internal('','about/certifications','View certification details and scope')+'<div class="industry-memberships membership-banners" id="industry-memberships"><h3>Industry &amp; community memberships</h3><ul><li class="member-adsa"><img src="assets/adsa.jpg" width="300" height="122" loading="lazy" decoding="async" alt="ADSA"><span>Automatic Door Suppliers Association</span></li><li class="member-fia"><img src="assets/fia.webp" width="300" height="207" loading="lazy" decoding="async" alt="FIA"><span>Fire Industry Association</span></li><li class="member-lanpac"><img src="assets/lanpac.webp" width="300" height="300" loading="lazy" decoding="async" alt="LANPAC"><span>Lancashire Partnership Against Crime</span></li></ul></div></section>'
+home+='<section class="home-credentials home-section" aria-labelledby="home-credentials-title">'+(ROOT/'scripts/credentials-orbit.inc').read_text().strip()+'<p class="eyebrow">Professional credentials</p><h2 id="home-credentials-title">Credentials you can check.</h2><p>Fire safety registration and electronic security certification, with registration details and scheme scope.</p>'+credential_cards('')+'</section>'
 home+=cta('','A new system, or a fresh start?')
 home+='<section class="home-award home-section" id="home-award" aria-labelledby="home-award-title"><div class="award-art"><img src="assets/red-rose-award-2026.jpg" width="1024" height="307" loading="lazy" decoding="async" alt="Winner, Small Business Award, Lancashire Business View Red Rose Awards 2026"></div><div><p class="eyebrow">Award-winning local business</p><h2 id="home-award-title">Small Business Award winner.</h2><p class="award-year">Red Rose Awards 2026</p><p>24/7 Fire and Security Protection was named the Small Business winner at the Lancashire Business View Red Rose Awards 2026.</p>'+internal('',AWARD_ROUTE,'Read about the award')+'</div></section>'
 home+='<a class="about-skyline" id="about-banner" href="'+url('','about')+'" aria-labelledby="about-banner-title"><img class="about-skyline-art" src="assets/darwen-skyline.svg" width="174" height="90" alt="" decoding="async"><span class="about-skyline-copy"><span class="about-skyline-eyebrow">A team close to home</span><span class="about-skyline-line"><span class="about-skyline-title" id="about-banner-title">About 24/7 Protection</span><span class="about-skyline-arrow" aria-hidden="true">'+icon('arrow')+'</span></span></span></a>'
@@ -144,9 +160,20 @@ body+='<div class="sector-list">'+''.join(f'<article><h2>{s["title"]}</h2><p>{s[
 shell(route,'Sectors',body,section='about')
 route='about/certifications'
 body=crumb(route,[('about','About'),(None,'Certifications')])+intro('Certifications &amp; memberships','Professional standards. Published details.','The company lists BAFE registration for fire safety work and SSAIB certification for electronic security.')
-body+='<div class="credential-grid"><article><img src="../../assets/bafe.webp" width="300" height="284" alt="BAFE Registered Organisation 303037"><div><h3>BAFE registered</h3><p>Registration ID 303037. Look up the business on the BAFE Fire Safety Register to check current coverage.</p></div></article><article><img src="../../assets/ssaib.webp" width="300" height="214" alt="SSAIB certificated"><div><h3>SSAIB certificated</h3><p>Reference LANC189. The SSAIB listing covers access control, intruder alarms and visual surveillance, plus BAFE SP203-1 design, installation, commissioning and handover, and maintenance.</p></div></article></div><section class="content-section"><h2>Industry &amp; community memberships</h2><p>ADSA, the Fire Industry Association and the Lancashire Partnership Against Crime are shown as memberships, not certification schemes.</p></section>'
+body+='<section class="home-credentials credentials-index" aria-label="Certifications and memberships">'+credential_cards(route)+'</section>'
 body+=internal(route,'','Back to the Home credentials',anchor='#home-credentials-title')
 shell(route,'Certifications & memberships',body,section='about')
+for card in CREDENTIALS:
+ route='about/certifications/'+card['slug']
+ title=e(card['title'])
+ body=crumb(route,[('about','About'),('about/certifications','Certifications &amp; memberships'),(None,title)])
+ body+='<div class="credential-detail credential-detail-'+card['slug']+'">'+intro(e(card['group']),title,e(card['lead']))+credential_logo(route,card,lazy=False)+'</div>'
+ body+='<div class="credential-detail-sections">'
+ for heading,key in [('What it is','what'),('Why it matters','why'),('What to check','check')]:
+  body+=f'<section class="content-section"><h2>{heading}</h2><p>{e(card[key])}</p></section>'
+ body+='</div><p class="credential-source">'+ext(card['source_url'],e(card['source']))+'</p>'
+ body+=internal(route,'','Back to the home cards',anchor='#industry-memberships' if 'summary' not in card else '#home-credentials-title')
+ shell(route,card['title'],body,section='about')
 NEWS_NOTES = [
  ('winter-checks','Winter checks for fire and security systems','If notifications or faults change with the weather, note where and when it happens and tell your service provider. Ask about standby battery condition and whether cameras still give useful pictures after dark.'),
  ('cctv-coverage','When CCTV is not doing what you expect','A live picture does not always show that coverage is good. Review the view of the entrances and other areas the system is meant to cover. Changes to lighting, stock or the site layout can make an old setup less useful.'),
@@ -210,4 +237,4 @@ body=crumb(route,[(None,'Image credits')])+intro('Image credits','Credits for th
 unique={p['file']:p for entries in PHOTOS.values() for p in entries}
 body+='<dl class="image-credits">'+''.join(f'<div id="{e(p["file"])}"><dt>{e(p["caption"])}</dt><dd>{e(p["author"])} · {e(p["license"])}</dd><dd>Source: {e(p["source"])}</dd>'+ (f'<dd>Licence: {e(p["license_url"])}</dd>' if p.get("license_url") else '')+'</div>' for p in unique.values())+'</dl>'
 shell(route,'Image credits',body)
-print('Built 32 static pages.')
+print('Built 37 static pages.')

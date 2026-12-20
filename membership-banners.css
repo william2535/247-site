@@ -50,3 +50,87 @@
   .membership-banners li { border-color: CanvasText; background: Canvas; }
   .membership-banners li::after { display: none; }
 }
+
+/* One real link per card, with the whole surface as the tap target. */
+.credential-grid .credential-tile,
+.membership-banners li { display: block; padding: 0; position: relative; }
+.explainer-card {
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: var(--text);
+}
+.credential-tile .explainer-card {
+  grid-template-columns: clamp(54px, 20vw, 103px) minmax(0, 1fr) 32px;
+  gap: clamp(9px, 2vw, 17px);
+  padding: clamp(12px, 2.5vw, 22px);
+}
+.credential-tile .explainer-card img {
+  width: 100%;
+  height: auto;
+  max-height: 98px;
+}
+.membership-banners .explainer-card {
+  min-height: 82px;
+  grid-template-columns: clamp(53px, 18vw, 78px) minmax(0, 1fr) 28px;
+  gap: clamp(8px, 2.5vw, 12px);
+  padding: 10px 12px;
+}
+.explainer-arrow {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #c5d5e0;
+  border-radius: 50%;
+  background: #ffffffeb;
+  color: var(--brand);
+}
+.explainer-arrow svg { width: 16px; height: 16px; }
+.explainer-card:focus-visible { outline: 3px solid var(--brand); outline-offset: -4px; border-radius: inherit; }
+.explainer-card:hover .explainer-arrow,
+.explainer-card:focus-visible .explainer-arrow { color: #fff; border-color: var(--brand); background: var(--brand); }
+.explainer-card:hover :is(h3,.membership-name) { text-decoration: underline; text-underline-offset: .16em; }
+.membership-banners li::after { z-index: 0; }
+.membership-banners .explainer-card { z-index: 1; }
+.credential-tile { isolation: isolate; overflow: hidden; }
+.credential-tile:first-child { border-color: #ddc9d1; background: linear-gradient(115deg,#fff 38%,#faf0f3); --credential-art: url("./assets/bafe-watermark.svg"); }
+.credential-tile:nth-child(2) { border-color: #cbd9df; background: linear-gradient(115deg,#fff 38%,#edf5f1); --credential-art: url("./assets/ssaib-watermark.svg"); }
+.home-credentials .credential-tile:first-child { background: linear-gradient(115deg,#fff 38%,#faf0f3); }
+.home-credentials .credential-tile:nth-child(2) { background: linear-gradient(115deg,#fff 38%,#edf5f1); }
+.credential-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--credential-art) right -12px center / clamp(118px, 22vw, 165px) auto no-repeat;
+  opacity: .24;
+}
+.credential-detail {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(76px,18vw,145px);
+  gap: clamp(10px,4vw,40px);
+  align-items: center;
+  padding: clamp(14px,3vw,30px);
+  border: 1px solid #d3e0e8;
+  border-radius: 14px;
+  background: linear-gradient(125deg,#fff 32%,#edf5fa);
+}
+.credential-detail .page-intro { margin: 0; padding: 0; min-width: 0; }
+.credential-detail h1 { font-size: clamp(1.65rem,5.2vw,3.3rem); overflow-wrap: break-word; }
+.credential-detail img { width: 100%; height: auto; object-fit: contain; }
+.credential-detail-sections { max-width: 74ch; }
+.credential-detail-sections .content-section { margin-block: 20px; }
+.credential-source { margin: 18px 0; }
+@media (max-width: 450px) {
+  .credential-detail { grid-template-columns: 1fr; }
+  .credential-detail img { grid-row: 1; width: 78px; max-height: 68px; object-position: left; }
+}
+@media (forced-colors: active) {
+  .credential-tile::before { display: none; }
+  .explainer-arrow { border-color: LinkText; color: LinkText; }
+}
