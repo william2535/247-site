@@ -159,3 +159,17 @@
 @media (forced-colors: active) {
   .membership-banners .membership-name .explainer-arrow { color: LinkText; }
 }
+
+/* Small heading arrows, not a separate column over the certification seals. */
+.credential-tile .explainer-card {
+  grid-template-columns: clamp(54px, 20vw, 103px) minmax(0, 1fr);
+}
+.credential-heading-tail { white-space: nowrap; }
+.credential-heading-tail .explainer-arrow {
+  display: inline-grid;
+  vertical-align: middle;
+  margin-inline-start: .36em;
+  width: 22px;
+  height: 22px;
+}
+.credential-heading-tail .explainer-arrow svg { width: 14px; height: 14px; }
