@@ -1363,3 +1363,358 @@ main {
     border: 1px solid ButtonText;
   }
 }
+
+/* Home: keep the directory, then give visitors evidence of the company behind it. */
+.home-proof {
+  display: flex;
+  align-items: center;
+  gap: 12px 26px;
+  flex-wrap: wrap;
+  margin: -4px 0 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+.home-proof a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand);
+  font-weight: 600;
+  min-height: 36px;
+}
+.home-proof svg {
+  width: 17px;
+  height: 17px;
+}
+.home-section {
+  margin-top: 56px;
+  padding-top: 48px;
+  border-top: 1px solid var(--line);
+}
+.home-section h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  letter-spacing: -0.035em;
+  margin-bottom: 20px;
+}
+.home-about {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8%;
+}
+.home-about-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.home-about-links .text-link {
+  margin: 0;
+}
+.about-facts {
+  border-left: 1px solid var(--line);
+  padding-left: 32px;
+}
+.about-facts > div + div {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.about-facts h3 {
+  margin-bottom: 10px;
+}
+.home-award {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.award-art {
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 6px;
+  background: #fff;
+}
+.award-art img {
+  width: 100%;
+  height: auto;
+}
+.home-award h2 {
+  margin-bottom: 12px;
+}
+.award-year {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: 16px;
+}
+.home-award .award-year + p {
+  margin-top: 0;
+}
+.home-credentials > p {
+  max-width: 70ch;
+}
+.credential-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 28px;
+}
+.credential-grid article {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.credential-grid img {
+  width: 112px;
+  height: 104px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.credential-grid h3 {
+  margin-bottom: 10px;
+}
+.industry-memberships {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.industry-memberships h3 {
+  font-size: 1.125rem;
+}
+.industry-memberships ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+.industry-memberships li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.industry-memberships img {
+  width: 96px;
+  height: 70px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.industry-memberships span {
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+.menu-backdrop {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .credential-grid article {
+    gap: 16px;
+    padding: 20px;
+  }
+  .credential-grid img {
+    width: 88px;
+    height: 88px;
+  }
+  .industry-memberships li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+@media (max-width: 700px) {
+  /* No-script navigation remains in normal flow. Only the enhanced mobile bar is fixed. */
+  html.js {
+    scroll-padding-bottom: calc(var(--dock-height, 80px) + 24px);
+  }
+  .js body {
+    padding-bottom: calc(var(--dock-height, 80px) + 12px);
+  }
+  .js .navigation {
+    position: fixed;
+    z-index: 50;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    background: #fff;
+    border-top: 1px solid #bdc9d1;
+    padding: 8px max(18px, env(safe-area-inset-right, 0px))
+      calc(8px + env(safe-area-inset-bottom, 0px))
+      max(18px, env(safe-area-inset-left, 0px));
+    box-shadow: 0 -3px 18px rgb(25 47 64 / 7%);
+  }
+  .js .nav-controls {
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 664px;
+    margin-inline: auto;
+  }
+  .js .nav-controls .call-button {
+    flex: 1;
+  }
+  .js .menu-toggle {
+    min-width: 112px;
+  }
+  .js #main-menu {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    background: #fff;
+    padding: 8px max(18px, env(safe-area-inset-right, 0px)) 12px
+      max(18px, env(safe-area-inset-left, 0px));
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 18px rgb(25 47 64 / 6%);
+    max-height: calc(100vh - var(--dock-height, 80px) - 16px);
+    max-height: calc(100dvh - var(--dock-height, 80px) - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .js #main-menu a {
+    flex-shrink: 0;
+  }
+  .menu-backdrop:not([hidden]) {
+    display: block;
+    position: fixed;
+    z-index: 40;
+    inset: 0;
+    background: rgb(25 47 64 / 16%);
+  }
+  .home-proof {
+    gap: 0 12px;
+    margin: -4px 0 20px;
+    padding-bottom: 14px;
+    font-size: 0.8rem;
+  }
+  .home-proof > span {
+    width: 100%;
+  }
+  .home-proof a {
+    min-height: 40px;
+  }
+  .home-section {
+    margin-top: 36px;
+    padding-top: 32px;
+  }
+  .home-section h2 {
+    font-size: 1.9rem;
+    margin-bottom: 18px;
+  }
+  .home-about {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .about-facts {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .about-facts > div {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .about-facts > div + div {
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+  .home-about-links {
+    gap: 12px 20px;
+  }
+  .home-award {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .award-art {
+    padding: 12px;
+  }
+  .credential-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .credential-grid article {
+    padding: 20px 16px;
+    gap: 18px;
+  }
+  .credential-grid img {
+    width: 84px;
+    height: 88px;
+  }
+  .credential-grid h3 {
+    font-size: 1.0625rem;
+  }
+  .credential-grid p {
+    font-size: 1rem;
+  }
+  .industry-memberships ul {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .industry-memberships li {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+  .industry-memberships img {
+    width: 88px;
+    height: 64px;
+  }
+  .industry-memberships span {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 360px) {
+  .js .menu-toggle {
+    min-width: 92px;
+  }
+  .credential-grid article {
+    gap: 12px;
+  }
+  .credential-grid img {
+    width: 72px;
+    height: 80px;
+  }
+}
+@media (max-width: 360px) {
+  .home-page .page-intro {
+    padding-block: 20px 16px;
+  }
+  .home-proof {
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .home-directory .directory-card {
+    min-height: 136px;
+  }
+}
+/* Let enlarged text trade columns for space rather than forcing horizontal scrolling. */
+.directory-card,
+.card-content {
+  min-width: 0;
+}
+.directory-card h2,
+.credential-grid h3 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .home-directory .directory-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
+}
+.home-section h2 {
+  overflow-wrap: anywhere;
+}
+.about-facts,
+.credential-grid article,
+.credential-grid article > div {
+  min-width: 0;
+}

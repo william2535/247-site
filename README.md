@@ -4,13 +4,13 @@ Static, white-only website preview published by the existing GitHub Pages deploy
 
 ## Pages and journeys
 
-- Home: compact introduction, phone button and four service shortcuts.
+- Home: compact introduction and four service shortcuts, followed by About, the verified Red Rose Awards 2026 Small Business win, BAFE/SSAIB credentials and separately labelled memberships.
 - `/services/`: Fire Safety, Electronic Security and Life Safety. Each category has its own page with the existing official service links (5 + 5 + 4).
 - `/maintenance/`: servicing, takeovers, monitoring and an immediate link to `/maintenance/fire-alarm-maintenance/` (two taps from Home).
 - `/about/`: directory for team, coverage, sectors, certifications and news, each on its own page.
 - `/contact/`: official phone, email, address, enquiry destination and separate Uptick portal.
 
-Every route is a real directory containing `index.html`; direct links work on GitHub Pages without a client router or redirect fallback. All navigation is ordinary browser navigation, preserving Back/Forward behavior. Main navigation has four links, with a single Menu disclosure on phones. JavaScript enhances that disclosure only; without it, the navigation stays visible.
+Every route is a real directory containing `index.html`; direct links work on GitHub Pages without a client router or redirect fallback. All navigation is ordinary browser navigation, preserving Back/Forward behavior. Main navigation has four links. On phones, Call and Menu stay fixed at the bottom while scrolling; the menu opens above the bar. The bar respects device safe areas and reserves its measured height below the footer. Escape, an outside click or moving keyboard focus back into the page closes the menu without moving the scroll position. Desktop navigation remains in the header. Without JavaScript, navigation stays visible in normal flow.
 
 ## Editing and running
 
@@ -34,3 +34,7 @@ The company logo and two identified team portraits come from the official compan
 ## Before publishing
 
 Check all 14 routes at phone, tablet and desktop widths, including direct links, Back/Forward, keyboard focus, mobile Menu, no-script navigation, contrast and overflow. Confirm Home's four shortcuts and phone/portal links are visible near the top. Complete Home → Maintenance → Fire alarm maintenance in two taps. Preserve the official service destinations and prevent requests to tracking or third-party assets.
+
+## Home trust evidence
+
+The Red Rose Awards 2026 Small Business winner is confirmed by the [organiser’s winners article](https://www.redroseawards.co.uk/news/general-news/revealed-the-red-rose-awards-2926-winners) and the company’s official award graphic. BAFE registration (303037), SSAIB certification and ADSA/FIA/LANPAC memberships use the company’s [published certifications](https://247protection.co.uk/about/certifications/) and official graphics. Memberships are labelled separately from certification; the preview does not imply broader approval or unverified schemes.

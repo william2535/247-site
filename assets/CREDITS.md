@@ -33,3 +33,14 @@ Equipment photos are representative images, not 24/7 Protection installations. F
 - `lucy-charnock.png`: Lucy Charnock, Co-owner and Finance Director. [Official portrait](https://247protection.co.uk/wp-content/uploads/2026/12/Lucy-Charnock-768x768.png).
 
 Company images are sourced from the official website for this company preview, not offered under a stock-image license. [Official team page](https://247protection.co.uk/about/the-team/).
+
+## Awards and professional credentials
+
+Official graphics sourced from the company website for this preview, unchanged. These are not open-stock licenses. Claims and scopes are linked on Home.
+
+- `red-rose-award-2026.jpg`: [company source](https://247protection.co.uk/wp-content/uploads/2026/03/cropped-rra26-winners-banner-small-business-1024x307.jpg).
+- `bafe.webp`: [company source](https://247protection.co.uk/wp-content/uploads/2025/07/BAFE-300x284.webp).
+- `ssaib.webp`: [company source](https://247protection.co.uk/wp-content/uploads/2025/07/ssaib-300x214.webp).
+- `adsa.jpg`: [company source](https://247protection.co.uk/wp-content/uploads/2025/09/cropped-ADSA-2018-Logo-white-wide-300x122.jpg).
+- `fia.webp`: [company source](https://247protection.co.uk/wp-content/uploads/2025/07/fia-300x207.webp).
+- `lanpac.webp`: [company source](https://247protection.co.uk/wp-content/uploads/2025/07/lpac-300x300.webp).
