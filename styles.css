@@ -1999,3 +1999,63 @@ main {
 @media (forced-colors: active) {
   .home-credentials .credential-grid article:has(> img[src$="/ssaib.webp"])::before { display: none; }
 }
+
+/* Keep the two dock actions outlined. The panel itself stays opaque for legibility. */
+.nav-controls .call-button,
+.nav-controls .menu-toggle {
+  color: var(--brand);
+  background: transparent;
+  border: 2px solid var(--brand);
+}
+.nav-controls .call-button:hover,
+.nav-controls .menu-toggle:hover {
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+.menu-toggle .menu-glyph {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 16px;
+  margin: 0 0 0 8px;
+  vertical-align: middle;
+}
+.menu-glyph i {
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.menu-glyph i:nth-child(1) { transform:translateY(-6px); }
+.menu-glyph i:nth-child(2) { transform:translateY(-2px); }
+.menu-glyph i:nth-child(3) { transform:translateY(2px); }
+.menu-glyph i:nth-child(4) { transform:translateY(6px); }
+.menu-toggle[aria-expanded="true"] .menu-glyph i:nth-child(1) { transform:rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-glyph i:nth-child(4) { transform:rotate(-45deg); }
+.menu-toggle[aria-expanded="true"] .menu-glyph i:nth-child(2),
+.menu-toggle[aria-expanded="true"] .menu-glyph i:nth-child(3),
+.menu-toggle.menu-is-unfolding .menu-glyph {
+  opacity: 0;
+}
+.menu-flight {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  color: var(--brand);
+}
+.menu-flight i {
+  position: absolute;
+  transform-origin: left center;
+  background: currentColor;
+  border-radius: 2px;
+}
+@media (forced-colors: active) {
+  .menu-glyph i, .menu-flight i { background: ButtonText; forced-color-adjust: none; }
+}
+@media (min-width: 701px) {
+  .menu-toggle { display: none; }
+}
