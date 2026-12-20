@@ -29,15 +29,19 @@
   margin-bottom: 0;
 }
 #home-award .award-team-photo { display:block; width:100%; height:auto; border:0; padding:0; }
-/* The star row occupies the old gap instead of adding to it. */
+/* Let the stars sit over the two rules, not over any of the logos. */
 .home-page #main { padding-bottom: 0; }
 .home-page .home-client-strip { margin-bottom: 0; }
 .home-award-stars {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(8px, 2.9vw, 16px);
+  gap: clamp(5px, 1.8vw, 10px);
   padding: 0;
+  margin-block: -4px -10px;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
 }
 .award-star {
   display: block;
