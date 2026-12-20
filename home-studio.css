@@ -212,3 +212,56 @@
       url("assets/credentials-rosette.svg") center / contain no-repeat;
   }
 }
+
+/* Compact, non-interactive client marks below the About banner. */
+.home-client-strip {
+  margin-block: 0 9px;
+  padding: 11px 12px 8px;
+  border-block: 1px solid #d9e4ea;
+  background: linear-gradient(115deg,#fff 8%,#f5f9fb 62%,#fff);
+}
+.home-client-strip h2 {
+  margin: 0 0 6px;
+  color: #39586c;
+  text-align: center;
+  font-size: .72rem;
+  line-height: 1.35;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.home-client-strip ul {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 3px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-client-strip li {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 45px;
+  padding: 2px 3px;
+}
+.home-client-strip img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 110px);
+  max-height: 33px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.home-client-strip .client-mark-pets-choice img { max-height: 37px; }
+.home-client-strip .client-mark-st-wilfrids img { max-width: min(100%, 119px); }
+@media(max-width:700px) {
+  .home-client-strip { padding: 9px 7px 6px; }
+  .home-client-strip ul { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2px 7px; }
+  .home-client-strip li { min-height: 39px; }
+  .home-client-strip img { max-height: 29px; }
+  .home-client-strip .client-mark-pets-choice img { max-height: 34px; }
+}
+/* These two source images include extra white margins around the marks. */
+.home-client-strip .client-mark-pets-choice img { transform:scale(1.32); }
+.home-client-strip .client-mark-blackburn-youth-zone img { transform:scale(1.26); }

@@ -66,7 +66,7 @@ def shell(route,title,body,section='',tone='brand'):
  orbit_script=f'<script src="{prefix(route)}credentials-orbit.js?v=footer-faster" defer></script>'
  footer_orbit=(ROOT/'scripts/credentials-orbit.inc').read_text().strip().replace('credential-','footer-')
  footer_control='<button class="orbit-toggle footer-orbit-toggle" type="button" aria-label="Pause footer lock animation" title="Pause footer lock animation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="orbit-pause" d="M9 6v12m6-12v12"/><path class="orbit-play" d="m9 5 10 7-10 7z"/></svg></button>'
- studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v=credential-orbit">' if route in ('','services') else ''
+ studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v={"client-strip" if not route else "credential-orbit"}">' if route in ('','services') else ''
  html=f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=footer-orbit">{studio_css}{orbit_script}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
 <div class="preview-bar"><div class="wrap"><span><span class="preview-dot" aria-hidden="true"></span> Design preview</span>{ext(OFFICIAL,'Company website','preview-link')}</div></div>
@@ -86,6 +86,16 @@ home+='<section class="home-credentials home-section" aria-labelledby="home-cred
 home+=cta('','A new system, or a fresh start?')
 home+='<section class="home-award home-section" id="home-award" aria-labelledby="home-award-title"><div class="award-art"><img src="assets/red-rose-award-2026.jpg" width="1024" height="307" loading="lazy" decoding="async" alt="Winner, Small Business Award, Lancashire Business View Red Rose Awards 2026"></div><div><p class="eyebrow">Award-winning local business</p><h2 id="home-award-title">Small Business Award winner.</h2><p class="award-year">Red Rose Awards 2026</p><p>24/7 Fire and Security Protection was named the Small Business winner at the Lancashire Business View Red Rose Awards 2026.</p>'+internal('',AWARD_ROUTE,'Read about the award')+'</div></section>'
 home+='<a class="about-skyline" id="about-banner" href="'+url('','about')+'" aria-labelledby="about-banner-title"><img class="about-skyline-art" src="assets/darwen-skyline.svg" width="174" height="90" alt="" decoding="async"><span class="about-skyline-copy"><span class="about-skyline-eyebrow">A team close to home</span><span class="about-skyline-line"><span class="about-skyline-title" id="about-banner-title">About 24/7 Protection</span><span class="about-skyline-arrow" aria-hidden="true">'+icon('arrow')+'</span></span></span></a>'
+# Logo artwork mirrored from the company’s public Clients & Partners section.
+HOME_CLIENT_LOGOS=[
+ ('darwen-cricket','Darwen Cricket Club',317,146),
+ ('pets-choice','Pets Choice',253,250),
+ ('blackburn-youth-zone','Blackburn Youth Zone',288,192),
+ ('st-wilfrids','St Wilfrid’s Church of England Academy',376,134),
+ ('efl','English Football League',1000,600),
+ ('blackburn-empire','Blackburn Empire Theatre',253,120),
+]
+home+='<section class="home-client-strip" id="clients-and-partners" aria-labelledby="client-strip-title"><h2 id="client-strip-title">Clients &amp; partners</h2><ul role="list">'+''.join(f'<li class="client-mark client-mark-{slug}"><img src="assets/clients/{slug}.webp" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{e(name)}"></li>' for slug,name,w,h in HOME_CLIENT_LOGOS)+'</ul></section>'
 shell('', 'Fire & security in Lancashire',home,tone='brand')
 route='services'
 body=crumb(route,[(None,'Services')])+intro('Our services','Find the right protection.','Choose a service area to see how we can help your building.')
