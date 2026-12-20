@@ -1,0 +1,88 @@
+/* Mobile contact rail: one light surface, brand details kept to the touchpoints. */
+@media (max-width: 700px) {
+  .js .navigation {
+    background:
+      linear-gradient(106deg,#f8fbfdf5 34%,#fafcfeeb 76%,#fdfbfbde),
+      url("./assets/darwen-skyline.svg") right max(6px,env(safe-area-inset-right)) bottom / auto 75px no-repeat,
+      #f7fafc;
+    border-top-color: #aebfc9;
+    box-shadow: 0 -3px 14px #173f5910;
+  }
+  .js .nav-controls {
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: minmax(0,1fr) auto auto;
+    gap: 0;
+    padding: 0;
+    border: 1px solid #d5e0e7;
+    border-radius: 12px;
+    background: #ffffffb8;
+    box-shadow: inset 0 1px #fff;
+  }
+  .js .nav-controls :is(.call-button,.dock-email,.menu-toggle) {
+    position: relative;
+    justify-content: center;
+    min-height: 48px;
+    padding: 5px clamp(6px,2.4vw,14px);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: #073c5e;
+    font-size: clamp(.72rem,3.05vw,.875rem);
+    letter-spacing: .01em;
+  }
+  .js .nav-controls .call-button { gap: 7px; border-radius: 11px 0 0 11px; }
+  .js .nav-controls .dock-email { gap: 6px; color: #77353d; }
+  .js .nav-controls .menu-toggle:not([hidden]) { gap: 7px; border-radius: 0 11px 11px 0; }
+  .js .nav-controls :is(.dock-email,.menu-toggle)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    bottom: 11px;
+    width: 1px;
+    background: linear-gradient(transparent,#c5d3dd 20% 80%,transparent);
+    pointer-events: none;
+  }
+  .js .nav-controls .button svg {
+    box-sizing: content-box;
+    width: 15px;
+    height: 15px;
+    padding: 5px;
+    border-radius: 8px 8px 7px 3px;
+  }
+  .js .nav-controls .call-button svg {
+    background: #073c5e;
+    color: #fff;
+    box-shadow: inset 0 -1px #8a455055;
+  }
+  .js .nav-controls .dock-email svg { background: #f9eef0; color: #77353d; }
+  .js .nav-controls .menu-glyph { width: 16px; }
+  .js .nav-controls .menu-glyph i { height: 1.6px; }
+  .js .nav-controls .menu-glyph i:nth-child(2) { width: 85%; }
+  .js .nav-controls .menu-glyph i:nth-child(4) { width: 72%; }
+  .js .nav-controls .menu-toggle[aria-expanded="true"] { background: #eaf2f7; }
+  .js .nav-controls .menu-toggle[aria-expanded="true"] .menu-glyph i { width: 100%; }
+  .js .nav-controls :is(.call-button,.dock-email,.menu-toggle):focus-visible {
+    outline: 2px solid #073c5e;
+    outline-offset: -3px;
+  }
+  .js .nav-controls :is(.call-button,.dock-email,.menu-toggle):active {
+    background: #eaf2f7;
+    box-shadow: none;
+  }
+}
+@media (max-width: 390px) {
+  .js .nav-controls { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 700px) and (prefers-reduced-transparency: reduce) {
+  .js .navigation,.js .nav-controls { background: #fff; }
+}
+@media (max-width: 700px) and (forced-colors: active) {
+  .js .navigation,.js .nav-controls { background: Canvas; border-color: ButtonText; box-shadow: none; }
+  .js .nav-controls :is(.call-button,.dock-email,.menu-toggle) { color: ButtonText; background: ButtonFace; }
+  .js .nav-controls .button svg { color: ButtonText; background: ButtonFace; box-shadow: none; }
+  .js .nav-controls :is(.dock-email,.menu-toggle)::before { background: ButtonText; }
+  .js .nav-controls :is(.call-button,.dock-email,.menu-toggle):focus-visible { outline-color: Highlight; }
+}
