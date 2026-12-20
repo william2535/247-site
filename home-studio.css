@@ -120,3 +120,13 @@
   .about-skyline-art { display: none; }
   .home-page .about-skyline, .about-skyline-arrow { border-color: LinkText; }
 }
+
+/* Homepage headline in the same blue and red as the masthead. */
+.home-page .page-intro h1 {
+  color: var(--brand);
+  text-decoration-line: underline;
+  text-decoration-color: #a64043;
+  text-decoration-thickness: clamp(2px, .058em, 4px);
+  text-underline-offset: .14em;
+  text-decoration-skip-ink: auto;
+}
