@@ -20,7 +20,7 @@ document.querySelectorAll('.credential-orbit, .footer-orbit').forEach(art => {
     return {tail, paths:[group.querySelector('[data-orbit-wall]'), group.querySelector('[data-orbit-face]')]};
   });
   const tau = Math.PI * 2;
-  const arc = 1.75, period = 6800;
+  const arc = 1.75, period = footer ? 5000 : 6800;
   const shape = [[0,3.5],[.15,9.6],[.69,11.5],[.700,11.5],[.701,21],[1,0]];
   const width = u => {
     for (let i = 1; i < shape.length; i++) {

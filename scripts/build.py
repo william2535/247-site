@@ -63,7 +63,7 @@ def cta(route,title='Not sure what your site needs?'):
  return f'<aside class="enquiry-strip"><div><h2>{title}</h2><p>Talk to the team about your building and existing equipment.</p></div>{button(url(route,"contact"),"Make an enquiry")}</aside>'
 def shell(route,title,body,section='',tone='brand'):
  nav=''.join(f'<a href="{url(route,slug)}"'+(' aria-current="page"' if route==slug else ' aria-current="true"' if section==slug else '')+f'>{label}</a>' for slug,label in [('services','Services'),('maintenance','Maintenance'),('about','About'),('contact','Contact')])
- orbit_script=f'<script src="{prefix(route)}credentials-orbit.js?v=footer-orbit" defer></script>'
+ orbit_script=f'<script src="{prefix(route)}credentials-orbit.js?v=footer-faster" defer></script>'
  footer_orbit=(ROOT/'scripts/credentials-orbit.inc').read_text().strip().replace('credential-','footer-')
  footer_control='<button class="orbit-toggle footer-orbit-toggle" type="button" aria-label="Pause footer lock animation" title="Pause footer lock animation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="orbit-pause" d="M9 6v12m6-12v12"/><path class="orbit-play" d="m9 5 10 7-10 7z"/></svg></button>'
  studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v=credential-orbit">' if route in ('','services') else ''
