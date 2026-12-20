@@ -134,3 +134,28 @@
   .credential-tile::before { display: none; }
   .explainer-arrow { border-color: LinkText; color: LinkText; }
 }
+
+/* Keep membership arrows with their labels so the watermark stays unobstructed. */
+.membership-banners .explainer-card {
+  grid-template-columns: clamp(53px, 18vw, 78px) minmax(0, 1fr);
+}
+.membership-banners .membership-tail { white-space: nowrap; }
+.membership-banners .membership-name .explainer-arrow {
+  display: inline-grid;
+  vertical-align: middle;
+  margin-inline-start: .34em;
+  width: 22px;
+  height: 22px;
+  color: var(--brand);
+}
+.membership-banners .membership-name .explainer-arrow svg { width: 14px; height: 14px; }
+.membership-banners .explainer-card:is(:hover,:focus-visible) .membership-name .explainer-arrow { color: #fff; }
+@media (max-width: 700px) {
+  .membership-banners .member-fia .membership-name .explainer-arrow {
+    display: grid;
+    margin: .2em 0 0;
+  }
+}
+@media (forced-colors: active) {
+  .membership-banners .membership-name .explainer-arrow { color: LinkText; }
+}

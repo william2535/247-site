@@ -75,14 +75,16 @@ def credential_cards(route):
   if 'summary' in c:
    cards.append(f'<article class="credential-tile"><a href="{href}" class="explainer-card" aria-labelledby="credential-{slug}">{credential_logo(route,c)}<div><h3 id="credential-{slug}">{e(c["card"])}</h3><p>{e(c["summary"])}</p></div>{arrow}</a></article>')
   else:
-   cards.append(f'<li class="member-{slug}"><a href="{href}" class="explainer-card">{credential_logo(route,c)}<span class="membership-name">{e(c["card"])}</span>{arrow}</a></li>')
+   lead,last=c["card"].rsplit(" ",1)
+   label=(f'{e(c["card"])}{arrow}' if slug=='fia' else f'{e(lead)} <span class="membership-tail">{e(last)}{arrow}</span>')
+   cards.append(f'<li class="member-{slug}"><a href="{href}" class="explainer-card">{credential_logo(route,c)}<span class="membership-name">{label}</span></a></li>')
  return '<div class="credential-grid">' + ''.join(cards[:2]) + '</div><div class="industry-memberships membership-banners" id="industry-memberships"><h3>Industry &amp; community memberships</h3><ul>' + ''.join(cards[2:]) + '</ul></div>'
 def shell(route,title,body,section='',tone='brand'):
  nav=''.join(f'<a href="{url(route,slug)}"'+(' aria-current="page"' if route==slug else ' aria-current="true"' if section==slug else '')+f'>{label}</a>' for slug,label in [('services','Services'),('maintenance','Maintenance'),('about','About'),('contact','Contact')])
  orbit_script=f'<script src="{prefix(route)}credentials-orbit.js?v=auto-loop" defer></script>'
  footer_orbit=(ROOT/'scripts/credentials-orbit.inc').read_text().strip().replace('credential-','footer-')
  studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v=studio-clear-cup">' if route in ('','services') else ''
- membership_css=f'<link rel="stylesheet" href="{prefix(route)}membership-banners.css?v=explainers">' if not route or route.startswith('about/certifications') else ''
+ membership_css=f'<link rel="stylesheet" href="{prefix(route)}membership-banners.css?v=inline-arrows">' if not route or route.startswith('about/certifications') else ''
  award_css='<link rel="stylesheet" href="./award-team.css?v=overlap"><script src="./award-stars.js?v=1" defer></script>' if not route else ''
  html=f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=auto-loop"><link rel="stylesheet" href="{prefix(route)}contact-rail.css?v=soft-ribbons">{studio_css}{membership_css}{award_css}{orbit_script}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
