@@ -29,7 +29,7 @@
   pointer-events: none;
 }
 .membership-banners .member-adsa { --member-paper: #eef8fc; --member-edge: #c9e0ec; --member-art: url("./assets/membership-adsa.svg"); }
-.membership-banners .member-fia { --member-paper: #fcf0f1; --member-edge: #e8cdd2; --member-art: url("./assets/membership-fia.svg"); }
+.membership-banners .member-fia { --member-paper: #fcf0f1; --member-edge: #e8cdd2; --member-art: url("./assets/membership-fia-oval.svg"); }
 .membership-banners .member-lanpac { --member-paper: #eff3fb; --member-edge: #cdd9eb; --member-art: url("./assets/membership-lanpac-rose.svg"); }
 .home-credentials .membership-banners img {
   mix-blend-mode: normal;
