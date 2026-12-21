@@ -138,7 +138,7 @@
 .about-skyline-line { display: flex; align-items: center; gap: 8px; }
 .about-skyline-title { font-size: clamp(1.06rem, 3.9vw, 1.47rem); font-weight: 750; line-height: 1.18; letter-spacing: -.025em; }
 .about-skyline-art { position: absolute; z-index: -1; right: 1px; bottom: -2px; width: clamp(150px, 34%, 270px); height: auto; pointer-events: none; }
-.about-skyline-arrow { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: 1px solid #90acbc; border-radius: 50%; background: #fffffff0; }
+.about-skyline-arrow { display: grid; place-items: center; flex: none; width: 23px; height: 23px; border: 0; background: transparent; }
 .about-skyline-arrow svg { width: 17px; height: 17px; }
 .home-page .about-skyline:hover { border-color: #41687d; }
 .about-skyline:hover .about-skyline-title { text-decoration: underline; text-underline-offset: .18em; }
@@ -151,7 +151,7 @@
 }
 @media (forced-colors: active) {
   .about-skyline-art { display: none; }
-  .home-page .about-skyline, .about-skyline-arrow { border-color: LinkText; }
+  .home-page .about-skyline { border-color: LinkText; }
 }
 
 /* Homepage headline in the same blue and red as the masthead. */
@@ -267,4 +267,20 @@
   background-image: url("assets/service-studio-maintenance-clear.webp");
   background-size: 100% auto;
   background-position: center;
+}
+
+/* The same 24/7 lock used in the footer, embossed behind each service tile. */
+:is(.home-directory,.services-directory) .directory-card { isolation: isolate; }
+:is(.home-directory,.services-directory) .directory-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: url("assets/footer-lock-relief.svg") right 9px bottom 7px / clamp(58px, 19vw, 100px) auto no-repeat;
+  opacity: .17;
+}
+@media (forced-colors: active) {
+  :is(.home-directory,.services-directory) .directory-card::before { display: none; }
 }
