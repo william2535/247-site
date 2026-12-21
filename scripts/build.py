@@ -125,7 +125,7 @@ def shell(route,title,body,section='',tone='brand'):
  service_css=f'<link rel="stylesheet" href="{prefix(route)}service-sections.css?v=studio-tabs">' if route in {f'services/{c["slug"]}' for c in DATA['categories']} else ''
  contact_css=f'<link rel="stylesheet" href="{prefix(route)}contact-enquiries.css?v=project-and-switch">' if route=='contact' else ''
  site_photos_css=f'<link rel="stylesheet" href="{prefix(route)}site-photography.css?v=on-site">' if route in ('about','services/fire-safety','services/fire-safety/fire-alarm-systems') else ''
- maintenance_css=f'<link rel="stylesheet" href="{prefix(route)}maintenance-art.css?v=studio">' if route=='maintenance' else ''
+ maintenance_css=f'<link rel="stylesheet" href="{prefix(route)}maintenance-art.css?v=stand-in">' if route=='maintenance' else ''
  membership_css=f'<link rel="stylesheet" href="{prefix(route)}membership-banners.css?v=fia-oval">' if not route or route.startswith('about/certifications') else ''
  award_css='<link rel="stylesheet" href="./award-team.css?v=repeat-shine"><script src="./award-stars.js?v=2" defer></script>' if not route else ''
  html=f'''<!doctype html>
@@ -177,7 +177,9 @@ route='maintenance'
 body=crumb(route,[(None,'Maintenance')])+intro('Maintenance &amp; Monitoring','Keep your protection working.','Scheduled servicing, monitoring and callout options. We can take over many systems installed by another provider.')
 body+=f'<a class="feature-link" href="{url(route,"maintenance/fire-alarm-maintenance")}"><span class="maintenance-illustration" aria-hidden="true"><img src="{prefix(route)}assets/services/fire-alarm-systems.webp" width="320" height="240" alt=""></span><div><h2>Fire alarm maintenance</h2><p>Health checks, servicing and taking over an existing fire alarm.</p></div>{icon("arrow")}</a>'
 body+='<section class="content-section"><h2>A new provider. Keep what works.</h2><p>We also support CCTV, intruder alarms, access control, emergency lighting, gates and barriers.</p><ol class="steps"><li><h3>Start with a free health check</h3><p>Check the existing equipment and review what needs attention.</p></li><li><h3>Make the handover simple</h3><p>The team handles the takeover and liaises with monitoring centres where required.</p></li><li><h3>Keep working equipment</h3><p>Retain working equipment where possible and upgrade the parts that need attention.</p></li><li><h3>Plan ongoing support</h3><p>Agree scheduled visits, monitoring and callout arrangements.</p></li></ol>'+internal(route,'contact','Ask about maintenance packages')+'</section>'
-body+=f'<aside class="portal-panel"><div><h2>Already a customer?</h2><p>Uptick keeps asset-level test records, defects, reports and certificates together.</p></div>{ext(PORTAL,"Open customer portal","button secondary")}</aside>'+photo_gallery(route,'maintenance')+cta(route)
+body+=f'<aside class="portal-panel"><div><h2>Already a customer?</h2><p>Uptick keeps asset-level test records, defects, reports and certificates together.</p></div>{ext(PORTAL,"Open customer portal","button secondary")}</aside>'+photo_gallery(route,'maintenance')
+body+=f'<figure class="maintenance-moment" id="maintenance-stand-in"><img src="{prefix(route)}assets/on-site/maintenance-stand-in.webp" width="640" height="640" alt="A model skeleton posed beside a smoke detector testing pole." loading="lazy" decoding="async"><figcaption><span class="eyebrow">Behind the scenes</span><strong>Our stand-in for the day.</strong></figcaption></figure>'
+body+=cta(route)
 shell(route,'Maintenance & Monitoring',body,section='maintenance',tone='maintenance')
 route='maintenance/fire-alarm-maintenance'
 body=crumb(route,[('maintenance','Maintenance'),(None,'Fire alarm maintenance')])+intro('Fire alarm maintenance','Care for the system you rely on.','Servicing and support for existing fire alarm systems, including many systems installed by another provider.')

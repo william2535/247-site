@@ -22,3 +22,22 @@
   mix-blend-mode: multiply;
   mask-image: radial-gradient(ellipse, #000 62%, transparent 100%);
 }
+
+.maintenance-moment {
+  display: grid;
+  grid-template-columns: minmax(96px, 162px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 4vw, 24px);
+  max-width: 600px;
+  margin: 26px 0;
+  padding: clamp(9px, 3vw, 15px);
+  border: 1px solid #e4d9ca;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #fff8ee, #fff 82%);
+}
+.maintenance-moment img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.maintenance-moment .eyebrow { display: block; margin-bottom: 6px; }
+.maintenance-moment strong { display: block; font-size: clamp(1.02rem, 3vw, 1.36rem); line-height: 1.24; }
+@media (max-width: 480px) {
+  .maintenance-moment { grid-template-columns: clamp(96px, 33vw, 132px) minmax(0,1fr); }
+}
