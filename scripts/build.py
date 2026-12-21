@@ -80,8 +80,10 @@ def service_subnav(route):
               f'<img src="{prefix(route)}assets/services/{CATEGORY_TAB_ART[tone]}.webp" width="320" height="240" alt="">'
               f'<span>{e(c["title"])}</span></a>')
  return '<nav class="category-nav studio-category-nav" aria-label="Service categories">'+''.join(tabs)+'</nav>'
+def enquiry_button(route):
+ return button(url(route,'contact')+'?from=enquiry#enquiry-options','Make an enquiry')
 def cta(route,title='Not sure what your site needs?'):
- return f'<aside class="enquiry-strip"><div><h2>{title}</h2><p>Talk to the team about your building and existing equipment.</p></div>{button(url(route,"contact"),"Make an enquiry")}</aside>'
+ return f'<aside class="enquiry-strip"><div><h2>{title}</h2><p>Talk to the team about your building and existing equipment.</p></div>{enquiry_button(route)}</aside>'
 def credential_logo(route, card, lazy=True):
  loading=' loading="lazy" decoding="async"' if lazy else ''
  return f'<img src="{prefix(route)}assets/{card["image"]}" width="{card["width"]}" height="{card["height"]}" alt=""{loading}>'
@@ -163,7 +165,7 @@ body+=f'<aside class="portal-panel"><div><h2>Already a customer?</h2><p>Uptick k
 shell(route,'Maintenance & Monitoring',body,section='maintenance',tone='maintenance')
 route='maintenance/fire-alarm-maintenance'
 body=crumb(route,[('maintenance','Maintenance'),(None,'Fire alarm maintenance')])+intro('Fire alarm maintenance','Care for the system you rely on.','Servicing and support for existing fire alarm systems, including many systems installed by another provider.')
-body+='<div class="reading-layout"><section><h2>Start with your existing system</h2><p>The team can check the condition of your equipment, review what needs attention and discuss a maintenance package for your premises.</p><h2>What happens next?</h2><ul class="plain-list"><li>A free system health check and a review of the equipment.</li><li>A handover, including liaison with monitoring centres where required.</li><li>Keep working equipment where possible; identify any upgrades needed.</li><li>Agree servicing visits, monitoring and callout arrangements.</li></ul></section><aside class="help-panel"><h2>Discuss your fire alarm</h2><p>Contact the team about your site, current equipment and the support you need.</p>'+button(url(route,'contact'),'Make an enquiry')+'<a class="text-link" href="tel:+441254416247">Call 01254 416247</a></aside></div>'
+body+='<div class="reading-layout"><section><h2>Start with your existing system</h2><p>The team can check the condition of your equipment, review what needs attention and discuss a maintenance package for your premises.</p><h2>What happens next?</h2><ul class="plain-list"><li>A free system health check and a review of the equipment.</li><li>A handover, including liaison with monitoring centres where required.</li><li>Keep working equipment where possible; identify any upgrades needed.</li><li>Agree servicing visits, monitoring and callout arrangements.</li></ul></section><aside class="help-panel"><h2>Discuss your fire alarm</h2><p>Contact the team about your site, current equipment and the support you need.</p>'+enquiry_button(route)+'<a class="text-link" href="tel:+441254416247">Call 01254 416247</a></aside></div>'
 body+='<div class="related-links">'+internal(route,'maintenance','Maintenance &amp; Monitoring')+internal(route,'services/fire-safety/fire-alarm-systems','Fire alarm systems')+'</div>'+photo_gallery(route,'fire')
 shell(route,'Fire alarm maintenance',body,section='maintenance',tone='maintenance')
 # Keep the full company introduction here; the homepage links into this directory.
@@ -218,7 +220,7 @@ for slug,title,copy in NEWS_NOTES:
 shell(route,'News & advice',body,section='about')
 route='contact'
 body=crumb(route,[(None,'Contact')])+intro('Contact the team','Let’s talk about your site.','Starting a project or looking for someone to look after an existing system? Here’s how we can help.')
-body+=f'''<div class="contact-paths">
+body+=f'''<div class="contact-paths" id="enquiry-options">
 <section class="contact-path contact-path-project" aria-labelledby="contact-project">
   <div class="contact-path-icon">{icon('building')}</div>
   <div class="contact-path-copy">
