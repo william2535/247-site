@@ -69,8 +69,17 @@ def illustrated_service(route, item):
          f'<div class="service-copy"><h3 id="service-{slug}">{title}</h3>'
          f'<p id="summary-{slug}">{description}</p></div>'
          f'<span class="service-arrow" aria-hidden="true">{icon("arrow")}</span></a></li>')
+CATEGORY_TAB_ART={'fire':'fire-alarm-systems','security':'cctv-systems','life':'emergency-lighting'}
 def service_subnav(route):
- return '<nav class="category-nav" aria-label="Service categories">'+''.join(f'<a class="tone-{c["tone"]}" href="{url(route,"services/"+c["slug"])}"'+(' aria-current="page"' if route=='services/'+c['slug'] else '')+f'>{c["title"]}</a>' for c in DATA['categories'])+'</nav>'
+ tabs=[]
+ for c in DATA['categories']:
+  tone=c['tone']
+  target='services/'+c['slug']
+  current=' aria-current="page"' if route==target else ''
+  tabs.append(f'<a class="tone-{tone}" href="{url(route,target)}"{current}>'
+              f'<img src="{prefix(route)}assets/services/{CATEGORY_TAB_ART[tone]}.webp" width="320" height="240" alt="">'
+              f'<span>{e(c["title"])}</span></a>')
+ return '<nav class="category-nav studio-category-nav" aria-label="Service categories">'+''.join(tabs)+'</nav>'
 def cta(route,title='Not sure what your site needs?'):
  return f'<aside class="enquiry-strip"><div><h2>{title}</h2><p>Talk to the team about your building and existing equipment.</p></div>{button(url(route,"contact"),"Make an enquiry")}</aside>'
 def credential_logo(route, card, lazy=True):
@@ -96,7 +105,7 @@ def shell(route,title,body,section='',tone='brand'):
  orbit_script=f'<script src="{prefix(route)}credentials-orbit.js?v=auto-loop" defer></script>'
  footer_orbit=(ROOT/'scripts/credentials-orbit.inc').read_text().strip().replace('credential-','footer-')
  studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v=watermark-left">' if route in ('','services') else ''
- service_css=f'<link rel="stylesheet" href="{prefix(route)}service-sections.css?v=studio">' if route in {f'services/{c["slug"]}' for c in DATA['categories']} else ''
+ service_css=f'<link rel="stylesheet" href="{prefix(route)}service-sections.css?v=studio-tabs">' if route in {f'services/{c["slug"]}' for c in DATA['categories']} else ''
  membership_css=f'<link rel="stylesheet" href="{prefix(route)}membership-banners.css?v=fia-oval">' if not route or route.startswith('about/certifications') else ''
  award_css='<link rel="stylesheet" href="./award-team.css?v=repeat-shine"><script src="./award-stars.js?v=2" defer></script>' if not route else ''
  html=f'''<!doctype html>

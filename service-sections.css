@@ -116,3 +116,62 @@
 @media (forced-colors: active) {
   .illustrated-service, .service-arrow { border-color: LinkText; }
 }
+
+/* Small studio previews carry the three service colours into the category navigation. */
+main .studio-category-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 174px));
+  gap: 8px;
+}
+main .studio-category-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 53px;
+  padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, white);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 28% 30%, var(--tint), white 85%);
+  font-size: .85rem;
+  line-height: 1.15;
+  text-align: center;
+}
+main .studio-category-nav a img {
+  width: 40px;
+  height: 30px;
+  flex: 0 0 auto;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse, #000 60%, transparent 100%);
+}
+main .studio-category-nav a:hover,
+main .studio-category-nav a[aria-current="page"] {
+  border-color: var(--accent);
+  background: radial-gradient(ellipse at 28% 30%, var(--tint), white 120%);
+}
+main .studio-category-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 28%;
+  right: 28%;
+  height: 2px;
+  padding: 0;
+  border-radius: 2px 2px 0 0;
+  background: currentColor;
+}
+@media (max-width: 540px) {
+  main .studio-category-nav { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+  main .studio-category-nav a {
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 3px 8px;
+    min-height: 61px;
+    font-size: .75rem;
+  }
+}
+@media (forced-colors: active) {
+  main .studio-category-nav a[aria-current="page"] { outline: 2px solid LinkText; outline-offset: -3px; }
+}
