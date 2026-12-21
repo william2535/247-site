@@ -106,11 +106,12 @@ def shell(route,title,body,section='',tone='brand'):
  footer_orbit=(ROOT/'scripts/credentials-orbit.inc').read_text().strip().replace('credential-','footer-')
  studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v=watermark-left">' if route in ('','services') else ''
  service_css=f'<link rel="stylesheet" href="{prefix(route)}service-sections.css?v=studio-tabs">' if route in {f'services/{c["slug"]}' for c in DATA['categories']} else ''
+ contact_css=f'<link rel="stylesheet" href="{prefix(route)}contact-enquiries.css?v=project-and-switch">' if route=='contact' else ''
  maintenance_css=f'<link rel="stylesheet" href="{prefix(route)}maintenance-art.css?v=studio">' if route=='maintenance' else ''
  membership_css=f'<link rel="stylesheet" href="{prefix(route)}membership-banners.css?v=fia-oval">' if not route or route.startswith('about/certifications') else ''
  award_css='<link rel="stylesheet" href="./award-team.css?v=repeat-shine"><script src="./award-stars.js?v=2" defer></script>' if not route else ''
  html=f'''<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=auto-loop"><link rel="stylesheet" href="{prefix(route)}contact-rail.css?v=call-highlight">{studio_css}{service_css}{maintenance_css}{membership_css}{award_css}{orbit_script}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=auto-loop"><link rel="stylesheet" href="{prefix(route)}contact-rail.css?v=call-highlight">{studio_css}{service_css}{maintenance_css}{contact_css}{membership_css}{award_css}{orbit_script}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
 <div class="preview-bar"><div class="wrap"><span><span class="preview-dot" aria-hidden="true"></span> Design preview</span>{ext(OFFICIAL,'Company website','preview-link')}</div></div>
 <div class="menu-backdrop" hidden aria-hidden="true"></div>
 <header class="site-header"><div class="masthead"><div class="wrap header-main"><div class="masthead-brand"><a class="brand" href="{url(route,'')}" aria-label="24/7 Protection home"><img src="{prefix(route)}assets/247-logo.webp" width="1080" height="284" alt="24/7 Protection"></a><span class="masthead-location">Darwen <span aria-hidden="true">·</span> Lancashire</span></div><a class="portal-link" href="{e(PORTAL)}" aria-label="Customer portal on Uptick"><span class="masthead-uptick"><img src="{prefix(route)}assets/uptick-portal-mark.svg" width="20" height="22" alt=""></span><span class="masthead-portal-text">Customer portal<small>Uptick</small></span>{icon('external')}</a></div></div><div class="wrap navigation"><div class="nav-controls"><a class="button call-button" href="tel:+441254416247" aria-label="Call 01254 416247">{icon('phone')}<span>Call<span class="dock-call-number"> 01254 416247</span></span></a><a class="button dock-email" href="{e(EMAIL)}" aria-label="Email 24/7 Protection">{icon('mail')}Email</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>Menu <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div><nav id="main-menu" aria-label="Main navigation">{nav}</nav></div></header>
@@ -216,7 +217,26 @@ for slug,title,copy in NEWS_NOTES:
  body+=f'<section class="content-section reading-copy" id="{slug}"><h2>{e(title)}</h2><p>{e(copy)}</p></section>'
 shell(route,'News & advice',body,section='about')
 route='contact'
-body=crumb(route,[(None,'Contact')])+intro('Contact the team','Let’s talk about your site.','Get in touch about a survey, a new installation or taking over an existing system.')
+body=crumb(route,[(None,'Contact')])+intro('Contact the team','Let’s talk about your site.','Starting a project or looking for someone to look after an existing system? Here’s how we can help.')
+body+=f'''<div class="contact-paths">
+<section class="contact-path contact-path-project" aria-labelledby="contact-project">
+  <div class="contact-path-icon">{icon('building')}</div>
+  <div class="contact-path-copy">
+    <h2 id="contact-project">Got a new project or install?</h2>
+    <p>Tell us where the site is, what you need to protect and any deadlines you’re working to. We can arrange a survey, talk through your options and set out what we’d install and why.</p>
+    {button(EMAIL+'?subject=New%20project%20or%20installation','Discuss your project','secondary')}
+  </div>
+</section>
+<section class="contact-path contact-path-switch" aria-labelledby="contact-switch">
+  <div class="contact-path-icon">{icon('maintenance')}</div>
+  <div class="contact-path-copy">
+    <h2 id="contact-switch">Ready to switch providers?</h2>
+    <p>Start with a <strong>free system health check at your site</strong>. We’ll check what you already have, explain what can stay and flag anything that needs attention.</p>
+    <p>If you decide to switch, we’ll help coordinate the handover, liaise with your monitoring centre where needed and agree your servicing plan with you.</p>
+    {button(EMAIL+'?subject=Free%20system%20health%20check','Request a free health check','secondary')}
+  </div>
+</section>
+</div>'''
 body+='<div class="contact-grid"><section><h2>Enquiries</h2><a class="contact-number" href="tel:+441254416247">01254 416247</a><a class="email" href="mailto:enquiries@247protection.co.uk">enquiries@247protection.co.uk</a>'+button(EMAIL,'Email the team')+'<p class="form-note">The email button opens your own mail app. This preview does not collect enquiries.</p></section><section><h2>Find us</h2><address><strong>24/7 Fire and Security Protection Ltd</strong><br>Wood Street, Darwen<br>Lancashire, BB3 1LS</address>'+internal(route,'about/coverage','See where we work')+'</section></div>'
 body+=f'<aside class="portal-panel"><div><h2>Customer portal</h2><p>Existing customers can sign in to Uptick for their records and reports.</p></div>{ext(PORTAL,"Sign in to Uptick","button secondary")}</aside><nav class="social-links" aria-label="Social media">'+ext('https://www.facebook.com/247fsp','Facebook')+ext('https://www.instagram.com/247_protection/','Instagram')+ext('https://www.linkedin.com/company/247fsp/','LinkedIn')+'</nav>'
 shell(route,'Contact',body,section='contact')
