@@ -51,6 +51,21 @@ def photo_gallery(route,key):
   credit=f'{e(p["author"])} · {e(p["license"])} · <a href="{url(route,"credits")}#{e(p["file"])}">Photo credits</a>'
   figures.append(f'<figure><img src="{prefix(route)}assets/{e(p["file"])}" width="{p["width"]}" height="{p["height"]}" loading="lazy" decoding="async" alt="{e(p["alt"])}"><figcaption><strong>{e(p["caption"])}</strong><span>{e(p["context"])}</span><span class="photo-credit">{credit}</span></figcaption></figure>')
  return '<div class="photo-grid">'+''.join(figures)+'</div>'
+SITE_PHOTOS={
+ 'panel': ('Fire alarm panel installation','An engineer working beside a fire alarm panel and red cabling on site.'),
+ 'lift': ('Working at height','An engineer on a raised access platform beside exterior cable trays.'),
+ 'team': ('The team at work','Two engineers in high visibility clothing working on control equipment.'),
+ 'callpoint': ('Fitting a manual call point','An engineer working on a red fire alarm call point back box.'),
+ 'cable': ('Fire alarm cable routing','Red fire alarm cables following a bend through metal containment.'),
+}
+def site_gallery(route,title,photos,about_link=False):
+ items=[]
+ for name in photos:
+  label,alt=SITE_PHOTOS[name]
+  items.append(f'<figure class="site-photo site-photo-{name}"><img src="{prefix(route)}assets/on-site/{name}.webp" width="645" height="860" alt="{e(alt)}" loading="lazy" decoding="async"><figcaption>{e(label)}</figcaption></figure>')
+ more=internal(route,'about','See more of the team on site',anchor='#on-site') if about_link else ''
+ return f'<section class="on-site-gallery" id="on-site" aria-labelledby="on-site-title"><p class="eyebrow">24/7 on site</p><h2 id="on-site-title">{e(title)}</h2><div class="on-site-photos on-site-count-{len(photos)}">'+''.join(items)+f'</div>{more}</section>'
+
 def directory_art(tone,studio):
  if studio:return f'<span class="studio-art studio-{tone}" aria-hidden="true"><span></span></span>'
  return f'<span class="category-icon">{icon(tone)}</span>'
@@ -109,11 +124,12 @@ def shell(route,title,body,section='',tone='brand'):
  studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v=watermark-left">' if route in ('','services') else ''
  service_css=f'<link rel="stylesheet" href="{prefix(route)}service-sections.css?v=studio-tabs">' if route in {f'services/{c["slug"]}' for c in DATA['categories']} else ''
  contact_css=f'<link rel="stylesheet" href="{prefix(route)}contact-enquiries.css?v=project-and-switch">' if route=='contact' else ''
+ site_photos_css=f'<link rel="stylesheet" href="{prefix(route)}site-photography.css?v=on-site">' if route in ('about','services/fire-safety','services/fire-safety/fire-alarm-systems') else ''
  maintenance_css=f'<link rel="stylesheet" href="{prefix(route)}maintenance-art.css?v=studio">' if route=='maintenance' else ''
  membership_css=f'<link rel="stylesheet" href="{prefix(route)}membership-banners.css?v=fia-oval">' if not route or route.startswith('about/certifications') else ''
  award_css='<link rel="stylesheet" href="./award-team.css?v=repeat-shine"><script src="./award-stars.js?v=2" defer></script>' if not route else ''
  html=f'''<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=auto-loop"><link rel="stylesheet" href="{prefix(route)}contact-rail.css?v=call-highlight">{studio_css}{service_css}{maintenance_css}{contact_css}{membership_css}{award_css}{orbit_script}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=auto-loop"><link rel="stylesheet" href="{prefix(route)}contact-rail.css?v=call-highlight">{studio_css}{service_css}{maintenance_css}{contact_css}{site_photos_css}{membership_css}{award_css}{orbit_script}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
 <div class="preview-bar"><div class="wrap"><span><span class="preview-dot" aria-hidden="true"></span> Design preview</span>{ext(OFFICIAL,'Company website','preview-link')}</div></div>
 <div class="menu-backdrop" hidden aria-hidden="true"></div>
 <header class="site-header"><div class="masthead"><div class="wrap header-main"><div class="masthead-brand"><a class="brand" href="{url(route,'')}" aria-label="24/7 Protection home"><img src="{prefix(route)}assets/247-logo.webp" width="1080" height="284" alt="24/7 Protection"></a><span class="masthead-location">Darwen <span aria-hidden="true">·</span> Lancashire</span></div><a class="portal-link" href="{e(PORTAL)}" aria-label="Customer portal on Uptick"><span class="masthead-uptick"><img src="{prefix(route)}assets/uptick-portal-mark.svg" width="20" height="22" alt=""></span><span class="masthead-portal-text">Customer portal<small>Uptick</small></span>{icon('external')}</a></div></div><div class="wrap navigation"><div class="nav-controls"><a class="button call-button" href="tel:+441254416247" aria-label="Call 01254 416247">{icon('phone')}<span>Call<span class="dock-call-number"> 01254 416247</span></span></a><a class="button dock-email" href="{e(EMAIL)}" aria-label="Email 24/7 Protection">{icon('mail')}Email</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>Menu <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div><nav id="main-menu" aria-label="Main navigation">{nav}</nav></div></header>
@@ -155,7 +171,7 @@ for c in DATA['categories']:
  body+='<section class="service-section" aria-labelledby="service-list-title"><div class="section-heading"><h2 id="service-list-title">'+c['title']+' services</h2><p>Choose a service to see what it covers.</p></div><ul class="service-list illustrated-services" role="list">'+''.join(illustrated_service(route,s) for s in c['services'])+'</ul></section>'
  dest='maintenance/fire-alarm-maintenance' if c['tone']=='fire' else 'maintenance'
  body+=f'<aside class="maintenance-link tone-maintenance"><span class="category-icon">{icon("maintenance")}</span><div><h2>{"Need fire alarm maintenance?" if c["tone"]=="fire" else "Looking for ongoing support?"}</h2><p>Servicing and takeover options for new and existing systems.</p></div>{button(url(route,dest),"Fire alarm maintenance" if c["tone"]=="fire" else "Maintenance &amp; Monitoring","secondary")}</aside>'
- body+=photo_gallery(route,c['tone'])+cta(route)
+ body+=(site_gallery(route,'Fire safety work on site',('callpoint','cable'),about_link=True) if c['tone']=='fire' else photo_gallery(route,c['tone']))+cta(route)
  shell(route,c['title'],body,section='services',tone=c['tone'])
 route='maintenance'
 body=crumb(route,[(None,'Maintenance')])+intro('Maintenance &amp; Monitoring','Keep your protection working.','Scheduled servicing, monitoring and callout options. We can take over many systems installed by another provider.')
@@ -176,6 +192,7 @@ body+='<div class="home-about-links">'+button(url(route,'contact'),'Ask for a fr
 body+='<nav class="topic-grid" aria-label="Explore About">'+''.join(f'<a class="topic-link" href="{url(route,"about/"+slug)}">{icon(ico)}<div><h2>{name}</h2><p>{desc}</p></div>{icon("arrow")}</a>' for slug,name,desc,ico in ABOUT)+'</nav>'
 body+='<section class="content-section" id="switching"><p class="eyebrow">Switching providers</p><h2>Keep the system. Change the support.</h2><ol class="steps"><li><h3>Start with a free health check</h3><p>Tell the team what you have. We’ll check the equipment and explain what needs attention.</p></li><li><h3>Keep what works</h3><p>We’ll look at what can stay, explain any recommended upgrades and help with the handover.</p></li><li><h3>Agree ongoing cover</h3><p>Choose servicing, monitoring and callout arrangements that fit your site.</p></li></ol>'+internal(route,'maintenance','See maintenance and takeover options')+'</section>'
 body+='<section class="content-section community" id="community"><h2>We put time into our community</h2><p>In 2025, we supported local organisations including Darwen Youth Zone, Pendleside Hospice and Child Action North West through time or financial contributions. We also invest in apprenticeships and staff development.</p></section>'
+body+=site_gallery(route,'Meet the team on site',('panel','team','lift'))
 shell(route,'About',body,section='about')
 route='about/team'
 body=crumb(route,[('about','About'),(None,'Team')])+intro('Our team','The people behind your protection.','Meet the team at 24/7 Protection.')+photo_gallery(route,'team')
@@ -271,7 +288,10 @@ for category in DATA['categories']:
   title=e(item['title'])
   body=crumb(route,[('services','Services'),(parent,category['title']),(None,title)])
   body+=intro(category['title'],title,e(item['description']))
-  body+='<section class="content-section reading-copy"><h2>What to tell us</h2><p>'+e(SERVICE_NOTES[slug])+'</p>'+internal(route,parent,'Back to '+category['title'])+'</section>'+cta(route)
+  body+='<section class="content-section reading-copy"><h2>What to tell us</h2><p>'+e(SERVICE_NOTES[slug])+'</p>'+internal(route,parent,'Back to '+category['title'])+'</section>'
+  if slug=='fire-alarm-systems':
+   body+=site_gallery(route,'Fire alarm installation on site',('panel','callpoint'),about_link=True)
+  body+=cta(route)
   shell(route,item['title'],body,section='services',tone=category['tone'])
 
 route='privacy'

@@ -48,3 +48,7 @@ Official graphics sourced from the company website for this preview, unchanged. 
 ## Illustrated service cards
 
 `services/*.webp` are original generated studio illustrations for the preview. They are not installation photographs and do not depict specific approved products or layouts.
+
+## On-site photography
+
+`on-site/*.webp`: photographs supplied for the 24/7 Protection preview, not stock imagery. The published copies are resized and contain no location or camera metadata.
