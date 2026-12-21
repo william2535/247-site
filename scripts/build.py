@@ -49,7 +49,8 @@ def photo_gallery(route,key):
  figures=[]
  for p in photos:
   credit=f'{e(p["author"])} · {e(p["license"])} · <a href="{url(route,"credits")}#{e(p["file"])}">Photo credits</a>' if p.get('license') else '' 
-  figures.append(f'<figure><img src="{prefix(route)}assets/{e(p["file"])}" width="{p["width"]}" height="{p["height"]}" loading="lazy" decoding="async" alt="{e(p["alt"])}"><figcaption><strong>{e(p["caption"])}</strong><span>{e(p["context"])}</span>{f'<span class="photo-credit">{credit}</span>' if credit else ""}</figcaption></figure>')
+  anchor=f' id="{e(p["anchor"])}"' if p.get('anchor') else ''
+  figures.append(f'<figure{anchor}><img src="{prefix(route)}assets/{e(p["file"])}" width="{p["width"]}" height="{p["height"]}" loading="lazy" decoding="async" alt="{e(p["alt"])}"><figcaption><strong>{e(p["caption"])}</strong><span>{e(p["context"])}</span>{f'<span class="photo-credit">{credit}</span>' if credit else ""}</figcaption></figure>')
  return '<div class="photo-grid">'+''.join(figures)+'</div>'
 SITE_PHOTOS={
  'panel': ('Fire alarm panel installation','An engineer working beside a fire alarm panel and red cabling on site.'),

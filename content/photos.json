@@ -37,16 +37,15 @@
       "author": "24/7 Protection"
     },
     {
-      "file": "access-control.jpg",
-      "width": 1280,
-      "height": 1707,
-      "alt": "Access-control readers and a keypad. Representative equipment photograph.",
-      "caption": "Access control",
-      "context": "Representative equipment photo, not a 24/7 installation.",
-      "source": "https://commons.wikimedia.org/wiki/File:Access_control_solutions_from_Axis_Communications.jpg",
-      "author": "Lindiloue",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      "file": "on-site/access-control-install.webp",
+      "anchor": "access-control-installation",
+      "width": 675,
+      "height": 540,
+      "alt": "A 24/7 Protection engineer working beside a metal entrance gate.",
+      "caption": "Gate access control",
+      "context": "A 24/7 Protection engineer working on a site entrance gate.",
+      "source": "Photo supplied for the 24/7 Protection design preview.",
+      "author": "24/7 Protection"
     }
   ],
   "life": [
