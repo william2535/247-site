@@ -62,13 +62,16 @@
   transform:translateX(-120%);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .home-award-stars.has-shone .award-star::after { animation: award-shine .75s ease-out calc(var(--delay, 0ms)) both; }
+  .home-award-stars.is-shining .award-star::after { animation: award-shine 4s ease-out var(--delay, 0ms) infinite both; }
   .award-star-2 { --delay: 105ms; }
   .award-star-3 { --delay: 210ms; }
   .award-star-4 { --delay: 315ms; }
   .award-star-5 { --delay: 420ms; }
 }
-@keyframes award-shine { to { transform:translateX(120%); } }
+@keyframes award-shine {
+  0% { transform: translateX(-120%); }
+  19%, 100% { transform: translateX(120%); }
+}
 @media (forced-colors: active) {
   .award-star { forced-color-adjust:none; background: CanvasText; }
 }
