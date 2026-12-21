@@ -48,8 +48,8 @@ def photo_gallery(route,key):
  if not photos:return ''
  figures=[]
  for p in photos:
-  credit=f'{e(p["author"])} · {e(p["license"])} · <a href="{url(route,"credits")}#{e(p["file"])}">Photo credits</a>'
-  figures.append(f'<figure><img src="{prefix(route)}assets/{e(p["file"])}" width="{p["width"]}" height="{p["height"]}" loading="lazy" decoding="async" alt="{e(p["alt"])}"><figcaption><strong>{e(p["caption"])}</strong><span>{e(p["context"])}</span><span class="photo-credit">{credit}</span></figcaption></figure>')
+  credit=f'{e(p["author"])} · {e(p["license"])} · <a href="{url(route,"credits")}#{e(p["file"])}">Photo credits</a>' if p.get('license') else '' 
+  figures.append(f'<figure><img src="{prefix(route)}assets/{e(p["file"])}" width="{p["width"]}" height="{p["height"]}" loading="lazy" decoding="async" alt="{e(p["alt"])}"><figcaption><strong>{e(p["caption"])}</strong><span>{e(p["context"])}</span>{f'<span class="photo-credit">{credit}</span>' if credit else ""}</figcaption></figure>')
  return '<div class="photo-grid">'+''.join(figures)+'</div>'
 SITE_PHOTOS={
  'panel': ('Fire alarm panel installation','An engineer working beside a fire alarm panel and red cabling on site.'),
@@ -305,8 +305,8 @@ body=crumb(route,[(None,'Terms')])+intro('Design preview','About this preview.',
 body+='<section class="content-section reading-copy"><h2>Service information</h2><p>For scope, current availability and the terms that apply to a quote or contract, speak to the team. Equipment photos are illustrative.</p>'+internal(route,'contact','Contact the team')+'</section>'
 shell(route,'Preview terms',body)
 route='credits'
-body=crumb(route,[(None,'Image credits')])+intro('Image credits','Credits for the images.','Equipment photos illustrate the service areas. They do not show work carried out by 24/7 Protection.')
+body=crumb(route,[(None,'Image credits')])+intro('Image credits','Credits for the images.','Some equipment photos are illustrative. Photos of work by 24/7 Protection are identified where they appear.')
 unique={p['file']:p for entries in PHOTOS.values() for p in entries}
-body+='<dl class="image-credits">'+''.join(f'<div id="{e(p["file"])}"><dt>{e(p["caption"])}</dt><dd>{e(p["author"])} · {e(p["license"])}</dd><dd>Source: {e(p["source"])}</dd>'+ (f'<dd>Licence: {e(p["license_url"])}</dd>' if p.get("license_url") else '')+'</div>' for p in unique.values())+'</dl>'
+body+='<dl class="image-credits">'+''.join(f'<div id="{e(p["file"])}"><dt>{e(p["caption"])}</dt><dd>{e(p["author"])}{(" · "+ e(p["license"])) if p.get("license") else ""}</dd><dd>Source: {e(p["source"])}</dd>'+ (f'<dd>Licence: {e(p["license_url"])}</dd>' if p.get("license_url") else '')+'</div>' for p in unique.values())+'</dl>'
 shell(route,'Image credits',body)
 print('Built 37 static pages.')

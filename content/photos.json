@@ -27,16 +27,14 @@
   ],
   "security": [
     {
-      "file": "cctv.jpg",
-      "width": 1280,
-      "height": 848,
-      "alt": "Two CCTV cameras on a building corner. Representative equipment photograph.",
-      "caption": "CCTV cameras",
-      "context": "Representative equipment photo, not a 24/7 installation.",
-      "source": "https://commons.wikimedia.org/wiki/File:AxisCCTV3.jpg",
-      "author": "Raysonho @ Open Grid Scheduler / Scalable Grid Engine",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      "file": "on-site/cctv-install.webp",
+      "width": 840,
+      "height": 558,
+      "alt": "Outdoor CCTV camera mounted on a post beside a metal gate.",
+      "caption": "CCTV installation",
+      "context": "An outdoor CCTV camera installed by 24/7 Protection.",
+      "source": "Photo supplied for the 24/7 Protection design preview.",
+      "author": "24/7 Protection"
     },
     {
       "file": "access-control.jpg",
@@ -91,16 +89,14 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
     },
     {
-      "file": "cctv.jpg",
-      "width": 1280,
-      "height": 848,
-      "alt": "Two CCTV cameras on a building corner. Representative equipment photograph.",
-      "caption": "CCTV cameras",
-      "context": "Representative equipment photo, not a 24/7 installation.",
-      "source": "https://commons.wikimedia.org/wiki/File:AxisCCTV3.jpg",
-      "author": "Raysonho @ Open Grid Scheduler / Scalable Grid Engine",
-      "license": "CC0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      "file": "on-site/cctv-install.webp",
+      "width": 840,
+      "height": 558,
+      "alt": "Outdoor CCTV camera mounted on a post beside a metal gate.",
+      "caption": "CCTV installation",
+      "context": "An outdoor CCTV camera installed by 24/7 Protection.",
+      "source": "Photo supplied for the 24/7 Protection design preview.",
+      "author": "24/7 Protection"
     }
   ],
   "team": [
