@@ -44,3 +44,7 @@ Official graphics sourced from the company website for this preview, unchanged. 
 - `adsa.jpg`: [company source](https://247protection.co.uk/wp-content/uploads/2025/09/cropped-ADSA-2018-Logo-white-wide-300x122.jpg).
 - `fia.webp`: [company source](https://247protection.co.uk/wp-content/uploads/2025/07/fia-300x207.webp).
 - `lanpac.webp`: [company source](https://247protection.co.uk/wp-content/uploads/2025/07/lpac-300x300.webp).
+
+## Illustrated service cards
+
+`services/*.webp` are original generated studio illustrations for the preview. They are not installation photographs and do not depict specific approved products or layouts.

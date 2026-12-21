@@ -1,0 +1,118 @@
+/* Studio illustrations for the three service category pages. */
+.illustrated-services {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.illustrated-services li {
+  display: flex;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.illustrated-service {
+  --service-edge: color-mix(in srgb, var(--accent) 25%, white);
+  --service-wash: color-mix(in srgb, var(--accent) 7%, white);
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(105px, 11vw, 152px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 50px 18px 16px;
+  min-height: 146px;
+  border: 1px solid var(--service-edge);
+  border-radius: 18px;
+  color: var(--text);
+  text-decoration: none;
+  background: radial-gradient(ellipse at 5% 40%, var(--service-wash), white 64%);
+  box-shadow: 0 4px 12px rgba(24,47,64,.045);
+}
+.illustrated-service:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.illustrated-service:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.service-art {
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+.service-art::before {
+  content: "";
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--service-edge);
+  border-radius: 50%;
+  outline: 1px solid var(--service-edge);
+  outline-offset: 5px;
+  opacity: .45;
+}
+.service-art img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse at center, #000 62%, transparent 100%);
+}
+.service-copy h3 {
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+.illustrated-service:hover h3,
+.illustrated-service:focus-visible h3 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.illustrated-service p {
+  margin: 7px 0 0;
+  color: var(--soft);
+  font-size: .94rem;
+  line-height: 1.5;
+}
+.service-arrow {
+  position: absolute;
+  top: 16px;
+  right: 15px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: #fff;
+  border: 1px solid var(--service-edge);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.service-arrow svg {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 890px) {
+  .illustrated-services { grid-template-columns: 1fr; gap: 12px; }
+  .illustrated-service { grid-template-columns: clamp(90px, 27vw, 148px) minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .illustrated-service {
+    grid-template-columns: clamp(69px, 23vw, 105px) minmax(0, 1fr);
+    min-height: 112px;
+    padding: 15px 13px 15px 9px;
+    gap: 10px;
+    border-radius: 15px;
+  }
+  .service-copy h3 { padding-right: 28px; }
+  .service-arrow { right: 10px; top: 12px; width: 25px; height: 25px; }
+  .service-arrow svg { width: 15px; height: 15px; }
+}
+@media (forced-colors: active) {
+  .illustrated-service, .service-arrow { border-color: LinkText; }
+}

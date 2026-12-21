@@ -58,6 +58,17 @@ def service_cards(route,maintenance=True,studio=False,maintenance_desc="Servicin
  cats=[*DATA['categories']]
  if maintenance:cats.append({'slug':'maintenance','tone':'maintenance','title':'Maintenance &amp; Monitoring','description':maintenance_desc})
  return '<div class="directory-grid">'+''.join(f'<a class="directory-card tone-{c["tone"]}" href="{url(route,"maintenance" if c["slug"]=="maintenance" else "services/"+c["slug"])}">{directory_art(c["tone"],studio)}<span class="card-content"><h2>{c["title"]}</h2><p>{e(c["description"])}</p></span><span class="card-arrow">{icon("arrow")}</span></a>' for c in cats)+'</div>'
+def illustrated_service(route, item):
+ slug=service_slug(item)
+ title=e(item['title'])
+ description=e(item['description'])
+ return (f'<li><a class="illustrated-service" href="{url(route,route+"/"+slug)}" '
+         f'aria-labelledby="service-{slug}" aria-describedby="summary-{slug}">'
+         f'<div class="service-art" aria-hidden="true"><img src="{prefix(route)}assets/services/{slug}.webp" '
+         f'width="320" height="240" alt="" loading="lazy" decoding="async"></div>'
+         f'<div class="service-copy"><h3 id="service-{slug}">{title}</h3>'
+         f'<p id="summary-{slug}">{description}</p></div>'
+         f'<span class="service-arrow" aria-hidden="true">{icon("arrow")}</span></a></li>')
 def service_subnav(route):
  return '<nav class="category-nav" aria-label="Service categories">'+''.join(f'<a class="tone-{c["tone"]}" href="{url(route,"services/"+c["slug"])}"'+(' aria-current="page"' if route=='services/'+c['slug'] else '')+f'>{c["title"]}</a>' for c in DATA['categories'])+'</nav>'
 def cta(route,title='Not sure what your site needs?'):
@@ -85,10 +96,11 @@ def shell(route,title,body,section='',tone='brand'):
  orbit_script=f'<script src="{prefix(route)}credentials-orbit.js?v=auto-loop" defer></script>'
  footer_orbit=(ROOT/'scripts/credentials-orbit.inc').read_text().strip().replace('credential-','footer-')
  studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v=watermark-left">' if route in ('','services') else ''
+ service_css=f'<link rel="stylesheet" href="{prefix(route)}service-sections.css?v=studio">' if route in {f'services/{c["slug"]}' for c in DATA['categories']} else ''
  membership_css=f'<link rel="stylesheet" href="{prefix(route)}membership-banners.css?v=fia-oval">' if not route or route.startswith('about/certifications') else ''
  award_css='<link rel="stylesheet" href="./award-team.css?v=repeat-shine"><script src="./award-stars.js?v=2" defer></script>' if not route else ''
  html=f'''<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=auto-loop"><link rel="stylesheet" href="{prefix(route)}contact-rail.css?v=call-highlight">{studio_css}{membership_css}{award_css}{orbit_script}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=auto-loop"><link rel="stylesheet" href="{prefix(route)}contact-rail.css?v=call-highlight">{studio_css}{service_css}{membership_css}{award_css}{orbit_script}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
 <div class="preview-bar"><div class="wrap"><span><span class="preview-dot" aria-hidden="true"></span> Design preview</span>{ext(OFFICIAL,'Company website','preview-link')}</div></div>
 <div class="menu-backdrop" hidden aria-hidden="true"></div>
 <header class="site-header"><div class="masthead"><div class="wrap header-main"><div class="masthead-brand"><a class="brand" href="{url(route,'')}" aria-label="24/7 Protection home"><img src="{prefix(route)}assets/247-logo.webp" width="1080" height="284" alt="24/7 Protection"></a><span class="masthead-location">Darwen <span aria-hidden="true">·</span> Lancashire</span></div><a class="portal-link" href="{e(PORTAL)}" aria-label="Customer portal on Uptick"><span class="masthead-uptick"><img src="{prefix(route)}assets/uptick-portal-mark.svg" width="20" height="22" alt=""></span><span class="masthead-portal-text">Customer portal<small>Uptick</small></span>{icon('external')}</a></div></div><div class="wrap navigation"><div class="nav-controls"><a class="button call-button" href="tel:+441254416247" aria-label="Call 01254 416247">{icon('phone')}<span>Call<span class="dock-call-number"> 01254 416247</span></span></a><a class="button dock-email" href="{e(EMAIL)}" aria-label="Email 24/7 Protection">{icon('mail')}Email</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>Menu <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div><nav id="main-menu" aria-label="Main navigation">{nav}</nav></div></header>
@@ -127,7 +139,7 @@ for c in DATA['categories']:
  route='services/'+c['slug']
  desc={'fire':'From identifying fire risks to installing and servicing the equipment that protects your building.','security':'Control access, identify incidents and protect your people and premises.','life':'Support evacuation, assistance calls and day-to-day care.'}[c['tone']]
  body=crumb(route,[('services','Services'),(None,c['title'])])+service_subnav(route)+intro(c['title'],{'fire':'Fire protection, from the first check.','security':'Security that fits your premises.','life':'Support when it matters most.'}[c['tone']],desc)
- body+='<section class="service-section" aria-labelledby="service-list-title"><div class="section-heading"><h2 id="service-list-title">'+c['title']+' services</h2><p>Choose a service to see what it covers.</p></div><ul class="service-list">'+''.join(f'<li><div><h3>{internal(route,route+"/"+service_slug(s),e(s["title"]),"service-link")}</h3><p>{e(s["description"])}</p></div></li>' for s in c['services'])+'</ul></section>'
+ body+='<section class="service-section" aria-labelledby="service-list-title"><div class="section-heading"><h2 id="service-list-title">'+c['title']+' services</h2><p>Choose a service to see what it covers.</p></div><ul class="service-list illustrated-services" role="list">'+''.join(illustrated_service(route,s) for s in c['services'])+'</ul></section>'
  dest='maintenance/fire-alarm-maintenance' if c['tone']=='fire' else 'maintenance'
  body+=f'<aside class="maintenance-link tone-maintenance"><span class="category-icon">{icon("maintenance")}</span><div><h2>{"Need fire alarm maintenance?" if c["tone"]=="fire" else "Looking for ongoing support?"}</h2><p>Servicing and takeover options for new and existing systems.</p></div>{button(url(route,dest),"Fire alarm maintenance" if c["tone"]=="fire" else "Maintenance &amp; Monitoring","secondary")}</aside>'
  body+=photo_gallery(route,c['tone'])+cta(route)
