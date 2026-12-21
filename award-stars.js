@@ -1,14 +1,25 @@
 (() => {
+  if (!('IntersectionObserver' in window)) return;
+  const targets = new Map();
   const stars = document.querySelector('.home-award-stars');
-  if (!stars || !('IntersectionObserver' in window)) return;
+  const title = document.querySelector('#home-award-title');
+  if (stars) targets.set(stars, {className: 'is-shining', visible: false});
+  if (title) targets.set(title, {className: 'is-award-sweeping', visible: false});
+  if (!targets.size) return;
+
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let inView = false;
-  const update = () => stars.classList.toggle('is-shining', inView && !document.hidden && !reducedMotion.matches);
+  const update = () => {
+    for (const [el, state] of targets) {
+      el.classList.toggle(state.className, state.visible && !document.hidden && !reducedMotion.matches);
+    }
+  };
   const observer = new IntersectionObserver(entries => {
-    inView = entries.some(entry => entry.intersectionRatio >= 0.6);
+    for (const entry of entries) {
+      targets.get(entry.target).visible = entry.intersectionRatio >= 0.6;
+    }
     update();
   }, {threshold: [0, 0.6]});
-  observer.observe(stars);
+  for (const el of targets.keys()) observer.observe(el);
   document.addEventListener('visibilitychange', update);
   if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', update);
 })();

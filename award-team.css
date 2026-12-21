@@ -79,3 +79,23 @@
 @media (min-width: 701px) {
   #home-award .award-team-heading h2 { font-size: clamp(1.27rem, 2.7vw, 2.4rem); }
 }
+
+/* A single rose highlight over the heading as it comes into view. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    #home-award-title.is-award-sweeping {
+      background-image: linear-gradient(110deg, var(--text) 0% 42%, #8c2034 47%, #bf283e 50%, #8c2034 53%, var(--text) 58% 100%);
+      background-size: 260% 100%;
+      background-position: 0% 50%;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: award-title-rose-sweep 1.45s ease-in-out .12s both;
+    }
+    @keyframes award-title-rose-sweep {
+      from { background-position: 100% 50%; }
+      to { background-position: 0% 50%; }
+    }
+  }
+}
