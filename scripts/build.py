@@ -99,7 +99,7 @@ def shell(route,title,body,section='',tone='brand'):
 
 # Keep service choices near the top; the home page now also introduces the people and credentials.
 AWARD_ROUTE='about/news/red-rose-awards-2026'
-home=intro('','Why you should be 24/7 protected','Fire safety, electronic security and life safety. Designed, installed and maintained across Lancashire and beyond.')
+home=intro('','Why you should be 24/7 protected','Keep people safe, protect your premises and reduce disruption when something goes wrong. Our Lancashire team designs, installs and maintains the systems you rely on.')
 home+='<div class="home-proof"><span>24/7 Protection since 2018</span></div>'
 home+='<section class="home-directory" id="choose-a-service" aria-label="Choose a service">'+service_cards('',studio=True)+'</section>'
 home+='<section class="home-credentials home-section" aria-labelledby="home-credentials-title">'+(ROOT/'scripts/credentials-orbit.inc').read_text().strip()+'<p class="eyebrow">Professional credentials</p><h2 id="home-credentials-title">Credentials you can check.</h2><p>Fire safety registration and electronic security certification, with registration details and scheme scope.</p>'+credential_cards('')+'</section>'
