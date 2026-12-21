@@ -4,10 +4,11 @@
 .home-enquiry-routes>h2{font-size:clamp(1.65rem,5vw,2.15rem);line-height:1.13;margin:0 0 14px;letter-spacing:-.026em;text-wrap:balance}
 .home-enquiry-routes>p{margin:0 0 16px}
 .enquiry-route-grid{display:grid;gap:11px;grid-template-columns:minmax(0,1fr)}
-.enquiry-route{--route-accent:#133f58;--route-art:#62859a;--route-line:#deebf3;--route-fill:#f1f7fc;--route-wash:#fbfdff;display:grid;grid-template-columns:clamp(48px,17vw,78px) minmax(0,1fr);align-items:center;gap:clamp(10px,3vw,16px);padding:14px 13px;border:1px solid var(--route-line);border-radius:14px;background:linear-gradient(118deg,var(--route-wash),var(--route-fill));box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(24,46,66,.025);color:#192d40;text-decoration:none}
+.enquiry-route{--route-accent:#133f58;--route-art:#62859a;--route-line:#deebf3;--route-fill:#f1f7fc;--route-wash:#fbfdff;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:15px 17px;border:1px solid var(--route-line);border-radius:14px;background:linear-gradient(118deg,var(--route-wash),var(--route-fill));box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(24,46,66,.025);color:#192d40;text-decoration:none}
 .enquiry-route-switch{--route-accent:#893843;--route-art:#a77984;--route-line:#f0e3e6;--route-fill:#fcf2f5;--route-wash:#fffcfc}
-.enquiry-route-art{width:100%;max-width:74px;height:auto;justify-self:center;color:var(--route-art);opacity:.70}
-.enquiry-route-art image{opacity:.75;filter:saturate(.72)}
+.enquiry-route-art{position:absolute;z-index:-1;pointer-events:none;inset-inline-end:11px;top:50%;transform:translateY(-50%);width:clamp(81px,24%,110px);height:auto;color:var(--route-art);opacity:.25}
+.enquiry-route-art image{opacity:.76;filter:saturate(.64)}
+@media(forced-colors:active){.enquiry-route-art{display:none}}
 .enquiry-route h3{font-size:clamp(1.08rem,4.6vw,1.28rem);line-height:1.18;letter-spacing:-.016em;margin:0}
 .enquiry-route p{margin:4px 0 8px;font-size:clamp(.91rem,3.8vw,1rem);line-height:1.45}
 .enquiry-route-link{display:inline-flex;align-items:center;gap:7px;font-size:.91rem;font-weight:750;line-height:1.3;color:var(--route-accent)}
