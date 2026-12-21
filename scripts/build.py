@@ -99,7 +99,37 @@ def service_subnav(route):
 def enquiry_button(route):
  return button(url(route,'contact')+'?from=enquiry#enquiry-options','Make an enquiry')
 def cta(route,title='Not sure what your site needs?'):
- return f'<aside class="enquiry-strip"><div><h2>{title}</h2><p>Talk to the team about your building and existing equipment.</p></div>{enquiry_button(route)}</aside>'
+ actions=enquiry_button(route)
+ if not route:
+  actions=f'<div class="home-enquiry-actions">{actions}{internal(route,"contact","Switching providers?",anchor="?from=enquiry#contact-switch")}</div>'
+ return f'<aside class="enquiry-strip"><div><h2>{title}</h2><p>Talk to the team about your building and existing equipment.</p></div>{actions}</aside>'
+SERVICE_DECISIONS={
+ 'cctv-systems': (
+  ('What happens on a CCTV survey?', 'We’ll walk the site with you to find out what you need to see clearly. We’ll look at entrances, lighting and the areas that matter most, then discuss recording and who needs access to footage.'),
+  ('Can we keep our existing cameras?', 'Often, yes. We’ll check the condition and compatibility of your cameras, cabling and recorder before recommending what can stay and what needs replacing.'),
+ ),
+ 'fire-alarm-systems': (
+  ('What happens on a fire alarm survey?', 'We’ll look at how the building is used and what equipment is already there. We’ll talk through whether you need a new installation, an extension or support for the system you have.'),
+  ('Can we keep our existing fire alarm equipment?', 'We’ll check what’s in place before recommending a full replacement. What can stay depends on its condition, compatibility and what the building needs.'),
+ ),
+}
+def service_decisions(slug):
+ return '<section class="service-decisions" aria-labelledby="service-decisions-title"><h2 id="service-decisions-title">Before we start</h2><div class="service-decision-grid">'+''.join(f'<div><h3>{e(q)}</h3><p>{e(a)}</p></div>' for q,a in SERVICE_DECISIONS[slug])+'</div></section>'
+def fire_job_snapshot(route):
+ return f'''
+<section class="project-snapshot" id="on-site" aria-labelledby="project-snapshot-title">
+  <div>
+    <p class="eyebrow">24/7 on site</p>
+    <h2 id="project-snapshot-title">Fitting a fire alarm control panel</h2>
+    <dl>
+      <div><dt>The job</dt><dd>Install a fire alarm control panel and connect it to the site’s fire alarm cabling.</dd></div>
+      <div><dt>What’s shown</dt><dd>A 24/7 engineer working at the panel during installation.</dd></div>
+      <div><dt>What usually follows</dt><dd>Commissioning checks and a handover so the people responsible for the building know how to use and look after the system.</dd></div>
+    </dl>
+    {internal(route,'about','See more of the team on site',anchor='#on-site')}
+  </div>
+  <figure><img src="{prefix(route)}assets/on-site/panel.webp" width="645" height="860" alt="A 24/7 engineer working beside a fire alarm control panel during installation." loading="lazy" decoding="async"><figcaption>Fire alarm panel installation</figcaption></figure>
+</section>'''
 def credential_logo(route, card, lazy=True):
  loading=' loading="lazy" decoding="async"' if lazy else ''
  return f'<img src="{prefix(route)}assets/{card["image"]}" width="{card["width"]}" height="{card["height"]}" alt=""{loading}>'
@@ -125,12 +155,13 @@ def shell(route,title,body,section='',tone='brand'):
  studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v=watermark-left">' if route in ('','services') else ''
  service_css=f'<link rel="stylesheet" href="{prefix(route)}service-sections.css?v=studio-tabs">' if route in {f'services/{c["slug"]}' for c in DATA['categories']} else ''
  contact_css=f'<link rel="stylesheet" href="{prefix(route)}contact-enquiries.css?v=project-and-switch">' if route=='contact' else ''
+ service_journey_css=f'<link rel="stylesheet" href="{prefix(route)}service-journeys.css?v=survey">' if route in ('','services/electronic-security/cctv-systems','services/fire-safety/fire-alarm-systems') else ''
  site_photos_css=f'<link rel="stylesheet" href="{prefix(route)}site-photography.css?v=on-site">' if route in ('about','services/fire-safety','services/fire-safety/fire-alarm-systems') else ''
  maintenance_css=f'<link rel="stylesheet" href="{prefix(route)}maintenance-art.css?v=stand-in">' if route=='maintenance' else ''
  membership_css=f'<link rel="stylesheet" href="{prefix(route)}membership-banners.css?v=fia-oval">' if not route or route.startswith('about/certifications') else ''
  award_css='<link rel="stylesheet" href="./award-team.css?v=repeat-shine"><script src="./award-stars.js?v=2" defer></script>' if not route else ''
  html=f'''<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=auto-loop"><link rel="stylesheet" href="{prefix(route)}contact-rail.css?v=call-highlight">{studio_css}{service_css}{maintenance_css}{contact_css}{site_photos_css}{membership_css}{award_css}{orbit_script}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><meta name="description" content="24/7 Protection design preview. {e(title)} — fire safety, electronic security and life safety from Darwen across Lancashire."><title>{e(title)} | 24/7 Protection | Design preview</title><link rel="stylesheet" href="{prefix(route)}styles.css?v=auto-loop"><link rel="stylesheet" href="{prefix(route)}contact-rail.css?v=call-highlight">{studio_css}{service_css}{maintenance_css}{contact_css}{site_photos_css}{service_journey_css}{membership_css}{award_css}{orbit_script}<script src="{prefix(route)}site.js?v=menu-lines" defer></script></head><body class="tone-{tone}{' home-page' if not route else ''}"><a class="skip" href="#main">Skip to main content</a>
 <div class="preview-bar"><div class="wrap"><span><span class="preview-dot" aria-hidden="true"></span> Design preview</span>{ext(OFFICIAL,'Company website','preview-link')}</div></div>
 <div class="menu-backdrop" hidden aria-hidden="true"></div>
 <header class="site-header"><div class="masthead"><div class="wrap header-main"><div class="masthead-brand"><a class="brand" href="{url(route,'')}" aria-label="24/7 Protection home"><img src="{prefix(route)}assets/247-logo.webp" width="1080" height="284" alt="24/7 Protection"></a><span class="masthead-location">Darwen <span aria-hidden="true">·</span> Lancashire</span></div><a class="portal-link" href="{e(PORTAL)}" aria-label="Customer portal on Uptick"><span class="masthead-uptick"><img src="{prefix(route)}assets/uptick-portal-mark.svg" width="20" height="22" alt=""></span><span class="masthead-portal-text">Customer portal<small>Uptick</small></span>{icon('external')}</a></div></div><div class="wrap navigation"><div class="nav-controls"><a class="button call-button" href="tel:+441254416247" aria-label="Call 01254 416247">{icon('phone')}<span>Call<span class="dock-call-number"> 01254 416247</span></span></a><a class="button dock-email" href="{e(EMAIL)}" aria-label="Email 24/7 Protection">{icon('mail')}Email</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" hidden>Menu <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div><nav id="main-menu" aria-label="Main navigation">{nav}</nav></div></header>
@@ -291,9 +322,13 @@ for category in DATA['categories']:
   title=e(item['title'])
   body=crumb(route,[('services','Services'),(parent,category['title']),(None,title)])
   body+=intro(category['title'],title,e(item['description']))
-  body+='<section class="content-section reading-copy"><h2>What to tell us</h2><p>'+e(SERVICE_NOTES[slug])+'</p>'+internal(route,parent,'Back to '+category['title'])+'</section>'
+  if slug in SERVICE_DECISIONS:
+   body+=service_decisions(slug)
+  if slug=='cctv-systems':
+   body+=f'<figure class="cctv-service-photo" id="on-site"><img src="{prefix(route)}assets/on-site/cctv-install.webp" width="840" height="558" loading="lazy" decoding="async" alt="An outdoor CCTV camera mounted beside a metal gate."><figcaption>Outdoor CCTV installed by 24/7 Protection.</figcaption></figure>'
   if slug=='fire-alarm-systems':
-   body+=site_gallery(route,'Fire alarm installation on site',('panel','callpoint'),about_link=True)
+   body+=fire_job_snapshot(route)
+  body+='<section class="content-section reading-copy"><h2>What to tell us</h2><p>'+e(SERVICE_NOTES[slug])+'</p>'+internal(route,parent,'Back to '+category['title'])+'</section>'
   body+=cta(route)
   shell(route,item['title'],body,section='services',tone=category['tone'])
 

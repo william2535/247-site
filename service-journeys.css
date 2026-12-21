@@ -1,0 +1,68 @@
+.home-enquiry-actions {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+.home-enquiry-actions .text-link {
+  min-height: 44px;
+  gap: 6px;
+  font-size: .92rem;
+}
+.service-decisions, .project-snapshot, .cctv-service-photo {
+  margin: 25px 0;
+}
+.service-decision-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+}
+.service-decision-grid > div, .project-snapshot {
+  padding: clamp(16px, 3vw, 27px);
+  border: 1px solid color-mix(in srgb,var(--accent) 23%, white);
+  border-radius: 15px;
+  background: linear-gradient(135deg,var(--tint),#fff 82%);
+}
+.service-decision-grid h3 {
+  color: var(--accent);
+  font-size: 1.08rem;
+  margin: 0 0 8px;
+}
+.service-decision-grid p { margin: 0; }
+.cctv-service-photo, .project-snapshot figure {
+  overflow: hidden;
+  border: 1px solid #d6dfe5;
+  border-radius: 14px;
+  background: #fff;
+}
+.cctv-service-photo { max-width: 650px; }
+.cctv-service-photo img, .project-snapshot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+.cctv-service-photo img { aspect-ratio: 2 / 1; object-position: center 45%; }
+.cctv-service-photo figcaption, .project-snapshot figcaption {
+  padding: 10px 13px;
+  color: var(--soft);
+  font-size: .9rem;
+}
+.project-snapshot {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0, .7fr);
+  align-items: start;
+  gap: clamp(14px, 3vw, 26px);
+}
+.project-snapshot .eyebrow { margin: 0 0 9px; }
+.project-snapshot h2 { margin: 0 0 12px; }
+.project-snapshot figure { margin: 0; }
+.project-snapshot img { aspect-ratio: 4/3; object-position: center 51%; }
+.project-snapshot dl { margin: 0; }
+.project-snapshot dl > div { margin-bottom: 10px; }
+.project-snapshot dt { font-weight: 700; }
+.project-snapshot dd { margin: 2px 0 0; color: var(--soft); }
+.project-snapshot .text-link { margin-top: 4px; }
+@media (max-width: 700px) {
+  .home-enquiry-actions { justify-items: center; width: 100%; }
+  .service-decision-grid, .project-snapshot { grid-template-columns: minmax(0,1fr); }
+}
