@@ -1,0 +1,24 @@
+.feature-link .maintenance-illustration {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 clamp(48px, 13vw, 72px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff5e9 25%, #fff9f3 62%, transparent 70%);
+}
+.maintenance-illustration::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 21%, transparent);
+}
+.maintenance-illustration img {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse, #000 62%, transparent 100%);
+}
