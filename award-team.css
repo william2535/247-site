@@ -80,19 +80,28 @@
   #home-award .award-team-heading h2 { font-size: clamp(1.27rem, 2.7vw, 2.4rem); }
 }
 
-/* A single rose highlight over the heading as it comes into view. */
+/* Keep the two lines distinct so the highlight reads in order. */
+#home-award-title > span { display: block; width: fit-content; max-width: 100%; }
+@supports (font-size: 1cqi) {
+  #home-award .award-team-heading > div { container-type: inline-size; }
+  #home-award .award-team-heading h2 { font-size: min(clamp(1.25rem, 5.3vw, 2.75rem), 13.5cqi); }
+  @media (min-width: 701px) {
+    #home-award .award-team-heading h2 { font-size: min(clamp(1.27rem, 2.7vw, 2.4rem), 13.5cqi); }
+  }
+}
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   @supports (background-clip: text) or (-webkit-background-clip: text) {
-    #home-award-title.is-award-sweeping {
-      background-image: linear-gradient(110deg, var(--text) 0% 42%, #8c2034 47%, #bf283e 50%, #8c2034 53%, var(--text) 58% 100%);
-      background-size: 260% 100%;
+    #home-award-title.is-award-sweeping > span {
+      background-image: linear-gradient(90deg, var(--text) 0% 34%, #9e1731 41%, #c31b39 46% 54%, #9e1731 59%, var(--text) 66% 100%);
+      background-size: 305% 100%;
       background-position: 0% 50%;
       background-repeat: no-repeat;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: award-title-rose-sweep 1.45s ease-in-out .12s both;
+      animation: award-title-rose-sweep .86s linear .1s both;
     }
+    #home-award-title.is-award-sweeping > span + span { animation-delay: 1.02s; }
     @keyframes award-title-rose-sweep {
       from { background-position: 100% 50%; }
       to { background-position: 0% 50%; }
