@@ -278,7 +278,7 @@
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: url("assets/footer-lock-relief.svg") right 9px bottom 7px / clamp(58px, 19vw, 100px) auto no-repeat;
+  background: url("assets/footer-lock-relief.svg") left 8px bottom 7px / clamp(58px, 19vw, 100px) auto no-repeat;
   opacity: .17;
 }
 @media (forced-colors: active) {

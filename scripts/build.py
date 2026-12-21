@@ -84,7 +84,7 @@ def shell(route,title,body,section='',tone='brand'):
  nav=''.join(f'<a href="{url(route,slug)}"'+(' aria-current="page"' if route==slug else ' aria-current="true"' if section==slug else '')+f'>{label}</a>' for slug,label in [('services','Services'),('maintenance','Maintenance'),('about','About'),('contact','Contact')])
  orbit_script=f'<script src="{prefix(route)}credentials-orbit.js?v=auto-loop" defer></script>'
  footer_orbit=(ROOT/'scripts/credentials-orbit.inc').read_text().strip().replace('credential-','footer-')
- studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v=24-7-watermark">' if route in ('','services') else ''
+ studio_css=f'<link rel="stylesheet" href="{prefix(route)}home-studio.css?v=watermark-left">' if route in ('','services') else ''
  membership_css=f'<link rel="stylesheet" href="{prefix(route)}membership-banners.css?v=fia-oval">' if not route or route.startswith('about/certifications') else ''
  award_css='<link rel="stylesheet" href="./award-team.css?v=overlap"><script src="./award-stars.js?v=1" defer></script>' if not route else ''
  html=f'''<!doctype html>
