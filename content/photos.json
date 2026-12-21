@@ -62,16 +62,15 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0"
     },
     {
-      "file": "exit-sign.jpg",
-      "width": 1280,
-      "height": 960,
-      "alt": "Green emergency exit sign over a doorway. Representative equipment photograph.",
+      "file": "on-site/emergency-exit.webp",
+      "anchor": "emergency-exit-photo",
+      "width": 852,
+      "height": 750,
+      "alt": "Illuminated green emergency exit sign above a fire exit door.",
       "caption": "Emergency exit signage",
-      "context": "Representative equipment photo, not a 24/7 installation.",
-      "source": "https://commons.wikimedia.org/wiki/File:Emergency_Exit_Sign_Europe_EU_(17490734555).jpg",
-      "author": "Tony Webster",
-      "license": "CC BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0"
+      "context": "An illuminated exit sign above a fire exit door.",
+      "source": "On-site photograph supplied for the 24/7 Protection design preview.",
+      "author": "Supplied photograph"
     }
   ],
   "maintenance": [
